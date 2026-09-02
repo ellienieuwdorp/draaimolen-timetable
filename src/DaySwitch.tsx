@@ -13,7 +13,7 @@ const SPRING = { stiffness: 520, damping: 34, mass: 0.45 }
 export function DaySwitch({ index, onSelect }: { index: number; onSelect: (i: number) => void }) {
   const root = useRef<HTMLDivElement>(null)
   const thumb = useRef<HTMLDivElement>(null)
-  const mask = useRef<HTMLDivElement>(null)
+  const lit = useRef<HTMLDivElement>(null) // white labels, clipped to the thumb
   const pos = useRef(index) // thumb position in segment units
   const vel = useRef(0)
   const target = useRef(index)
@@ -21,11 +21,14 @@ export function DaySwitch({ index, onSelect }: { index: number; onSelect: (i: nu
   const drag = useRef<{ x0: number; p0: number; moved: boolean } | null>(null)
 
   const segW = () => (root.current!.clientWidth - 6) / N
+  // One moving layer (the thumb) and one clip on a static layer (the lit labels). No nested counter-transforms: iOS
+  // ghosted and flickered those inside a backdrop-filtered track.
   const paint = (p: number) => {
     pos.current = p
-    const x = p * segW()
+    const w = segW()
+    const x = p * w
     thumb.current!.style.transform = `translateX(${x}px)`
-    mask.current!.style.transform = `translateX(${-x}px)`
+    lit.current!.style.clipPath = `inset(0 ${(N - 1) * w - x}px 0 ${x}px round 21px)`
   }
   const settle = () => {
     let last = performance.now()
@@ -120,12 +123,11 @@ export function DaySwitch({ index, onSelect }: { index: number; onSelect: (i: nu
           {d.label.slice(0, 3)}
         </button>
       ))}
-      <div class="seg-thumb" aria-hidden="true" ref={thumb}>
-        <div class="seg-mask" ref={mask}>
-          {days.map((d) => (
-            <span class="druk">{d.label.slice(0, 3)}</span>
-          ))}
-        </div>
+      <div class="seg-thumb" aria-hidden="true" ref={thumb} />
+      <div class="seg-lit" aria-hidden="true" ref={lit}>
+        {days.map((d) => (
+          <span class="druk">{d.label.slice(0, 3)}</span>
+        ))}
       </div>
     </div>
   )

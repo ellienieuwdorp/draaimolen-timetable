@@ -423,7 +423,8 @@ button {
   color: var(--amber);
 }
 
-/* day switch: segmented Thu / Fri / Sat, same glass and height as the round buttons */
+/* day switch: segmented Thu / Fri / Sat, same glass and height as the round buttons. The glass lives on a static
+   pseudo-element; nothing animated sits inside a backdrop-filtered layer (iOS ghosted the thumb when it did). */
 .seg {
   position: relative;
   display: grid;
@@ -432,13 +433,19 @@ button {
   min-width: 186px; /* 60px segments: comfortable thumbs; content-sized on very narrow phones */
   padding: 3px;
   border-radius: 24px;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.seg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
   background: rgba(5, 5, 5, 0.5);
   -webkit-backdrop-filter: blur(14px) saturate(120%);
   backdrop-filter: blur(14px) saturate(120%);
   box-shadow: var(--frost-shadow), 0 8px 20px rgba(0, 0, 0, 0.45);
-  touch-action: pan-y;
-  user-select: none;
-  -webkit-user-select: none;
 }
 .seg-btn {
   width: 100%; /* buttons do not stretch to a grid cell on their own */
@@ -476,7 +483,6 @@ button {
   border-radius: 21px;
   z-index: 2;
   pointer-events: none;
-  overflow: hidden;
   background: rgba(238, 238, 238, 0.18);
   box-shadow: inset 1.5px 1.5px 2px rgba(238, 238, 238, 0.22), inset -1.5px -1.5px 2px rgba(0, 0, 0, 0.4);
   will-change: transform;
@@ -484,18 +490,16 @@ button {
 .seg.pressing .seg-thumb {
   background: rgba(238, 238, 238, 0.24);
 }
-/* the labels again, inside the thumb, counter-moved: the label under the thumb reads in the selected colour */
-.seg-mask {
+/* the labels again in white, clipped to the thumb's footprint, so the label under the thumb reads selected */
+.seg-lit {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 300%;
+  inset: 3px;
+  z-index: 3;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  will-change: transform;
+  pointer-events: none;
 }
-.seg-mask span {
+.seg-lit span {
   display: grid;
   place-items: center;
   color: var(--fg);
