@@ -436,7 +436,7 @@ test.describe('search', () => {
     await page.getByRole('button', { name: 'Close' }).click()
     await expect(page.getByRole('dialog')).toHaveCount(0)
     await expect(page).not.toHaveURL(/#search/)
-    await expect(page.locator('.dock button')).toHaveCount(2)
+    await expect(page.locator('.dock-right button')).toHaveCount(2)
   })
 
   test('search row opens the artist sheet', async ({ page }) => {

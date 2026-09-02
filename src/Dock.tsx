@@ -1,9 +1,10 @@
 import { useEffect, useRef } from 'preact/hooks'
+import { DaySwitch } from './DaySwitch'
 import { Close, Magnifier, Star } from './icons'
 
-export type DockMode = { kind: 'grid'; filter: boolean; count: number } | { kind: 'set'; starred: boolean } | { kind: 'search' }
+export type DockMode = { kind: 'grid'; filter: boolean; count: number; day: number } | { kind: 'set'; starred: boolean } | { kind: 'search' }
 
-export function Dock({ mode, onFilter, onSearch, onStar, onClose }: { mode: DockMode; onFilter: () => void; onSearch: () => void; onStar: () => void; onClose: () => void }) {
+export function Dock({ mode, onFilter, onSearch, onStar, onClose, onDay }: { mode: DockMode; onFilter: () => void; onSearch: () => void; onStar: () => void; onClose: () => void; onDay: (i: number) => void }) {
   const ref = useRef<HTMLDivElement>(null)
 
   // Keep the dock above the software keyboard.
@@ -23,27 +24,30 @@ export function Dock({ mode, onFilter, onSearch, onStar, onClose }: { mode: Dock
 
   return (
     <div class="dock" ref={ref}>
-      {mode.kind === 'grid' && (
-        <>
-          <button class={'frost round' + (mode.filter ? ' active' : '')} aria-label="Show starred sets only" aria-pressed={mode.filter} onClick={onFilter}>
-            <Star filled={mode.filter} />
-            {mode.count > 0 && <span class="badge">{mode.count}</span>}
+      <div class="dock-left">{mode.kind === 'grid' && <DaySwitch index={mode.day} onSelect={onDay} />}</div>
+      <div class="dock-right">
+        {mode.kind === 'grid' && (
+          <>
+            <button class={'frost round' + (mode.filter ? ' active' : '')} aria-label="Show starred sets only" aria-pressed={mode.filter} onClick={onFilter}>
+              <Star filled={mode.filter} />
+              {mode.count > 0 && <span class="badge">{mode.count}</span>}
+            </button>
+            <button class="frost round" aria-label="Search" onClick={onSearch}>
+              <Magnifier />
+            </button>
+          </>
+        )}
+        {mode.kind === 'set' && (
+          <button class={'frost round' + (mode.starred ? ' active' : '')} aria-label="Star this set" aria-pressed={mode.starred} onClick={onStar}>
+            <Star filled={mode.starred} />
           </button>
-          <button class="frost round" aria-label="Search" onClick={onSearch}>
-            <Magnifier />
+        )}
+        {mode.kind !== 'grid' && (
+          <button class="frost round" aria-label="Close" onClick={onClose}>
+            <Close />
           </button>
-        </>
-      )}
-      {mode.kind === 'set' && (
-        <button class={'frost round' + (mode.starred ? ' active' : '')} aria-label="Star this set" aria-pressed={mode.starred} onClick={onStar}>
-          <Star filled={mode.starred} />
-        </button>
-      )}
-      {mode.kind !== 'grid' && (
-        <button class="frost round" aria-label="Close" onClick={onClose}>
-          <Close />
-        </button>
-      )}
+        )}
+      </div>
     </div>
   )
 }

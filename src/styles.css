@@ -377,20 +377,29 @@ button {
 /* dock */
 .dock {
   position: fixed;
+  left: 16px;
   right: 16px;
   bottom: calc(16px + env(safe-area-inset-bottom));
   z-index: 20;
   display: flex;
-  gap: 8px;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
 }
-.dock button {
+.dock-left,
+.dock-right {
+  display: flex;
+  gap: 8px;
+  pointer-events: auto;
+}
+.dock-right button {
   position: relative;
   width: 48px;
   height: 48px;
   display: grid;
   place-items: center;
 }
-.dock button.active {
+.dock-right button.active {
   background: var(--amber);
   color: var(--ground);
 }
@@ -409,9 +418,89 @@ button {
   line-height: 18px;
   text-align: center;
 }
-.dock button.active .badge {
+.dock-right button.active .badge {
   background: var(--ground);
   color: var(--amber);
+}
+
+/* day switch: segmented Thu / Fri / Sat, same glass and height as the round buttons */
+.seg {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  height: 48px;
+  min-width: 186px; /* 60px segments: comfortable thumbs; content-sized on very narrow phones */
+  padding: 3px;
+  border-radius: 24px;
+  background: rgba(5, 5, 5, 0.5);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  backdrop-filter: blur(14px) saturate(120%);
+  box-shadow: var(--frost-shadow), 0 8px 20px rgba(0, 0, 0, 0.45);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.seg-btn {
+  width: 100%; /* buttons do not stretch to a grid cell on their own */
+  text-align: center;
+  padding: 0 18px;
+  color: var(--fg-62);
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  border-radius: 21px;
+  position: relative;
+  z-index: 1;
+  transition: color 0.15s;
+}
+@media (max-width: 359px) {
+  .seg {
+    min-width: 0;
+  }
+  .seg-btn {
+    padding: 0 13px;
+  }
+}
+.seg-btn:hover {
+  color: var(--fg);
+}
+.seg-btn:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 1.5px var(--mint);
+}
+.seg-thumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc((100% - 6px) / 3);
+  border-radius: 21px;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+  background: rgba(238, 238, 238, 0.18);
+  box-shadow: inset 1.5px 1.5px 2px rgba(238, 238, 238, 0.22), inset -1.5px -1.5px 2px rgba(0, 0, 0, 0.4);
+  will-change: transform;
+}
+.seg.pressing .seg-thumb {
+  background: rgba(238, 238, 238, 0.24);
+}
+/* the labels again, inside the thumb, counter-moved: the label under the thumb reads in the selected colour */
+.seg-mask {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 300%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  will-change: transform;
+}
+.seg-mask span {
+  display: grid;
+  place-items: center;
+  color: var(--fg);
+  font-size: 10px;
+  letter-spacing: 0.02em;
 }
 
 /* sheets: always mounted, slide in and out */
@@ -585,7 +674,7 @@ mark {
 .hint {
   position: fixed;
   left: 16px;
-  bottom: calc(16px + env(safe-area-inset-bottom));
+  bottom: calc(76px + env(safe-area-inset-bottom)); /* above the dock row */
   z-index: 19;
   font-size: 13px;
   padding: 10px 14px;
@@ -618,7 +707,8 @@ mark {
 @media (prefers-reduced-motion: reduce) {
   .settled .fade,
   .sheet,
-  .backdrop {
+  .backdrop,
+  .seg-btn {
     transition: none;
   }
 }

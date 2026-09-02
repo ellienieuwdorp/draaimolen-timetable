@@ -1,4 +1,5 @@
-import { useLayoutEffect, useRef, useState } from 'preact/hooks'
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
+import type { MutableRef } from 'preact/hooks'
 import { blocks, COLS, placed, PX_PER_MIN, SEP_H, totalHeight, yOf, type Placed } from './layout'
 import { fmtDate, fmtRange, fmtTime, getNow, t } from './time'
 import { DayRow, StagesRow } from './TopBand'
@@ -58,7 +59,7 @@ function padBottom(ms: number) {
   return `max(calc(80px + env(safe-area-inset-bottom)), ${room})`
 }
 
-export function Grid({ now, starred, filter, onOpen }: { now: number; starred: string[]; filter: boolean; onOpen: (id: string) => void }) {
+export function Grid({ now, starred, filter, onOpen, onDayChange, scrollToDay }: { now: number; starred: string[]; filter: boolean; onOpen: (id: string) => void; onDayChange: (i: number) => void; scrollToDay: MutableRef<(i: number) => void> }) {
   const scroller = useRef<HTMLDivElement>(null)
   const body = useRef<HTMLDivElement>(null)
   const cols = useRef<HTMLDivElement>(null)
@@ -67,6 +68,12 @@ export function Grid({ now, starred, filter, onOpen }: { now: number; starred: s
   const [dayIdx, setDayIdx] = useState(-1)
   const [settled, setSettled] = useState(false)
   const nowY = yOf(now)
+  // While a day-switch scroll is in flight the switch already shows the destination; the days passed on the way stay
+  // out of it (the header label still flips through them).
+  const busy = useRef(false)
+  useEffect(() => {
+    if (dayIdx >= 0 && !busy.current) onDayChange(dayIdx)
+  }, [dayIdx])
 
   // Viewport y of the bottom edge of the opaque part of the band (its transparent fade tail is the padding-bottom).
   const opaqueBottom = () => band.current!.getBoundingClientRect().bottom - parseFloat(getComputedStyle(band.current!).paddingBottom)
@@ -113,6 +120,19 @@ export function Grid({ now, starred, filter, onOpen }: { now: number; starred: s
       const { x, y } = JSON.parse(saved)
       sc.scrollLeft = x
       sc.scrollTop = y
+    }
+    scrollToDay.current = (i) => {
+      // day 0 is the top; any other day: its separator heading just under the opaque band, like the Saturday-morning open
+      const top = i === 0 ? 0 : sc.scrollTop + sentinels()[i - 1].getBoundingClientRect().top - opaqueBottom() + 2
+      if (Math.abs(sc.scrollTop - top) < 1) return
+      busy.current = true
+      const done = () => {
+        busy.current = false
+        seedDay()
+      }
+      if ('onscrollend' in sc) sc.addEventListener('scrollend', done, { once: true })
+      else setTimeout(done, 700)
+      sc.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
     }
     go()
     fitAll()

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'preact/hooks'
+import type { MutableRef } from 'preact/hooks'
 import { ArtistSheet } from './ArtistSheet'
 import { setsById } from './data'
 import { Dock, type DockMode } from './Dock'
@@ -61,6 +62,15 @@ export function App() {
       return !f
     })
 
+  // the grid's day (what the header shows) and its scroll-to-day handle, both owned by Grid
+  const [day, setDay] = useState(0)
+  const scrollToDay: MutableRef<(i: number) => void> = useRef(() => {})
+  const selectDay = (i: number) => {
+    setDay(i)
+    scrollToDay.current(i)
+    track('day', { day: String(i) })
+  }
+
   const hash = useHash()
   const openSet = hash.startsWith('#set/') ? setsById.get(decodeURIComponent(hash.slice(5))) : undefined
   const searchOpen = hash === '#search'
@@ -80,15 +90,15 @@ export function App() {
     return () => clearTimeout(id)
   }, [toast])
 
-  const mode: DockMode = searchOpen ? { kind: 'search' } : openSet ? { kind: 'set', starred: starred.includes(openSet.id) } : { kind: 'grid', filter, count: starred.length }
+  const mode: DockMode = searchOpen ? { kind: 'search' } : openSet ? { kind: 'set', starred: starred.includes(openSet.id) } : { kind: 'grid', filter, count: starred.length, day }
 
   return (
     <>
       <div class="bg" aria-hidden="true" />
-      <Grid now={now} starred={starred} filter={filter} onOpen={open} />
+      <Grid now={now} starred={starred} filter={filter} onOpen={open} onDayChange={setDay} scrollToDay={scrollToDay} />
       <ArtistSheet set={openSet} now={now} onClose={closeSheet} />
       <SearchSheet open={searchOpen} now={now} starred={starred} inputRef={searchInput} onOpen={open} onClose={closeSheet} />
-      <Dock mode={mode} onFilter={toggleFilter} onSearch={openSearch} onStar={() => openSet && toggleStar(openSet.id)} onClose={closeSheet} />
+      <Dock mode={mode} onFilter={toggleFilter} onSearch={openSearch} onStar={() => openSet && toggleStar(openSet.id)} onClose={closeSheet} onDay={selectDay} />
       {toast && (
         <div class="toast frost" role="status">
           Timetable updated

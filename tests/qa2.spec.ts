@@ -185,7 +185,7 @@ test.describe('sheets', () => {
     await expect(page.getByRole('dialog').locator('.title')).toHaveText('DJ Nobu')
     await page.goBack()
     await expect(page.getByRole('dialog')).toHaveCount(0)
-    await expect(page.locator('.dock button')).toHaveCount(2)
+    await expect(page.locator('.dock-right button')).toHaveCount(2)
   })
 
   test('backdrop tap closes the search sheet; Enter only blurs the input', async ({ page }, info) => {

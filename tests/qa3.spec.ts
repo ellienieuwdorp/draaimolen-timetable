@@ -319,7 +319,7 @@ test('"Timetable updated" toast: bottom left, gone after 4 s, not on top of the 
   const t = await toast.evaluate((el) => el.getBoundingClientRect().toJSON())
   const dock = await box(page, '.dock')
   expect(t.left).toBe(16)
-  expect(t.right).toBeLessThanOrEqual(dock.left)
+  expect(t.bottom).toBeLessThanOrEqual(dock.top) // the dock row now spans the width (day switch left, buttons right), so the toast sits above it
   await shot(page, info, 'r3-toast')
   await expect(toast).toHaveCount(0, { timeout: 6000 })
 })
@@ -390,4 +390,25 @@ test('day label still switches while the columns are scrolled sideways', async (
   await expect(dayLabel(page)).toContainText('Saturday')
   await page.locator('.set[data-id="fri-tunnel-1900"]').evaluate((el) => el.scrollIntoView({ block: 'start' }))
   await expect(dayLabel(page)).toContainText('Friday')
+})
+
+test('day switch: follows the scroll, and tapping a day scrolls there', async ({ page }) => {
+  await page.goto(FRI)
+  await ready(page)
+  const seg = page.getByRole('radiogroup', { name: 'Day' })
+  await expect(seg.getByRole('radio', { name: 'Fri' })).toHaveAttribute('aria-checked', 'true')
+  await seg.getByRole('radio', { name: 'Sat' }).click()
+  await expect(dayLabel(page)).toContainText('Saturday')
+  await expect(seg.getByRole('radio', { name: 'Sat' })).toHaveAttribute('aria-checked', 'true')
+  await page.waitForTimeout(900)
+  // the Saturday separator sits just under the band, like the Saturday-morning open
+  const name = page.locator('.sep').filter({ hasText: 'Saturday' }).locator('b')
+  expect(await name.evaluate((el) => el.getBoundingClientRect().top)).toBeLessThan(await bandOpaque(page))
+  // scrolling back by hand moves the switch too
+  await page.locator('.set[data-id="fri-tunnel-1900"]').evaluate((el) => el.scrollIntoView({ block: 'start' }))
+  await expect(dayLabel(page)).toContainText('Friday')
+  await expect(seg.getByRole('radio', { name: 'Fri' })).toHaveAttribute('aria-checked', 'true')
+  // hidden while a sheet is open
+  await page.locator('.set[data-id="fri-tunnel-1900"]').click()
+  await expect(seg).toHaveCount(0)
 })
