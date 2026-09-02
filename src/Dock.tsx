@@ -12,8 +12,13 @@ export function Dock({ mode, onFilter, onSearch, onStar, onClose, onDay }: { mod
     const vv = window.visualViewport
     if (!vv) return
     const place = () => {
-      ref.current!.style.transform = `translateY(-${Math.max(0, innerHeight - vv.height - vv.offsetTop)}px)`
+      // Only while typing: Safari also resizes the visual viewport when its toolbar collapses during a scroll,
+      // and following that would bounce the whole dock mid-animation.
+      const typing = document.activeElement instanceof HTMLInputElement
+      ref.current!.style.transform = typing ? `translateY(-${Math.max(0, innerHeight - vv.height - vv.offsetTop)}px)` : ''
     }
+    document.addEventListener('focusin', place)
+    document.addEventListener('focusout', () => setTimeout(place, 50))
     vv.addEventListener('resize', place)
     vv.addEventListener('scroll', place)
     return () => {

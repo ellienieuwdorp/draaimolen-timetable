@@ -70,9 +70,9 @@ export function Grid({ now, starred, filter, onOpen, onDayChange, scrollToDay }:
   const nowY = yOf(now)
   // While a day-switch scroll is in flight the switch already shows the destination; the days passed on the way stay
   // out of it (the header label still flips through them).
-  const busy = useRef(false)
+  const busy = useRef<number | null>(null) // scrollTop a day-switch scroll is heading for
   useEffect(() => {
-    if (dayIdx >= 0 && !busy.current) onDayChange(dayIdx)
+    if (dayIdx >= 0 && busy.current === null) onDayChange(dayIdx)
   }, [dayIdx])
 
   // Viewport y where the band's fade ends: a separator whose top edge has reached it belongs to the day shown in the band.
@@ -122,16 +122,19 @@ export function Grid({ now, starred, filter, onOpen, onDayChange, scrollToDay }:
       sc.scrollLeft = x
       sc.scrollTop = y
     }
+    // Released by position, not by scrollend: WebKit's scrollend timing is not something to build a guard on.
+    let busyTimer: ReturnType<typeof setTimeout>
+    const release = () => {
+      if (busy.current === null) return
+      busy.current = null
+      seedDay()
+    }
     scrollToDay.current = (i) => {
-      const top = dayTop(i)
+      const top = Math.round(Math.min(dayTop(i), sc.scrollHeight - sc.clientHeight))
       if (Math.abs(sc.scrollTop - top) < 1) return
-      busy.current = true
-      const done = () => {
-        busy.current = false
-        seedDay()
-      }
-      if ('onscrollend' in sc) sc.addEventListener('scrollend', done, { once: true })
-      else setTimeout(done, 700)
+      busy.current = top
+      clearTimeout(busyTimer)
+      busyTimer = setTimeout(release, 1500) // safety net if the scroll is interrupted short of the target
       sc.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
     }
     go()
@@ -154,6 +157,7 @@ export function Grid({ now, starred, filter, onOpen, onDayChange, scrollToDay }:
     const save = () => {
       clearTimeout(timer)
       timer = setTimeout(() => sessionStorage.setItem(SCROLL_KEY, JSON.stringify({ x: sc.scrollLeft, y: sc.scrollTop })), 150)
+      if (busy.current !== null && Math.abs(sc.scrollTop - busy.current) < 2) release()
     }
     let hiddenAt = 0
     const onVisibility = () => {
