@@ -153,7 +153,7 @@ export function Grid({ now, starred, filter, onOpen }: { now: number; starred: s
 
   return (
     <>
-      <DayRow dayIdx={dayIdx} now={now} settled={settled} />
+      <DayRow dayIdx={dayIdx} settled={settled} />
       <div class={'scroller' + (filter ? ' filter' : '')} ref={scroller}>
         <div class="content">
           <StagesRow dayIdx={dayIdx} settled={settled} bandRef={band} />

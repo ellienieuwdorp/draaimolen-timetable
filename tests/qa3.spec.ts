@@ -250,7 +250,7 @@ test('saturday 08:00 opens on the Saturday separator; band text recorded', async
   const text = await dayLabel(page).textContent()
   test.info().annotations.push({ type: 'band-text', description: text ?? '' })
   // The user is looking at the Saturday separator four hours before doors: the band should talk about Saturday.
-  expect(text).toMatch(/Saturday · doors 12:00 · in 4 h 00/)
+  expect(text).toMatch(/Saturday · 5 Sep · 12:00 – 00:30/)
 })
 
 test('friday past midnight (00:20): label Friday, now-line one third down', async ({ page }, info) => {
@@ -378,4 +378,16 @@ test('thursday block text fits the single 013 column (no split words, marker pre
   test.info().annotations.push({ type: 'thursday-blocks', description: JSON.stringify(r) })
   for (const b of r) expect(b.clipped, `${b.id} clipped`).toBe(false)
   await shot(page, info, 'r3-thursday')
+})
+
+test('day label still switches while the columns are scrolled sideways', async ({ page }) => {
+  await page.goto(FRI)
+  await ready(page)
+  const sc = page.locator('.scroller')
+  await sc.evaluate((el) => (el.scrollLeft = el.scrollWidth)) // far right: Tunnel in view
+  await page.waitForTimeout(200)
+  await page.locator('.set[data-id="sat-tunnel-1430"]').evaluate((el) => el.scrollIntoView({ block: 'start' }))
+  await expect(dayLabel(page)).toContainText('Saturday')
+  await page.locator('.set[data-id="fri-tunnel-1900"]').evaluate((el) => el.scrollIntoView({ block: 'start' }))
+  await expect(dayLabel(page)).toContainText('Friday')
 })

@@ -66,7 +66,7 @@ test.describe('top band', () => {
     const sepDocTop = await sep.evaluate((el) => el.getBoundingClientRect().top + document.querySelector('.scroller')!.scrollTop)
     const bandH = await page.locator('.band').evaluate((el: HTMLElement) => el.getBoundingClientRect().bottom - parseFloat(getComputedStyle(el).paddingBottom))
     await page.evaluate((y) => document.querySelector('.scroller')!.scrollTo(0, y), sepDocTop - bandH + 60) // day name under the opaque part of the band
-    await expect(dayLabel(page)).toHaveText(/Saturday · doors 12:00 · in 10 h 00/)
+    await expect(dayLabel(page)).toHaveText(/Saturday · 5 Sep · 12:00 – 00:30/)
   })
 })
 

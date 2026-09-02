@@ -21,7 +21,7 @@
   --radius: 14px;
   --gutter: 34px;
   --n: 3.15; /* three full columns and a sliver of the fourth: the hint that there are more stages */
-  --band-tail: 28px;
+  --band-tail: 36px;
   --row1-h: 34px;
   --body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --druk: 'Druk Wide', 'Arial Black', Impact, sans-serif;
@@ -135,18 +135,21 @@ button {
   display: grid;
   padding: 0 0 var(--band-tail) var(--gutter);
   margin-bottom: calc(-1 * var(--band-tail));
-  background: var(--ground);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  /* the mask fades ground and blur together, so the band dissolves into the grid instead of ending on a line */
-  -webkit-mask-image: linear-gradient(#000 calc(100% - var(--band-tail)), transparent);
-  mask-image: linear-gradient(#000 calc(100% - var(--band-tail)), transparent);
+  /* no backdrop blur: a blurred strip under the band read as a smear; a plain ground → transparent tail dissolves cleanly */
+  background: linear-gradient(var(--ground) calc(100% - var(--band-tail)), transparent);
   pointer-events: none;
+}
+.band::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--band-tail);
+  border-top: 1px solid var(--hair);
 }
 .stages {
   grid-area: 1 / 1;
   display: flex;
-  border-bottom: 1px solid var(--hair);
 }
 .stage-cell {
   width: calc(100% / 6);
@@ -309,7 +312,7 @@ button {
   position: absolute;
   top: 16px; /* the day name's top edge (= .sep-text padding): the label switches when the heading goes under the band */
   left: 0;
-  width: 1px;
+  right: 0; /* full width, so it stays observable however far the columns are scrolled sideways */
   height: 1px;
 }
 .sep-text {

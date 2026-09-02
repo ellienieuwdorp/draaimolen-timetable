@@ -32,7 +32,7 @@ test.describe('time states', () => {
     await page.goto(at('2026-09-02T18:00'))
     await ready(page)
     await expect(dayLabel(page)).toContainText('Friday')
-    await expect(dayLabel(page)).toContainText(/doors 12:00 · in 1 d 18 h/)
+    await expect(dayLabel(page)).toContainText(/Friday · 4 Sep · 12:00 – 00:30/)
     await expect(page.locator('.now-line')).toHaveCount(0)
     const first = await box(page, '.set[data-id="fri-strobe-1200"]')
     const bb = await bandBottom(page)
@@ -168,7 +168,7 @@ test.describe('layout', () => {
     await expect(row1).toHaveCSS('background-color', 'rgb(5, 5, 5)')
     const band = page.locator('.band')
     await expect(band).toHaveCSS('position', 'sticky')
-    await expect(band).toHaveCSS('background-color', 'rgb(5, 5, 5)')
+    expect(await band.evaluate((el) => getComputedStyle(el).backgroundImage)).toMatch(/^linear-gradient\(rgb\(5, 5, 5\)/)
     // the stage row starts exactly where the fixed day row ends: one continuous opaque band
     const r1 = await row1.evaluate((el) => el.getBoundingClientRect().bottom)
     expect(Math.abs((await band.evaluate((el) => el.getBoundingClientRect().top)) - r1)).toBeLessThan(1)

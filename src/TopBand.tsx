@@ -1,24 +1,19 @@
 import type { RefObject } from 'preact'
 import { stageNameOf } from './data'
 import { blocks, type DayBlock } from './layout'
-import { duration, fmtDate, fmtRange, fmtTime } from './time'
+import { fmtDate, fmtRange } from './time'
 
-/** Countdown only while the festival is closed; during a running day every label shows its date and hours. */
-function info(b: DayBlock, now: number) {
-  const open = blocks.some((d) => now >= d.opens && now < d.closes)
-  if (!open && now < b.opens) return `doors ${fmtTime(b.opens)} · in ${duration(b.opens - now)}`
-  return `${fmtDate(b.opens)} · ${fmtRange(b.opens, b.closes)}`
-}
+const info = (b: DayBlock) => `${fmtDate(b.opens)} · ${fmtRange(b.opens, b.closes)}`
 
 const on = (i: number, dayIdx: number) => (i === dayIdx ? 'fade on' : 'fade')
 
 /** Fixed row above the scroller: never moves, not even on overscroll. */
-export function DayRow({ dayIdx, now, settled }: { dayIdx: number; now: number; settled: boolean }) {
+export function DayRow({ dayIdx, settled }: { dayIdx: number; settled: boolean }) {
   return (
     <div class={'band-row1' + (settled ? ' settled' : '')}>
       {blocks.map((b, i) => (
         <div class={on(i, dayIdx)} aria-hidden={i !== dayIdx}>
-          <b class="druk">{b.day.label}</b> <span class="muted">· {info(b, now)}</span>
+          <b class="druk">{b.day.label}</b> <span class="muted">· {info(b)}</span>
         </div>
       ))}
     </div>
