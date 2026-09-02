@@ -262,7 +262,7 @@ test('manifest and iOS meta', async ({ page, request }) => {
     scheme: getComputedStyle(document.documentElement).colorScheme,
   }))
   expect(metas.viewport).toContain('viewport-fit=cover')
-  expect(metas.bar).toBe('black-translucent')
+  expect(metas.bar).toBe('black')
   expect(metas.touch).toBe('/icons/apple-touch-icon.png')
   expect(metas.manifest).toBeTruthy()
   expect(metas.scheme).toBe('dark')
