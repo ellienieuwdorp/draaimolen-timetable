@@ -60,6 +60,11 @@ body {
   font: 15px/1.5 var(--body);
   -webkit-tap-highlight-color: transparent;
 }
+/* full-height root: what src/viewport.ts toggles to make WebKit recompute a shrunken standalone viewport */
+#app {
+  position: fixed;
+  inset: 0;
+}
 button {
   font: inherit;
   color: inherit;
