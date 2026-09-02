@@ -436,16 +436,17 @@ button {
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
-  /* own compositing layer: without it iOS paints the scrolling grid over the track fill (but under the thumb) */
-  transform: translateZ(0);
 }
 .seg::before {
   content: '';
   position: absolute;
   inset: 0;
   border-radius: 24px;
-  /* no backdrop blur here: iOS smears a moving layer through a blur beneath it; a firmer fill reads the same on this ground */
-  background: rgba(5, 5, 5, 0.96);
+  background: rgba(5, 5, 5, 0.5);
+  /* the blur stays: it is the one configuration iOS composites correctly over the scrolling grid; what jittered was the
+     old nested counter-moving label mask, not the glass */
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  backdrop-filter: blur(14px) saturate(120%);
   box-shadow: var(--frost-shadow), 0 8px 20px rgba(0, 0, 0, 0.45);
 }
 .seg-btn {
