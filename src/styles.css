@@ -443,7 +443,7 @@ button {
   inset: 0;
   border-radius: 24px;
   /* no backdrop blur here: iOS smears a moving layer through a blur beneath it; a firmer fill reads the same on this ground */
-  background: rgba(5, 5, 5, 0.88);
+  background: rgba(5, 5, 5, 0.96);
   box-shadow: var(--frost-shadow), 0 8px 20px rgba(0, 0, 0, 0.45);
 }
 .seg-btn {
