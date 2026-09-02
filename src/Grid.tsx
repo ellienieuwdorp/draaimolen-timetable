@@ -103,6 +103,8 @@ export function Grid({ now, starred, filter, onOpen, onDayChange, scrollToDay }:
       sc.scrollTop = scY(y) - (innerHeight / 3 - sc.getBoundingClientRect().top) // one third down the viewport, not the scroller
       return true
     }
+    // scrollTop that puts a day's first hour line just below the band's fade, its separator tucked under the band
+    const dayTop = (i: number) => Math.max(0, sc.scrollTop + cols.current!.getBoundingClientRect().top + blocks[i].top - band.current!.getBoundingClientRect().bottom - 6)
     const initial = () => {
       if (scrollToNow()) return
       const n = getNow()
@@ -110,8 +112,7 @@ export function Grid({ now, starred, filter, onOpen, onDayChange, scrollToDay }:
       const bandH = band.current!.offsetHeight
       if (n < fri.opens) sc.scrollTop = scY(fri.top) - bandH
       else if (n < sat.opens - 8 * 3600e3) sc.scrollTop = scY(fri.top + fri.height) - sc.clientHeight * 0.8
-      // on the Saturday separator, its day name just under the opaque band so the label already reads Saturday
-      else if (n < sat.opens) sc.scrollTop += sentinels()[1].getBoundingClientRect().top - opaqueBottom() + 2
+      else if (n < sat.opens) sc.scrollTop = dayTop(2) // Saturday's first sets under the band; the label already reads Saturday
       else sc.scrollTop = scY(sat.top) - bandH
     }
     const saved = sessionStorage.getItem(SCROLL_KEY)
@@ -122,8 +123,7 @@ export function Grid({ now, starred, filter, onOpen, onDayChange, scrollToDay }:
       sc.scrollTop = y
     }
     scrollToDay.current = (i) => {
-      // day 0 is the top; any other day: its separator heading just under the opaque band, like the Saturday-morning open
-      const top = i === 0 ? 0 : sc.scrollTop + sentinels()[i - 1].getBoundingClientRect().top - opaqueBottom() + 2
+      const top = dayTop(i)
       if (Math.abs(sc.scrollTop - top) < 1) return
       busy.current = true
       const done = () => {

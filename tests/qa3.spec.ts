@@ -236,15 +236,16 @@ test.describe('now-pill vs hour labels', () => {
 
 // ---------- hunts ----------
 
-test('saturday 08:00 opens on the Saturday separator; band text recorded', async ({ page }, info) => {
+test('saturday 08:00 opens on Saturday: first sets under the band, separator tucked away', async ({ page }, info) => {
   await page.goto(at('2026-09-05T08:00'))
   await ready(page)
   const opaque = await bandOpaque(page)
+  const tailEnd = await page.locator('.band').evaluate((el) => el.getBoundingClientRect().bottom)
   const sep = page.locator('.sep').filter({ hasText: 'Saturday' })
-  const name = await sep.locator('b').evaluate((el) => el.getBoundingClientRect().top)
-  expect(name, 'separator day name just under the opaque band').toBeLessThan(opaque)
-  expect(name).toBeGreaterThan(opaque - 8)
-  expect((await sep.evaluate((el) => el.getBoundingClientRect().bottom)) - opaque, 'rest of the separator still visible').toBeGreaterThan(40)
+  expect(await sep.locator('b').evaluate((el) => el.getBoundingClientRect().top), 'separator heading under the opaque band').toBeLessThan(opaque)
+  const firstSet = await page.locator('.set[data-id="sat-strobe-1200"]').evaluate((el) => el.getBoundingClientRect().top)
+  expect(firstSet - tailEnd, "Saturday's first sets start just below the band's fade").toBeGreaterThan(0)
+  expect(firstSet - tailEnd).toBeLessThan(14)
   await page.waitForTimeout(300)
   await shot(page, info, 'r3-sat-morning')
   const text = await dayLabel(page).textContent()
