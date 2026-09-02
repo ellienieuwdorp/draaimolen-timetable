@@ -191,7 +191,7 @@ button {
 }
 .body {
   display: flex;
-  padding-top: calc(var(--band-tail) + 6px); /* at scroll 0 the first blocks sit below the band's fade, not under it */
+  padding-top: 12px; /* the first blocks start just inside the band's soft tail */
   /* padding-bottom is inline: padBottom() in Grid.tsx */
 }
 .gutter {
@@ -200,7 +200,7 @@ button {
   z-index: 4;
   width: var(--gutter);
   flex: none;
-  font-size: 11px;
+  font-size: 10px;
   font-variant-numeric: tabular-nums;
   color: var(--fg-38);
   background: rgba(5, 5, 5, 0.72);
@@ -209,7 +209,7 @@ button {
 }
 .hour {
   position: absolute;
-  right: 6px;
+  right: 4px;
   transform: translateY(-50%);
   line-height: 1;
 }
