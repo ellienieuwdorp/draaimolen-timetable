@@ -63,9 +63,9 @@ test.describe('top band', () => {
     await page.goto(at('2026-09-05T02:00'))
     await ready(page)
     const sep = page.locator('.sep').filter({ hasText: 'Saturday' })
-    const sepDocTop = await sep.evaluate((el) => el.getBoundingClientRect().top + scrollY)
-    const bandH = await page.locator('.band').evaluate((el: HTMLElement) => el.offsetHeight)
-    await page.evaluate((y) => scrollTo(0, y), sepDocTop - bandH + 60) // day name under the opaque part of the band
+    const sepDocTop = await sep.evaluate((el) => el.getBoundingClientRect().top + document.querySelector('.scroller')!.scrollTop)
+    const bandH = await page.locator('.band').evaluate((el: HTMLElement) => el.getBoundingClientRect().bottom - parseFloat(getComputedStyle(el).paddingBottom))
+    await page.evaluate((y) => document.querySelector('.scroller')!.scrollTo(0, y), sepDocTop - bandH + 60) // day name under the opaque part of the band
     await expect(dayLabel(page)).toHaveText(/Saturday · doors 12:00 · in 10 h 00/)
   })
 })
@@ -92,7 +92,7 @@ test('clock: now-pill advances after 30 s, re-centres on now after > 30 min hidd
   const h = info.project.use.viewport!.height
   const before = await page.locator('.now-line').evaluate((el) => el.getBoundingClientRect().top)
   expect(Math.abs(before - h / 3)).toBeLessThan(4)
-  await page.evaluate(() => scrollTo(0, 0))
+  await page.evaluate(() => document.querySelector('.scroller')!.scrollTo(0, 0))
   await page.evaluate(() => {
     Object.defineProperty(document, 'hidden', { configurable: true, get: () => true })
     document.dispatchEvent(new Event('visibilitychange'))
@@ -118,7 +118,7 @@ test.describe('sheets', () => {
     await page.locator('.set[data-id="fri-forest-rave-1900"]').click()
     const sheet = page.getByRole('dialog')
     await expect(sheet).toBeVisible()
-    await page.waitForTimeout(300) // rise animation
+    await page.waitForTimeout(450) // slide-in transition
     const top = await sheet.evaluate((el) => el.getBoundingClientRect().top)
     expect(Math.abs(top - h * 0.1)).toBeLessThan(2)
     const img = await sheet.locator('img.portrait').evaluate((el) => el.getBoundingClientRect().toJSON())
@@ -126,7 +126,7 @@ test.describe('sheets', () => {
     await expect(sheet).toHaveCSS('border-top-left-radius', '26px')
     await page.getByRole('button', { name: 'Close' }).click()
     await page.getByRole('button', { name: 'Search' }).click()
-    await page.waitForTimeout(300)
+    await page.waitForTimeout(450)
     const stop = await page.getByRole('dialog').evaluate((el) => el.getBoundingClientRect().top)
     expect(Math.abs(stop - h * 0.08)).toBeLessThan(2)
   })
@@ -222,13 +222,13 @@ test.describe('session', () => {
   test('scroll position restored on reload within the session, filter state in sessionStorage only', async ({ page }) => {
     await page.goto(FRI)
     await ready(page)
-    await page.evaluate(() => scrollTo(0, 900))
+    await page.evaluate(() => document.querySelector('.scroller')!.scrollTo(0, 900))
     await page.waitForTimeout(400)
     await page.getByRole('button', { name: 'Show starred sets only' }).click()
     await page.reload()
     await ready(page)
     await page.waitForTimeout(300)
-    expect(Math.abs((await page.evaluate(() => scrollY)) - 900)).toBeLessThanOrEqual(2)
+    expect(Math.abs((await page.evaluate(() => document.querySelector('.scroller')!.scrollTop)) - 900)).toBeLessThanOrEqual(2)
     const stores = await page.evaluate(() => ({ session: sessionStorage.getItem('draaimolen:filter'), local: localStorage.getItem('draaimolen:filter') }))
     expect(stores).toEqual({ session: '1', local: null })
     await expect(page.getByRole('button', { name: 'Show starred sets only' })).toHaveAttribute('aria-pressed', 'true')
@@ -277,7 +277,7 @@ test.describe('reduced motion', () => {
     await ready(page)
     await expect(page.locator('.band-row1 .fade').first()).toHaveCSS('transition-duration', '0s')
     await page.locator('.set[data-id="fri-forest-rave-1900"]').click()
-    await expect(page.getByRole('dialog')).toHaveCSS('animation-name', 'none')
+    await expect(page.getByRole('dialog')).toHaveCSS('transition-duration', '0s')
   })
 })
 

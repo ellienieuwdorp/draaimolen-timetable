@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 
 const NOW = '/?now=2026-09-04T19:40'
-const GUTTER = 40
+const GUTTER = 34
 
 const errors: string[] = []
 test.beforeEach(({ page }) => {
@@ -23,10 +23,12 @@ test('grid layout, columns and now-line', async ({ page }, info) => {
   const width = await clientWidth(page)
   const cols = await page.locator('.col').evaluateAll((els) => els.map((el) => el.getBoundingClientRect()))
   expect(cols).toHaveLength(6)
-  const perView = width < 768 ? 3 : 6
-  expect(Math.abs(cols[0].width - (width - GUTTER) / perView)).toBeLessThan(1.5)
+  const n = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--n')))
+  expect(n).toBe(width < 768 ? 3.15 : 6)
+  expect(Math.abs(cols[0].width - (width - GUTTER) / n)).toBeLessThan(1.5)
   const visible = cols.filter((r) => r.left >= GUTTER - 1 && r.right <= width + 1)
-  expect(visible).toHaveLength(perView)
+  expect(visible).toHaveLength(Math.floor(n))
+  if (n < 6) expect(cols[3].left).toBeLessThan(width) // the fourth column peeks in: the hint that there are more stages
 
   const line = await page.locator('.now-line').boundingBox()
   expect(line).not.toBeNull()
@@ -72,7 +74,8 @@ test('star toggles and survives reload', async ({ page }) => {
 test('search finds Objekt with stage and time', async ({ page }) => {
   await page.goto(NOW)
   await page.getByRole('button', { name: 'Search' }).click()
-  await expect(page.getByText('Star a set and it shows up here.')).toBeVisible()
+  await expect(page.getByPlaceholder('Artist or stage')).toBeFocused()
+  await expect(page.locator('.sheet.open .row')).toHaveCount(0) // nothing at rest: the sheet is search only
   await page.getByPlaceholder('Artist or stage').fill('obj')
   const row = page.locator('.row').filter({ hasText: 'Eris Drew b2b Objekt' })
   await expect(row).toHaveCount(1)

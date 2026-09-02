@@ -19,9 +19,10 @@
   --frost: rgba(238, 238, 238, 0.09);
   --frost-shadow: inset 2px 2px 3px rgba(238, 238, 238, 0.14), inset -2px -2px 3px rgba(0, 0, 0, 0.35);
   --radius: 14px;
-  --gutter: 40px;
-  --n: 3;
-  --band-tail: 20px;
+  --gutter: 34px;
+  --n: 3.15; /* three full columns and a sliver of the fourth: the hint that there are more stages */
+  --band-tail: 28px;
+  --row1-h: 34px;
   --body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --druk: 'Druk Wide', 'Arial Black', Impact, sans-serif;
   color-scheme: dark;
@@ -35,6 +36,12 @@
 * {
   box-sizing: border-box;
 }
+html,
+body {
+  height: 100%;
+  overflow: hidden; /* the timetable scrolls inside .scroller, so the fixed day row never rubber-bands */
+  overscroll-behavior: none;
+}
 html {
   background: var(--ground);
   -webkit-text-size-adjust: 100%;
@@ -43,7 +50,6 @@ body {
   margin: 0;
   color: var(--fg);
   font: 15px/1.5 var(--body);
-  overflow-x: hidden;
   -webkit-tap-highlight-color: transparent;
 }
 button {
@@ -98,22 +104,19 @@ button {
     var(--ground);
 }
 
-/* top band */
-.band {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  padding-top: env(safe-area-inset-top);
-  padding-bottom: var(--band-tail);
-  margin-bottom: calc(-1 * var(--band-tail));
-  background: linear-gradient(var(--ground) calc(100% - var(--band-tail)), transparent);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  pointer-events: none;
-}
+/* top band: row 1 is fixed above the scroller; row 2 (stage names) is sticky inside it and scrolls sideways natively */
 .band-row1 {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  height: calc(env(safe-area-inset-top) + var(--row1-h));
+  padding: env(safe-area-inset-top) 12px 0;
   display: grid;
-  padding: 10px 12px 6px;
+  align-items: center;
+  background: var(--ground);
+  pointer-events: none;
 }
 .band-row1 > div {
   grid-area: 1 / 1;
@@ -125,27 +128,25 @@ button {
 .band-row1 span {
   font-size: 12px;
 }
-.band-row2 {
-  display: flex;
-  border-bottom: 1px solid var(--hair);
-}
-.band-gutter {
-  width: var(--gutter);
-  flex: none;
-}
-.stages-viewport {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-}
-.stages-track {
+.band {
+  position: sticky;
+  top: 0;
+  z-index: 5;
   display: grid;
-  width: calc(100% * 6 / var(--n));
-  will-change: transform;
+  padding: 0 0 var(--band-tail) var(--gutter);
+  margin-bottom: calc(-1 * var(--band-tail));
+  background: var(--ground);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  /* the mask fades ground and blur together, so the band dissolves into the grid instead of ending on a line */
+  -webkit-mask-image: linear-gradient(#000 calc(100% - var(--band-tail)), transparent);
+  mask-image: linear-gradient(#000 calc(100% - var(--band-tail)), transparent);
+  pointer-events: none;
 }
 .stages {
   grid-area: 1 / 1;
   display: flex;
+  border-bottom: 1px solid var(--hair);
 }
 .stage-cell {
   width: calc(100% / 6);
@@ -158,25 +159,50 @@ button {
   opacity: 0;
 }
 /* crossfade only after the first frame painted the right day; otherwise every open fades in from empty */
-.band.settled .fade {
+.settled .fade {
   transition: opacity 0.2s;
 }
 .fade.on {
   opacity: 1;
 }
 
-/* grid */
-.grid {
+/* grid: one scroller for both axes, sticky gutter on the left, sticky stage row on top */
+.scroller {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + var(--row1-h));
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: var(--gutter);
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.scroller::-webkit-scrollbar {
+  display: none;
+}
+.content {
+  width: calc(var(--gutter) + (100% - var(--gutter)) * 6 / var(--n));
+}
+.body {
   display: flex;
+  padding-top: calc(var(--band-tail) + 6px); /* at scroll 0 the first blocks sit below the band's fade, not under it */
   /* padding-bottom is inline: padBottom() in Grid.tsx */
 }
 .gutter {
+  position: sticky;
+  left: 0;
+  z-index: 4;
   width: var(--gutter);
   flex: none;
-  position: relative;
   font-size: 11px;
   font-variant-numeric: tabular-nums;
   color: var(--fg-38);
+  background: rgba(5, 5, 5, 0.72);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
 .hour {
   position: absolute;
@@ -205,22 +231,11 @@ button {
   border-radius: 8px;
   box-shadow: 0 0 10px rgba(47, 211, 154, 0.5);
 }
-.strip {
-  flex: 1;
-  min-width: 0;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-snap-type: x mandatory;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
-}
-.strip::-webkit-scrollbar {
-  display: none;
-}
 .cols {
   position: relative;
+  flex: 1;
+  min-width: 0;
   display: flex;
-  width: calc(100% * 6 / var(--n));
 }
 .col {
   position: relative;
@@ -231,10 +246,10 @@ button {
 /* ponytail: ~90 backdrop-filtered chips; drop the blur on .set if old iPhones jank while scrolling. */
 .set {
   position: absolute;
-  left: 2px;
-  right: 2px;
+  left: 1px;
+  right: 1px;
   overflow: hidden;
-  padding: 6px;
+  padding: 6px 5px;
   display: flex;
   flex-direction: column;
   gap: 3px;
@@ -278,7 +293,7 @@ button {
   background: var(--amber-fill);
   color: var(--amber-text);
 }
-.grid.filter .set:not(.starred) {
+.scroller.filter .set:not(.starred) {
   opacity: 0.12;
   pointer-events: none;
 }
@@ -299,7 +314,7 @@ button {
 }
 .sep-text {
   position: sticky;
-  left: 0;
+  left: var(--gutter);
   display: inline-flex;
   flex-direction: column;
   gap: 5px;
@@ -363,13 +378,20 @@ button {
   color: var(--amber);
 }
 
-/* sheets */
+/* sheets: always mounted, slide in and out */
 .backdrop {
   position: fixed;
   inset: 0;
   z-index: 10;
   background: rgba(0, 0, 0, 0.45);
   touch-action: none;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+.backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
 }
 .sheet {
   position: fixed;
@@ -385,13 +407,20 @@ button {
   -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);
   border-radius: 26px 26px 0 0;
-  animation: rise 0.25s ease-out;
+  transform: translateY(100%);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.2s;
 }
-@keyframes rise {
-  from {
-    transform: translateY(40px);
-    opacity: 0;
-  }
+.sheet.open {
+  transform: none;
+  opacity: 1;
+  pointer-events: auto;
+}
+.sheet.dragging {
+  transition: none;
 }
 .handle {
   flex: none;
@@ -474,6 +503,7 @@ button {
   outline: none;
   color: var(--fg);
   font: inherit;
+  font-size: 16px; /* below 16px iOS zooms the page when the field is focused */
   -webkit-appearance: none;
   appearance: none;
 }
@@ -550,9 +580,9 @@ mark {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .band.settled .fade,
-  .sheet {
+  .settled .fade,
+  .sheet,
+  .backdrop {
     transition: none;
-    animation: none;
   }
 }

@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState } from 'preact/hooks'
+import type { RefObject } from 'preact'
+import { useEffect, useState } from 'preact/hooks'
 import { artistOf, sets, stageName, weekdayOf } from './data'
 import { Magnifier, Star } from './icons'
 import { search, type Hit } from './search'
 import { Sheet } from './Sheet'
 import { countdown, fmtRange, t } from './time'
-import type { FestivalSet } from './types'
 
 function Highlight({ text, range }: { text: string; range: [number, number] | null }) {
   if (!range) return <>{text}</>
@@ -40,62 +40,41 @@ function Row({ hit, now, starred, onOpen }: { hit: Hit; now: number; starred: bo
   )
 }
 
-export function SearchSheet({ now, starred, onOpen, onClose }: { now: number; starred: string[]; onOpen: (id: string) => void; onClose: () => void }) {
+/** Always mounted: the dock focuses `inputRef` synchronously in the tap handler (iOS only raises the keyboard then). */
+export function SearchSheet({ open, now, starred, inputRef, onOpen, onClose }: { open: boolean; now: number; starred: string[]; inputRef: RefObject<HTMLInputElement>; onOpen: (id: string) => void; onClose: () => void }) {
   const [q, setQ] = useState('')
-  const input = useRef<HTMLInputElement>(null)
-  useEffect(() => input.current?.focus(), [])
+  // Clear on close, after the slide-out, never on open: a query typed right after the tap must survive.
+  useEffect(() => {
+    if (open) return
+    inputRef.current?.blur()
+    const id = setTimeout(() => setQ(''), 350)
+    return () => clearTimeout(id)
+  }, [open])
 
-  const rest = (s: FestivalSet): Hit => ({ set: s, title: null, stage: null })
-  const starredSets = sets.filter((s) => starred.includes(s.id))
-  const upcoming = starredSets.filter((s) => now < t(s.end))
-  const earlier = starredSets.filter((s) => now >= t(s.end))
-  const hits = search(q, sets, (s) => artistOf(s)?.name ?? '', stageName)
-  const isStarred = (s: FestivalSet) => starred.includes(s.id)
+  const hits = q.trim() ? search(q, sets, (s) => artistOf(s)?.name ?? '', stageName) : []
 
   return (
-    <Sheet top="8vh" label="Search" onClose={onClose}>
+    <Sheet open={open} top="8vh" label="Search" onClose={onClose}>
       <label class="frost input">
         <Magnifier />
         <input
-          ref={input}
+          ref={inputRef}
           type="search"
           placeholder="Artist or stage"
           enterKeyHint="done"
           autocomplete="off"
+          tabIndex={open ? 0 : -1}
           value={q}
           onInput={(e) => setQ((e.target as HTMLInputElement).value)}
-          onKeyDown={(e) => e.key === 'Enter' && input.current?.blur()}
+          onKeyDown={(e) => e.key === 'Enter' && inputRef.current?.blur()}
         />
       </label>
-      {q.trim() ? (
-        <div class="rows">
-          {hits.map((h) => (
-            <Row key={h.set.id} hit={h} now={now} starred={isStarred(h.set)} onOpen={onOpen} />
-          ))}
-          {hits.length === 0 && <p class="muted empty">Nothing matches.</p>}
-        </div>
-      ) : (
-        <>
-          <p class="label">Starred · Next up</p>
-          <div class="rows">
-            {upcoming.map((s) => (
-              <Row key={s.id} hit={rest(s)} now={now} starred onOpen={onOpen} />
-            ))}
-            {starredSets.length === 0 && <p class="muted empty">Star a set and it shows up here.</p>}
-          </div>
-          {earlier.length > 0 && (
-            <>
-              <p class="label">Earlier</p>
-              <div class="rows earlier">
-                {earlier.map((s) => (
-                  <Row key={s.id} hit={rest(s)} now={now} starred onOpen={onOpen} />
-                ))}
-              </div>
-            </>
-          )}
-        </>
-      )}
+      <div class="rows">
+        {hits.map((h) => (
+          <Row key={h.set.id} hit={h} now={now} starred={starred.includes(h.set.id)} onOpen={onOpen} />
+        ))}
+        {q.trim() && hits.length === 0 && <p class="muted empty">Nothing matches.</p>}
+      </div>
     </Sheet>
   )
 }
-

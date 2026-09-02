@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'preact/hooks'
+import { useEffect, useRef, useState } from 'preact/hooks'
 import { ArtistSheet } from './ArtistSheet'
 import { setsById } from './data'
 import { Dock, type DockMode } from './Dock'
@@ -62,6 +62,11 @@ export function App() {
   const openSet = hash.startsWith('#set/') ? setsById.get(decodeURIComponent(hash.slice(5))) : undefined
   const searchOpen = hash === '#search'
   const open = (id: string) => openSheet('#set/' + id)
+  const searchInput = useRef<HTMLInputElement>(null)
+  const openSearch = () => {
+    searchInput.current?.focus() // inside the tap's own call stack, or iOS keeps the keyboard down
+    openSheet('#search')
+  }
 
   const [toast, setToast] = useState(() => sessionStorage.getItem(UPDATED_KEY) === '1')
   useEffect(() => {
@@ -77,9 +82,9 @@ export function App() {
     <>
       <div class="bg" aria-hidden="true" />
       <Grid now={now} starred={starred} filter={filter} onOpen={open} />
-      {openSet && <ArtistSheet set={openSet} now={now} onClose={closeSheet} />}
-      {searchOpen && <SearchSheet now={now} starred={starred} onOpen={open} onClose={closeSheet} />}
-      <Dock mode={mode} onFilter={toggleFilter} onSearch={() => openSheet('#search')} onStar={() => openSet && toggleStar(openSet.id)} onClose={closeSheet} />
+      <ArtistSheet set={openSet} now={now} onClose={closeSheet} />
+      <SearchSheet open={searchOpen} now={now} starred={starred} inputRef={searchInput} onOpen={open} onClose={closeSheet} />
+      <Dock mode={mode} onFilter={toggleFilter} onSearch={openSearch} onStar={() => openSet && toggleStar(openSet.id)} onClose={closeSheet} />
       {toast && (
         <div class="toast frost" role="status">
           Timetable updated

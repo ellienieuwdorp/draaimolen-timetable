@@ -22,7 +22,7 @@ const ready = (page: Page) => expect(page.locator('.set').first()).toBeVisible()
 const dayLabel = (page: Page) => page.locator('.band-row1 .on')
 const box = (page: Page, sel: string) => page.locator(sel).first().evaluate((el) => el.getBoundingClientRect().toJSON())
 /** Opaque part of the band: offsetHeight minus the transparent fade tail. */
-const bandOpaque = (page: Page) => page.locator('.band').evaluate((el: HTMLElement) => el.offsetHeight - parseFloat(getComputedStyle(el).paddingBottom))
+const bandOpaque = (page: Page) => page.locator('.band').evaluate((el: HTMLElement) => el.getBoundingClientRect().bottom - parseFloat(getComputedStyle(el).paddingBottom))
 
 /** Records, per animation frame from the very first script, which day label is `.on` and at what opacity. */
 const recordFrames = (page: Page) =>
@@ -31,7 +31,7 @@ const recordFrames = (page: Page) =>
     ;(window as unknown as { __frames: string[] }).__frames = frames
     const tick = () => {
       const on = document.querySelector<HTMLElement>('.band-row1 .on')
-      const s = on ? `${on.textContent!.trim().split(' ')[0]}@${getComputedStyle(on).opacity}/y${Math.round(scrollY)}` : 'none'
+      const s = on ? `${on.textContent!.trim().split(' ')[0]}@${getComputedStyle(on).opacity}/y${Math.round(document.querySelector('.scroller')!.scrollTop)}` : 'none'
       if (frames[frames.length - 1] !== s) frames.push(s)
       if (frames.length < 300) requestAnimationFrame(tick)
     }
@@ -70,15 +70,15 @@ test.describe('cold open paints the right day first', () => {
   test('reload while scrolled into Saturday restores the position and paints Saturday first', async ({ page }) => {
     await page.goto(FRI)
     await ready(page)
-    await page.locator('.set[data-id="sat-strobe-1630"]').scrollIntoViewIfNeeded()
+    await page.locator('.set[data-id="sat-strobe-1630"]').evaluate((el) => el.scrollIntoView({ block: 'start' }))
     await expect(dayLabel(page)).toContainText('Saturday')
     await page.waitForTimeout(400) // scroll save debounce
-    const y = await page.evaluate(() => scrollY)
+    const y = await page.evaluate(() => document.querySelector('.scroller')!.scrollTop)
     await recordFrames(page)
     await page.reload()
     await ready(page)
     await page.waitForTimeout(400)
-    expect(Math.abs((await page.evaluate(() => scrollY)) - y)).toBeLessThanOrEqual(2)
+    expect(Math.abs((await page.evaluate(() => document.querySelector('.scroller')!.scrollTop)) - y)).toBeLessThanOrEqual(2)
     const f = await frames(page)
     test.info().annotations.push({ type: 'frames', description: f.filter((x) => x !== 'none').slice(0, 8).join(' ') })
     expect(daysSeen(f)).toEqual(['Saturday'])
@@ -92,17 +92,17 @@ test('day label switches exactly when the separator day name slides under the op
   await ready(page)
   const opaque = await bandOpaque(page)
   const name = page.locator('.sep').filter({ hasText: 'Saturday' }).locator('b')
-  const nameDocTop = await name.evaluate((el) => el.getBoundingClientRect().top + scrollY)
-  await page.evaluate((y) => scrollTo(0, y), nameDocTop - opaque - 6) // day name 6px below the opaque edge
+  const nameDocTop = await name.evaluate((el) => el.getBoundingClientRect().top + document.querySelector('.scroller')!.scrollTop)
+  await page.evaluate((y) => document.querySelector('.scroller')!.scrollTo(0, y), nameDocTop - opaque - 6) // day name 6px below the opaque edge
   await expect(dayLabel(page)).toContainText('Friday')
   await shot(page, info, 'r3-switch-before')
-  await page.evaluate((y) => scrollTo(0, y), nameDocTop - opaque + 6) // 6px under it
+  await page.evaluate((y) => document.querySelector('.scroller')!.scrollTo(0, y), nameDocTop - opaque + 6) // 6px under it
   await expect(dayLabel(page)).toContainText('Saturday')
   await page.waitForTimeout(300)
   await shot(page, info, 'r3-switch-after')
   // the separator's day name is now hidden behind the opaque band, not readable twice
   expect(await name.evaluate((el) => el.getBoundingClientRect().top)).toBeLessThan(opaque)
-  await page.evaluate((y) => scrollTo(0, y), nameDocTop - opaque - 6)
+  await page.evaluate((y) => document.querySelector('.scroller')!.scrollTo(0, y), nameDocTop - opaque - 6)
   await expect(dayLabel(page)).toContainText('Friday')
 })
 
@@ -156,7 +156,7 @@ test('every live/hybrid block keeps a visible mint marker inside its box', async
 test.describe('grid end', () => {
   const gapBelowLastSet = (page: Page) =>
     page.evaluate(() => {
-      scrollTo(0, document.documentElement.scrollHeight)
+      document.querySelector('.scroller')!.scrollTo(0, document.querySelector('.scroller')!.scrollHeight)
       const last = Math.max(...[...document.querySelectorAll('.set')].map((e) => e.getBoundingClientRect().bottom))
       return innerHeight - last
     })
@@ -271,7 +271,7 @@ test('rotate to landscape and back: columns fit, stage names aligned, no overflo
   await page.goto(FRI)
   await ready(page)
   const colW = (await box(page, '.col')).width
-  await page.locator('.strip').evaluate((el, x) => (el.scrollLeft = x), colW * 3)
+  await page.locator('.scroller').evaluate((el, x) => (el.scrollLeft = x), colW * 2)
   await page.waitForTimeout(300)
   const check = async (label: string) => {
     const w = await page.evaluate(() => document.documentElement.clientWidth)
@@ -279,7 +279,7 @@ test('rotate to landscape and back: columns fit, stage names aligned, no overflo
     expect(overflow, `${label}: horizontal overflow`).toBeLessThanOrEqual(0)
     const perView = w < 768 ? 3 : 6
     const cols = await page.locator('.col').evaluateAll((els) => els.map((el) => el.getBoundingClientRect().toJSON()))
-    expect(cols.filter((r) => r.left >= 39 && r.right <= w + 1), `${label}: columns in view`).toHaveLength(perView)
+    expect(cols.filter((r) => r.left >= 33 && r.right <= w + 1), `${label}: columns in view`).toHaveLength(perView)
     const c = cols.map((r) => r.left)
     const s = await page.locator('.stages.on .stage-cell').evaluateAll((els) => els.map((el) => el.getBoundingClientRect().left))
     s.forEach((x, i) => expect(Math.abs(x - c[i]), `${label}: stage ${i} x=${x} col x=${c[i]}`).toBeLessThan(1.5))

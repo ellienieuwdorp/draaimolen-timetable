@@ -7,7 +7,7 @@ const data: Data = JSON.parse(readFileSync(new URL('../public/data.json', import
 
 const at = (iso: string) => `/?now=${iso}`
 const FRI = at('2026-09-04T19:40')
-const GUTTER = 40
+const GUTTER = 34
 
 const errors: string[] = []
 test.beforeEach(({ page }) => {
@@ -49,8 +49,8 @@ test.describe('time states', () => {
     await expect(page.locator('.stages.on .stage-cell')).toHaveText('013')
     const line = await box(page, '.now-line')
     const h = info.project.use.viewport!.height
-    // Thursday starts the document: 1/3-down is impossible, the page clamps at scrollY 0.
-    expect(await page.evaluate(() => scrollY)).toBe(0)
+    // Thursday starts the document: 1/3-down is impossible, the page clamps at document.querySelector('.scroller')!.scrollTop 0.
+    expect(await page.evaluate(() => document.querySelector('.scroller')!.scrollTop)).toBe(0)
     expect(line.top).toBeGreaterThan(0)
     expect(line.top).toBeLessThan(h / 3 + 4)
     // all three Thursday sets are in view, in the first column
@@ -147,26 +147,31 @@ test.describe('layout', () => {
     await align()
     if (perView === 3) {
       const colW = cols[0].width
-      await page.locator('.strip').evaluate((el, x) => (el.scrollLeft = x), colW * 3)
+      await page.locator('.scroller').evaluate((el, x) => (el.scrollLeft = x), colW * 2)
       await page.waitForTimeout(300)
-      const left = await page.locator('.strip').evaluate((el) => el.scrollLeft)
-      expect(Math.abs(left - colW * 3)).toBeLessThan(2)
+      const left = await page.locator('.scroller').evaluate((el) => el.scrollLeft)
+      expect(Math.abs(left - colW * 2)).toBeLessThan(2)
       await align()
-      const visibleNow = await page.locator('.col').evaluateAll((els, w) => els.map((el, i) => [i, el.getBoundingClientRect()] as const).filter(([, r]) => r.left >= 39 && r.right <= w + 1).map(([i]) => i), width)
-      expect(visibleNow).toEqual([3, 4, 5])
+      const visibleNow = await page.locator('.col').evaluateAll((els, w) => els.map((el, i) => [i, el.getBoundingClientRect()] as const).filter(([, r]) => r.left >= 33 && r.right <= w + 1).map(([i]) => i), width)
+      expect(visibleNow).toEqual([2, 3, 4]) // three full columns; the fifth peeks in on the right
       await shot(page, info, 'swiped')
-      await page.locator('.strip').evaluate((el) => (el.scrollLeft = 0))
+      await page.locator('.scroller').evaluate((el) => (el.scrollLeft = 0))
     }
   })
 
   test('top band covers the notch area and is opaque at y=0', async ({ page }, info) => {
     await page.goto(FRI)
     await ready(page)
+    const row1 = page.locator('.band-row1')
+    await expect(row1).toHaveCSS('position', 'fixed')
+    expect(await row1.evaluate((el) => el.getBoundingClientRect().top)).toBe(0)
+    await expect(row1).toHaveCSS('background-color', 'rgb(5, 5, 5)')
     const band = page.locator('.band')
-    const pt = await band.evaluate((el) => getComputedStyle(el).paddingTop)
-    expect(parseFloat(pt)).toBeGreaterThanOrEqual(0)
-    const bg = await band.evaluate((el) => getComputedStyle(el).backgroundImage)
-    expect(bg).toMatch(/^linear-gradient\(rgb\(5, 5, 5\)/)
+    await expect(band).toHaveCSS('position', 'sticky')
+    await expect(band).toHaveCSS('background-color', 'rgb(5, 5, 5)')
+    // the stage row starts exactly where the fixed day row ends: one continuous opaque band
+    const r1 = await row1.evaluate((el) => el.getBoundingClientRect().bottom)
+    expect(Math.abs((await band.evaluate((el) => el.getBoundingClientRect().top)) - r1)).toBeLessThan(1)
     const raw = await page.screenshot({ path: `test-results/screens/${info.project.name}-band.png` })
     const { data: px, info: meta } = await sharp(raw).raw().toBuffer({ resolveWithObject: true })
     const sample = (x: number, y: number) => {
@@ -177,8 +182,6 @@ test.describe('layout', () => {
       const [r, g, b] = sample(x, 0)
       expect(Math.max(r, g, b), `pixel at (${x},0) = ${r},${g},${b}`).toBeLessThanOrEqual(8)
     }
-    await expect(band).toHaveCSS('position', 'sticky')
-    expect(await band.evaluate((el) => el.getBoundingClientRect().top)).toBe(0)
   })
 
   test('day label follows the Saturday separator', async ({ page }, info) => {
@@ -186,14 +189,14 @@ test.describe('layout', () => {
     await ready(page)
     await expect(dayLabel(page)).toContainText('Friday')
     const sep = page.locator('.sep').filter({ hasText: 'Saturday' })
-    const sepDocTop = await sep.evaluate((el) => el.getBoundingClientRect().top + scrollY)
-    const bandH = await page.locator('.band').evaluate((el: HTMLElement) => el.offsetHeight)
+    const sepDocTop = await sep.evaluate((el) => el.getBoundingClientRect().top + document.querySelector('.scroller')!.scrollTop)
+    const bandH = await page.locator('.band').evaluate((el: HTMLElement) => el.getBoundingClientRect().bottom - parseFloat(getComputedStyle(el).paddingBottom))
     // the label switches once the separator's day name (16px below its hairline) is under the opaque part of the band
-    await page.evaluate((y) => scrollTo(0, y), sepDocTop - bandH + 60)
+    await page.evaluate((y) => document.querySelector('.scroller')!.scrollTo(0, y), sepDocTop - bandH + 60)
     await expect(dayLabel(page)).toContainText('Saturday')
     await expect(dayLabel(page)).toContainText('Saturday · 5 Sep · 12:00 – 00:30')
     await shot(page, info, 'day-switch')
-    await page.evaluate((y) => scrollTo(0, y), sepDocTop - bandH - 60)
+    await page.evaluate((y) => document.querySelector('.scroller')!.scrollTo(0, y), sepDocTop - bandH - 60)
     await expect(dayLabel(page)).toContainText('Friday')
   })
 
@@ -280,7 +283,7 @@ test.describe('dock', () => {
     }
     expect(btns[0].right + 8).toBeCloseTo(btns[1].left, 0)
     expect(vw.width - btns[1].right).toBeCloseTo(16, 0)
-    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight))
+    await page.evaluate(() => document.querySelector('.scroller')!.scrollTo(0, document.querySelector('.scroller')!.scrollHeight))
     const lastBottom = await page.evaluate(() => Math.max(...[...document.querySelectorAll('.set')].map((e) => e.getBoundingClientRect().bottom)))
     expect(lastBottom, 'content ends above the dock at page bottom').toBeLessThan(btns[0].top)
     await shot(page, info, 'dock-bottom')
@@ -386,21 +389,16 @@ test.describe('artist sheet', () => {
 // ---------- search ----------
 
 test.describe('search', () => {
-  test('at rest: starred in start order with EARLIER', async ({ page }, info) => {
-    await seedStars(page, ['sat-strobe-2230', 'fri-forest-rave-1900', 'fri-aura-1200', 'fri-forest-rave-2100'])
+  test('at rest the sheet is empty; starred results carry a star', async ({ page }, info) => {
+    await seedStars(page, ['fri-forest-rave-1900', 'fri-forest-rave-2100'])
     await page.goto(FRI)
     await ready(page)
     await page.getByRole('button', { name: 'Search' }).click()
     const sheet = page.getByRole('dialog')
-    await expect(sheet.locator('.label').nth(0)).toHaveText(/starred · next up/i)
-    await expect(sheet.locator('.label').nth(1)).toHaveText(/earlier/i)
-    const upcoming = await sheet.locator('.rows:not(.earlier) .row .row-title').allTextContents()
-    expect(upcoming).toEqual(['DJ Nobu', 'Eris Drew b2b Objekt', 'Lena Willikens b2b ¥ØU$UK€ ¥UK1MAT$U'])
-    await expect(sheet.locator('.rows:not(.earlier) .row').nth(0).locator('.mint')).toHaveText('on now')
-    await expect(sheet.locator('.rows:not(.earlier) .row').nth(1)).toContainText('Fri 21:00 – 23:00 · Forest Rave · in 1 h 20')
-    await expect(sheet.locator('.rows.earlier .row-title')).toHaveText(['Annebel b2b Carré'])
-    await expect(sheet.locator('.rows.earlier')).toHaveCSS('opacity', '0.4')
-    await expect(sheet.locator('.row .amber')).toHaveCount(4)
+    await expect(sheet.locator('.row')).toHaveCount(0)
+    await expect(sheet.locator('.label')).toHaveCount(0)
+    await page.getByPlaceholder('Artist or stage').fill('forest')
+    await expect(sheet.locator('.row .amber')).toHaveCount(2)
     await shot(page, info, 'search-rest')
   })
 
