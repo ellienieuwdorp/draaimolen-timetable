@@ -8,6 +8,7 @@ import { closeSheet, openSheet, useHash } from './nav'
 import { SearchSheet } from './SearchSheet'
 import { readStarred, readStarredIdb, UPDATED_KEY, writeStarred } from './store'
 import { getNow } from './time'
+import { track } from './track'
 
 const FILTER_KEY = 'draaimolen:filter'
 const HINT_KEY = 'draaimolen:hint'
@@ -44,12 +45,14 @@ export function App() {
   useEffect(() => {
     if (!starred.length) readStarredIdb().then((ids) => ids.length && setStarred(ids))
   }, [])
-  const toggleStar = (id: string) =>
+  const toggleStar = (id: string) => {
+    track(starred.includes(id) ? 'unstar' : 'star', { set: id })
     setStarred((prev) => {
       const next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
       writeStarred(next)
       return next
     })
+  }
 
   const [filter, setFilter] = useState(() => sessionStorage.getItem(FILTER_KEY) === '1')
   const toggleFilter = () =>
@@ -66,6 +69,7 @@ export function App() {
   const openSearch = () => {
     searchInput.current?.focus() // inside the tap's own call stack, or iOS keeps the keyboard down
     openSheet('#search')
+    track('search')
   }
 
   const [toast, setToast] = useState(() => sessionStorage.getItem(UPDATED_KEY) === '1')
