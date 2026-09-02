@@ -21,7 +21,7 @@
   --radius: 14px;
   --gutter: 34px;
   --n: 3.15; /* three full columns and a sliver of the fourth: the hint that there are more stages */
-  --band-tail: 36px;
+  --band-tail: 22px;
   --row1-h: 34px;
   --body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --druk: 'Druk Wide', 'Arial Black', Impact, sans-serif;
@@ -191,7 +191,7 @@ button {
 }
 .body {
   display: flex;
-  padding-top: 12px; /* the first blocks start just inside the band's soft tail */
+  padding-top: 26px; /* at scroll 0 the first hour label clears the band's tail; scrolled content still dissolves under it */
   /* padding-bottom is inline: padBottom() in Grid.tsx */
 }
 .gutter {
