@@ -207,6 +207,16 @@ button {
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
 }
+/* the body's top padding would leave the gutter strip starting below the band; carry it up to the header */
+.gutter::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -26px;
+  height: 26px;
+  background: inherit;
+}
 .hour {
   position: absolute;
   right: 4px;
