@@ -436,6 +436,8 @@ button {
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
+  /* own compositing layer: without it iOS paints the scrolling grid over the track fill (but under the thumb) */
+  transform: translateZ(0);
 }
 .seg::before {
   content: '';
