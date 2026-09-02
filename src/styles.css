@@ -343,7 +343,7 @@ button {
 }
 .sentinel {
   position: absolute;
-  top: 16px; /* the day name's top edge (= .sep-text padding): the label switches when the heading goes under the band */
+  top: 0; /* the separator's top edge: the label switches when a separator touches the band */
   left: 0;
   right: 0; /* full width, so it stays observable however far the columns are scrolled sideways */
   height: 1px;

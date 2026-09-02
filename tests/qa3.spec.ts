@@ -87,22 +87,20 @@ test.describe('cold open paints the right day first', () => {
 
 // ---------- fix 4: switch point = the separator's day name under the opaque band ----------
 
-test('day label switches exactly when the separator day name slides under the opaque band', async ({ page }, info) => {
+test('day label switches exactly when the separator touches the band', async ({ page }, info) => {
   await page.goto(FRI)
   await ready(page)
-  const opaque = await bandOpaque(page)
-  const name = page.locator('.sep').filter({ hasText: 'Saturday' }).locator('b')
-  const nameDocTop = await name.evaluate((el) => el.getBoundingClientRect().top + document.querySelector('.scroller')!.scrollTop)
-  await page.evaluate((y) => document.querySelector('.scroller')!.scrollTo(0, y), nameDocTop - opaque - 6) // day name 6px below the opaque edge
+  const edge = await page.locator('.band').evaluate((el) => el.getBoundingClientRect().bottom)
+  const sep = page.locator('.sep').filter({ hasText: 'Saturday' })
+  const sepDocTop = await sep.evaluate((el) => el.getBoundingClientRect().top + document.querySelector('.scroller')!.scrollTop)
+  await page.evaluate((y) => document.querySelector('.scroller')!.scrollTo(0, y), sepDocTop - edge - 6) // separator 6px below the band
   await expect(dayLabel(page)).toContainText('Friday')
   await shot(page, info, 'r3-switch-before')
-  await page.evaluate((y) => document.querySelector('.scroller')!.scrollTo(0, y), nameDocTop - opaque + 6) // 6px under it
+  await page.evaluate((y) => document.querySelector('.scroller')!.scrollTo(0, y), sepDocTop - edge + 6) // touching the band
   await expect(dayLabel(page)).toContainText('Saturday')
   await page.waitForTimeout(300)
   await shot(page, info, 'r3-switch-after')
-  // the separator's day name is now hidden behind the opaque band, not readable twice
-  expect(await name.evaluate((el) => el.getBoundingClientRect().top)).toBeLessThan(opaque)
-  await page.evaluate((y) => document.querySelector('.scroller')!.scrollTo(0, y), nameDocTop - opaque - 6)
+  await page.evaluate((y) => document.querySelector('.scroller')!.scrollTo(0, y), sepDocTop - edge - 6)
   await expect(dayLabel(page)).toContainText('Friday')
 })
 
@@ -236,16 +234,13 @@ test.describe('now-pill vs hour labels', () => {
 
 // ---------- hunts ----------
 
-test('saturday 08:00 opens on Saturday: first sets under the band, separator tucked away', async ({ page }, info) => {
+test('saturday 08:00 opens on the Saturday separator, heading visible', async ({ page }, info) => {
   await page.goto(at('2026-09-05T08:00'))
   await ready(page)
-  const opaque = await bandOpaque(page)
   const tailEnd = await page.locator('.band').evaluate((el) => el.getBoundingClientRect().bottom)
   const sep = page.locator('.sep').filter({ hasText: 'Saturday' })
-  expect(await sep.locator('b').evaluate((el) => el.getBoundingClientRect().top), 'separator heading under the opaque band').toBeLessThan(opaque)
-  const firstSet = await page.locator('.set[data-id="sat-strobe-1200"]').evaluate((el) => el.getBoundingClientRect().top)
-  expect(firstSet - tailEnd, "Saturday's first sets start just below the band's fade").toBeGreaterThan(0)
-  expect(firstSet - tailEnd).toBeLessThan(14)
+  expect(Math.abs((await sep.evaluate((el) => el.getBoundingClientRect().top)) - (tailEnd - 2)), 'Saturday separator right under the band').toBeLessThan(2)
+  expect(await sep.locator('b').evaluate((el) => el.getBoundingClientRect().top), 'its heading visible below the fade').toBeGreaterThan(tailEnd)
   await page.waitForTimeout(300)
   await shot(page, info, 'r3-sat-morning')
   const text = await dayLabel(page).textContent()
@@ -402,9 +397,10 @@ test('day switch: follows the scroll, and tapping a day scrolls there', async ({
   await expect(dayLabel(page)).toContainText('Saturday')
   await expect(seg.getByRole('radio', { name: 'Sat' })).toHaveAttribute('aria-checked', 'true')
   await page.waitForTimeout(900)
-  // the Saturday separator sits just under the band, like the Saturday-morning open
-  const name = page.locator('.sep').filter({ hasText: 'Saturday' }).locator('b')
-  expect(await name.evaluate((el) => el.getBoundingClientRect().top)).toBeLessThan(await bandOpaque(page))
+  // the Saturday separator sits right under the band, heading visible: the anchor for where you are
+  const tailEnd = await page.locator('.band').evaluate((el) => el.getBoundingClientRect().bottom)
+  const sepTop = await page.locator('.sep').filter({ hasText: 'Saturday' }).evaluate((el) => el.getBoundingClientRect().top)
+  expect(Math.abs(sepTop - (tailEnd - 2))).toBeLessThan(2)
   // scrolling back by hand moves the switch too
   await page.locator('.set[data-id="fri-tunnel-1900"]').evaluate((el) => el.scrollIntoView({ block: 'start' }))
   await expect(dayLabel(page)).toContainText('Friday')

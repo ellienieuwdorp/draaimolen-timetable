@@ -272,7 +272,7 @@ test.describe('dock', () => {
     await page.goto(FRI)
     await ready(page)
     const vw = info.project.use.viewport!
-    const btns = await page.locator('.dock button').evaluateAll((els) => els.map((el) => el.getBoundingClientRect().toJSON()))
+    const btns = await page.locator('.dock-right button').evaluateAll((els) => els.map((el) => el.getBoundingClientRect().toJSON()))
     expect(btns).toHaveLength(2)
     for (const b of btns) {
       expect(b.width).toBe(48)

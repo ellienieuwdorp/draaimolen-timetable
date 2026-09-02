@@ -75,16 +75,16 @@ export function Grid({ now, starred, filter, onOpen, onDayChange, scrollToDay }:
     if (dayIdx >= 0 && !busy.current) onDayChange(dayIdx)
   }, [dayIdx])
 
-  // Viewport y of the bottom edge of the opaque part of the band (its transparent fade tail is the padding-bottom).
-  const opaqueBottom = () => band.current!.getBoundingClientRect().bottom - parseFloat(getComputedStyle(band.current!).paddingBottom)
+  // Viewport y where the band's fade ends: a separator whose top edge has reached it belongs to the day shown in the band.
+  const bandEdge = () => band.current!.getBoundingClientRect().bottom
   const sentinels = () => [...cols.current!.querySelectorAll<HTMLElement>('.sentinel')]
-  // Day label = number of separator headings that have slid under the opaque band.
-  const seedDay = () => setDayIdx(sentinels().filter((el) => el.getBoundingClientRect().top < opaqueBottom()).length)
+  // Day label = number of separators whose top edge has reached the band.
+  const seedDay = () => setDayIdx(sentinels().filter((el) => el.getBoundingClientRect().top < bandEdge()).length)
   // The observer only says "something crossed"; the label is always re-measured, because an entry's recorded state can
   // predate a scrollTo() that happened in the same frame.
   const observe = () => {
     const sc = scroller.current!
-    const inset = opaqueBottom() - sc.getBoundingClientRect().top
+    const inset = bandEdge() - sc.getBoundingClientRect().top
     const io = new IntersectionObserver(seedDay, { root: sc, rootMargin: `-${inset}px 0px 0px 0px` })
     sentinels().forEach((el) => io.observe(el))
     return io
@@ -103,8 +103,8 @@ export function Grid({ now, starred, filter, onOpen, onDayChange, scrollToDay }:
       sc.scrollTop = scY(y) - (innerHeight / 3 - sc.getBoundingClientRect().top) // one third down the viewport, not the scroller
       return true
     }
-    // scrollTop that puts a day's first hour line just below the band's fade, its separator tucked under the band
-    const dayTop = (i: number) => Math.max(0, sc.scrollTop + cols.current!.getBoundingClientRect().top + blocks[i].top - band.current!.getBoundingClientRect().bottom - 6)
+    // scrollTop that puts a day's separator right under the band: its top edge 2px inside the end of the fade, heading visible
+    const dayTop = (i: number) => (i === 0 ? 0 : sc.scrollTop + sentinels()[i - 1].getBoundingClientRect().top - bandEdge() + 2)
     const initial = () => {
       if (scrollToNow()) return
       const n = getNow()
@@ -112,7 +112,7 @@ export function Grid({ now, starred, filter, onOpen, onDayChange, scrollToDay }:
       const bandH = band.current!.offsetHeight
       if (n < fri.opens) sc.scrollTop = scY(fri.top) - bandH
       else if (n < sat.opens - 8 * 3600e3) sc.scrollTop = scY(fri.top + fri.height) - sc.clientHeight * 0.8
-      else if (n < sat.opens) sc.scrollTop = dayTop(2) // Saturday's first sets under the band; the label already reads Saturday
+      else if (n < sat.opens) sc.scrollTop = dayTop(2) // on the Saturday separator; the label already reads Saturday
       else sc.scrollTop = scY(sat.top) - bandH
     }
     const saved = sessionStorage.getItem(SCROLL_KEY)
