@@ -205,7 +205,7 @@ button {
 .body {
   display: flex;
   padding-top: 26px; /* at scroll 0 the first hour label clears the band's tail; scrolled content still dissolves under it */
-  /* padding-bottom is inline: padBottom() in Grid.tsx */
+  padding-bottom: var(--pad-bottom); /* set inline by padBottom() in Grid.tsx */
 }
 .gutter {
   position: sticky;
@@ -228,6 +228,16 @@ button {
   right: 0;
   top: -26px;
   height: 26px;
+  background: inherit;
+}
+/* ...and down through the bottom padding, so the strip reaches the end of the scroll */
+.gutter::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: var(--pad-bottom);
   background: inherit;
 }
 .hour {

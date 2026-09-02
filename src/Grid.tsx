@@ -92,7 +92,7 @@ export function Grid({ now, starred, filter, onOpen }: { now: number; starred: s
       const n = getNow()
       const y = yOf(n)
       if (y == null) return false
-      body.current!.style.paddingBottom = padBottom(n) // the `now` prop can be minutes stale right after a long time hidden
+      body.current!.style.setProperty('--pad-bottom', padBottom(n)) // the `now` prop can be minutes stale right after a long time hidden
       sc.scrollTop = scY(y) - (innerHeight / 3 - sc.getBoundingClientRect().top) // one third down the viewport, not the scroller
       return true
     }
@@ -157,7 +157,7 @@ export function Grid({ now, starred, filter, onOpen }: { now: number; starred: s
       <div class={'scroller' + (filter ? ' filter' : '')} ref={scroller}>
         <div class="content">
           <StagesRow dayIdx={dayIdx} settled={settled} bandRef={band} />
-          <div class="body" ref={body} style={{ paddingBottom: padBottom(now) }}>
+          <div class="body" ref={body} style={{ '--pad-bottom': padBottom(now) }}>
             <div class="gutter" style={{ height: totalHeight }}>
               {blocks.flatMap((b) => {
                 const labels = []
