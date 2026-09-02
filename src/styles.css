@@ -23,9 +23,7 @@
   --n: 3.15; /* three full columns and a sliver of the fourth: the hint that there are more stages */
   --band-tail: 22px;
   --row1-h: 34px;
-  /* iOS lays a feathered blur over the status-bar area that reaches past env(safe-area-inset-top); on notched devices push the
-     day row a further 14px down so the text sits below it. min() makes the extra 0 where there is no inset at all. */
-  --top-inset: calc(env(safe-area-inset-top, 0px) + min(14px, env(safe-area-inset-top, 0px)));
+  --top-inset: env(safe-area-inset-top, 0px);
   --body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --druk: 'Druk Wide', 'Arial Black', Impact, sans-serif;
   color-scheme: dark;
@@ -33,6 +31,13 @@
 @media (min-width: 768px) {
   :root {
     --n: 6;
+  }
+}
+/* Installed on an iOS home screen, the system lays a feathered blur over the status-bar area that reaches past the inset;
+   push the day row 14px further down so its text sits below it. Plain Safari has no such blur. */
+@media (display-mode: standalone) {
+  :root {
+    --top-inset: calc(env(safe-area-inset-top, 0px) + min(14px, env(safe-area-inset-top, 0px)));
   }
 }
 
