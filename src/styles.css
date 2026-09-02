@@ -23,6 +23,9 @@
   --n: 3.15; /* three full columns and a sliver of the fourth: the hint that there are more stages */
   --band-tail: 22px;
   --row1-h: 34px;
+  /* iOS lays a feathered blur over the status-bar area that reaches past env(safe-area-inset-top); on notched devices push the
+     day row a further 14px down so the text sits below it. min() makes the extra 0 where there is no inset at all. */
+  --top-inset: calc(env(safe-area-inset-top, 0px) + min(14px, env(safe-area-inset-top, 0px)));
   --body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --druk: 'Druk Wide', 'Arial Black', Impact, sans-serif;
   color-scheme: dark;
@@ -111,8 +114,8 @@ button {
   left: 0;
   right: 0;
   z-index: 6;
-  height: calc(env(safe-area-inset-top) + var(--row1-h));
-  padding: env(safe-area-inset-top) 12px 0;
+  height: calc(var(--top-inset) + var(--row1-h));
+  padding: var(--top-inset) 12px 0;
   display: grid;
   align-items: center;
   background: var(--ground);
@@ -172,7 +175,7 @@ button {
 /* grid: one scroller for both axes, sticky gutter on the left, sticky stage row on top */
 .scroller {
   position: fixed;
-  top: calc(env(safe-area-inset-top) + var(--row1-h));
+  top: calc(var(--top-inset) + var(--row1-h));
   left: 0;
   right: 0;
   bottom: 0;
