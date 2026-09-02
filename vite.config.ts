@@ -28,6 +28,9 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       manifest: {
+        id: '/',
+        lang: 'en',
+        dir: 'ltr',
         name: 'Draaimolen Festival 2026',
         short_name: 'Draaimolen',
         description: 'Draaimolen Festival 2026 timetable',
@@ -37,6 +40,7 @@ export default defineConfig({
         orientation: 'portrait',
         background_color: '#050505',
         theme_color: '#050505',
+        categories: ['music', 'entertainment'],
         icons: [
           { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
