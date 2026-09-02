@@ -7,7 +7,6 @@ export default defineConfig({
     preact(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['fonts/*.otf', 'img/*.webp', 'data.json', 'icons/*.png'],
       manifest: {
         name: 'Draaimolen Festival 2026',
         short_name: 'Draaimolen',

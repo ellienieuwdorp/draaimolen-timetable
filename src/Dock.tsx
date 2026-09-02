@@ -1,0 +1,49 @@
+import { useEffect, useRef } from 'preact/hooks'
+import { Close, Magnifier, Star } from './icons'
+
+export type DockMode = { kind: 'grid'; filter: boolean; count: number } | { kind: 'set'; starred: boolean } | { kind: 'search' }
+
+export function Dock({ mode, onFilter, onSearch, onStar, onClose }: { mode: DockMode; onFilter: () => void; onSearch: () => void; onStar: () => void; onClose: () => void }) {
+  const ref = useRef<HTMLDivElement>(null)
+
+  // Keep the dock above the software keyboard.
+  useEffect(() => {
+    const vv = window.visualViewport
+    if (!vv) return
+    const place = () => {
+      ref.current!.style.transform = `translateY(-${Math.max(0, innerHeight - vv.height - vv.offsetTop)}px)`
+    }
+    vv.addEventListener('resize', place)
+    vv.addEventListener('scroll', place)
+    return () => {
+      vv.removeEventListener('resize', place)
+      vv.removeEventListener('scroll', place)
+    }
+  }, [])
+
+  return (
+    <div class="dock" ref={ref}>
+      {mode.kind === 'grid' && (
+        <>
+          <button class={'frost round' + (mode.filter ? ' active' : '')} aria-label="Show starred sets only" aria-pressed={mode.filter} onClick={onFilter}>
+            <Star filled={mode.filter} />
+            {mode.count > 0 && <span class="badge">{mode.count}</span>}
+          </button>
+          <button class="frost round" aria-label="Search" onClick={onSearch}>
+            <Magnifier />
+          </button>
+        </>
+      )}
+      {mode.kind === 'set' && (
+        <button class={'frost round' + (mode.starred ? ' active' : '')} aria-label="Star this set" aria-pressed={mode.starred} onClick={onStar}>
+          <Star filled={mode.starred} />
+        </button>
+      )}
+      {mode.kind !== 'grid' && (
+        <button class="frost round" aria-label="Close" onClick={onClose}>
+          <Close />
+        </button>
+      )}
+    </div>
+  )
+}

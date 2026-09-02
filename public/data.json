@@ -1,6 +1,6 @@
 {
  "version": "2026-08-27T09:12:46Z",
- "generatedAt": "2026-09-02T00:00:00Z",
+ "generatedAt": "2026-09-02T19:41:29.410Z",
  "timezone": "Europe/Amsterdam",
  "days": [
   {
@@ -8,17 +8,18 @@
    "label": "Thursday",
    "date": "2026-09-03",
    "opens": "2026-09-03T20:00:00+02:00",
+   "venue": "013 Poppodium",
    "closes": "2026-09-04T00:00:00+02:00",
    "stageIds": [
     "013"
-   ],
-   "venue": "013 Poppodium"
+   ]
   },
   {
    "id": "fri",
    "label": "Friday",
    "date": "2026-09-04",
    "opens": "2026-09-04T12:00:00+02:00",
+   "venue": "MOB Complex",
    "closes": "2026-09-05T00:30:00+02:00",
    "stageIds": [
     "strobe",
@@ -27,14 +28,14 @@
     "forest-rave",
     "the-pit",
     "tunnel"
-   ],
-   "venue": "MOB Complex"
+   ]
   },
   {
    "id": "sat",
    "label": "Saturday",
    "date": "2026-09-05",
    "opens": "2026-09-05T12:00:00+02:00",
+   "venue": "MOB Complex",
    "closes": "2026-09-06T00:30:00+02:00",
    "stageIds": [
     "strobe",
@@ -43,8 +44,7 @@
     "forest-rave",
     "the-pit",
     "tunnel"
-   ],
-   "venue": "MOB Complex"
+   ]
   }
  ],
  "stages": [
@@ -456,7 +456,7 @@
    "stageId": "the-pit",
    "start": "2026-09-04T19:00:00+02:00",
    "end": "2026-09-04T20:30:00+02:00",
-   "title": "Weird Baile ",
+   "title": "Weird Baile",
    "note": null,
    "artistSlug": "weird-baile",
    "tags": []
@@ -1065,7 +1065,7 @@
    "stageId": "the-pit",
    "start": "2026-09-05T21:00:00+02:00",
    "end": "2026-09-05T23:00:00+02:00",
-   "title": "Bitter Babe b2b CARISTA ",
+   "title": "Bitter Babe b2b CARISTA",
    "note": null,
    "artistSlug": "Bitter-Babe-b2b-CARISTA",
    "tags": [
@@ -1187,90 +1187,119 @@
   }
  ],
  "artists": {
-  "mari-sakurai": {
-   "slug": "mari-sakurai",
-   "name": "Mari Sakurai",
+  "efdemin-plays-hypnagogia-live-in-a-setting-by-giorgi-zatiashvili": {
+   "slug": "efdemin-plays-hypnagogia-live-in-a-setting-by-giorgi-zatiashvili",
+   "name": "Efdemin plays Hypnagogia (live) in a setting by Giorgi Zatiashvili",
    "bio": [
-    "Leading The Tunnel in the middle of the day, there is nothing to hide behind with Mari Sakurai.",
-    "The Tokyo based DJ’s controlled hands watch over a very steady, gradual build in anticipation and energy. Cavernous but never convoluted, mid and high frequencies stay sparse while kicks are matched with surgical precision. The amount of eye for detail in mixing and sequencing is what makes this style of techno so interesting, and Mari Sakurai is a master of this. It’s all straight to the core.",
-    "This is thumping, hypnotic, forwards-facing techno. Ears to the ground is the only way to go."
+    "In a point in time where uncertainty seems to have a brick on the pedal, one thing’s for sure. Efdemin’s projects are special. Throughout the past two decades, Phillip Sollmann’s DJ’ing, composing and producing have struck a special chord with us on dance floors and recordings alike. Whether taking the form of emotionally charged LPs, special remix projects or marathon techno sets with transitional potency, he consistently puts you in this flickering realm between the infinitely small and the infinitely large. As above, so below.",
+    "This strong sensation is most present in the psychological state that inspired this opening concert. Presenting the mysterious ‘Hypnagogia’ in a live setting, Efdemin draws from a long tradition in the arts that harnesses the elusive phase between sleep and wakefulness. That moment right before you fully drift off, where all logic centres shake and crumble. Through careful builds, a surrealist approach to sound art and grand ambience, this peculiar feeling that every human recognises, is translated into frequencies. Further enhanced by Georgi Zatiashvili’s visual deconstruction of the ‘normalcy’ of everyday life through a carefully curated scenography.",
+    "We can’t wait to hear this new step in a true master’s repertoire kick off Draaimolen Festival 2026."
    ],
-   "image": null,
+   "image": "/img/efdemin-plays-hypnagogia-live-in-a-setting-by-giorgi-zatiashvili.webp",
    "imageAspect": 0.8,
    "soundcloud": [
-    "https://soundcloud.com/marisakurai"
+    "https://soundcloud.com/efdemin"
    ]
   },
-  "marie-k-b2b-cosmo": {
-   "slug": "marie-k-b2b-cosmo",
-   "name": "Cosmo b2b Marie K",
+  "GiGi-FM": {
+   "slug": "GiGi-FM",
+   "name": "GiGi FM & Vincent Rang (live AV)",
    "bio": [
-    "A midday pocket of brain massaging goodness.",
-    "Ease into the day, slow and steady, with Marie K and Cosmo. Marie K, hailing from Rotterdam, played at Holy Pink last year, and we instantly fell in love with her bubbly hypnosis. It’s a timeless sound, making her the perfect match for South Korean, Berlin-based Cosmo. The Giegling crew member has been revered as of late for her shimmering, psychedelic selections. Rather than chasing impact, they let their music breathe.",
-    "A shared sensibility for delicacy and emotion will make this one a moving affair."
+    "GiGi FM’s presence on our lineups throughout the years has always felt like a cosmic blessing. On the cusp of Draaimolen Festival 2026, we’ll experience what might be her truest representation of self; a live set that refuses to lend itself for comparison.",
+    "Sonically, GiGi FM is anchored in hypnotic techno, sound system culture and a broad stroke of experimental movements. Her spiritual antennae feed cosmological intel and interdimensional word art into that framework of beautifully written music. What’s left for us to bask in, are the purest transmissions of being. Both on the surface and way below it, there’s so much value to unpack. Translate it from the vocal snippets, feel it through the bassline, unravel it from acid strands that feel intertwined with our actual DNA. This might be the core to GiGi’s music: the comfort of experiencing archaic truths and ultramodern progression all at the same time.",
+    "Brought to life by visual artist Vincent Rang, we’re honored to present this unique audiovisual ecology during the opening night of Draaimolen Festival."
    ],
-   "image": null,
+   "image": "/img/GiGi-FM.webp",
    "imageAspect": 0.8,
    "soundcloud": [
-    "https://soundcloud.com/cosmosmic",
-    "https://soundcloud.com/marie-k-music"
+    "https://soundcloud.com/gigi-fm"
    ]
   },
-  "dj-nobu": {
-   "slug": "dj-nobu",
-   "name": "DJ Nobu",
+  "legowelt": {
+   "slug": "legowelt",
+   "name": "Legowelt = Zorlok Compressor (live AV)",
    "bio": [
-    "As the day's pulse kicks into gear, DJ Nobu is showing us a side of his taste that rarely takes the stage.",
-    "Nobu has rightly ascended to cult status over the last two decades. Known for his tough, purist approach to techno, he often doesn’t get a chance to show off his encyclopedic knowledge of other genres. For this very special set, he’ll be treating us to a journey through his catalogue on vinyl.",
-    "It’s always so exciting for us to see an artist play outside their usual territory, especially when they’re a true master. We can’t say much about what to expect, but we’re certain he’ll know exactly how to bring the heat to our Forest Rave."
+    "Zorlok Compressor, Legowelt, Franz Falckenhaus, Seaside Houz Boyz; we’ll jump on the barricades to put him in the pantheon of the Dutch arts, no matter which moniker applies. Danny Wolfers is one of the Dutch greats.",
+    "The Draaimolen Festival 2026 opening concerts are wrapped up with a bonkers finale. What began as the last, ludicrous stretch to many a Legowelt live set, was developed into a whole different beast late 2025 with the release of Zorlok Compressor I. This project represents Wolfers’s descent into jungle, breakcore, dubstep and hardcore electro. Although he heavily mutates his more orderly output, two things remain instantly recognisable: his penchant for acid in many shapes and forms, and his mastery of drum machines as if they were machinic limbs to the organic body. The entire hail mary into delightful lawlessness becomes a comprehensive world thanks to a special AV setup. Wolfers’ beautiful, unsettling drawings burn the madness into your retinas.",
+    "One of our country’s true mavericks will be firing on all cylinders. Don’t you dare miss it."
    ],
-   "image": null,
+   "image": "/img/legowelt.webp",
    "imageAspect": 0.8,
    "soundcloud": [
-    "https://soundcloud.com/djnobu_bitta"
+    "https://soundcloud.com/legowelt-official"
    ]
   },
-  "hyperverbena-live": {
-   "slug": "hyperverbena-live",
-   "name": "Hyperverbena (hybrid)",
+  "annebel-b2b-carre": {
+   "slug": "annebel-b2b-carre",
+   "name": "Annebel b2b Carré",
    "bio": [
-    "Verraco and Lechuga Zafiro join forces for 1 hour of visceral experimentation. Hyperverbena shows are few and far between, so we feel incredibly lucky to be hosting them at peak time on Friday night.",
-    "Pitched as a hybrid concert, Hyperverbena acoustically dissects the slur ‘sudaca’. A derogatory term used to discriminate against South American immigrants, the duo embrace aspects of Latin American culture that the West has traditionally demeaned: sensuality, a lack of discipline, and raw, unfiltered language. Using CDJs, FX and live drumming, they unleash a storm of breakcore, bassweight mutations, cumbia-techno hybrids and frenetic Latin percussion.",
-    "Pushing every component to its extreme, this is club culture at its most unruly."
+    "Heavyweight midday magic served up by two die-hard bass-heads.",
+    "Annebel is one of our very own Tilburg OG’s, someone who relishes in the murky, janky depths of bass music. Few live and breathe low-end frequencies as she does; she’s always on the hunt for deep cuts that push sound systems to their very limits. She’s come a long way in recent years and has joined us at smaller editions before; it’s about time she made her Draaimolen Festival debut.",
+    "Carré is quickly becoming a force to be reckoned with. Her dark, moody strain of dubstep pays homage to the genre’s roots in the mid to late 2000s, while honouring contemporary sound design. It’s sleek, powerful music - proper heads-down stuff.",
+    "Gnarly basslines, dubbed out rhythms and drum-fuelled chaos - what better way to start your day?"
    ],
-   "image": null,
+   "image": "/img/annebel-b2b-carre.webp",
    "imageAspect": 0.8,
    "soundcloud": [
-    "https://soundcloud.com/verraco",
-    "https://soundcloud.com/lechugazafiro"
+    "https://soundcloud.com/annebel-breij",
+    "https://soundcloud.com/carreo"
    ]
   },
-  "datapunk-hybrid-presented-by-anthony-rother": {
-   "slug": "datapunk-hybrid-presented-by-anthony-rother",
-   "name": "DATAPUNK (hybrid) presented by Anthony Rother",
+  "harrison-heat": {
+   "slug": "harrison-heat",
+   "name": "HARRISON HEAT",
    "bio": [
-    "As night falls on MOON, this set will mark a descent into impact. Highly synthesised and vocoder-heavy, his sound is playful with a hard edge.",
-    "DATAPUNK brings his emotional dancefloor classics back as a ‘hybrid set’ performance. After several years of putting out anthem after anthem of pure analogue grit, Anthony Rother decided to move away from what he had created with DATAPUNK and played his last show in Amsterdam on January 1, 2015.",
-    "After over a decade, he’s more ready than ever to revisit his iconic sound. We are delighted to welcome DATAPUNK to Moon, where he’ll perform accompanied by an audiovisual display. Expect cult classics from a true legend, it’s real peak time energy."
+    "With no frills and a licence to roam, Harrison Heat opens the Forest Rave at high noon with house that’s a little rough around the edges.",
+    "There is something of an unconforming spirit to this heavyweight of the Copenhagen underground. Genres veer from their prescribed routes into less-travelled terrain. Infectious rhythms infuse the dancefloor with a sense of invitation. It's a dialogue at the beginning of the day- and whatever happens to the dancers gets fed right back into vinyl.",
+    "He’s bringing block party energy to our Forest Rave, get down early and soak it all in."
    ],
-   "image": null,
+   "image": "/img/harrison-heat.webp",
    "imageAspect": 0.8,
    "soundcloud": [
-    "https://soundcloud.com/datapunk-records"
+    "https://soundcloud.com/harrisonheat"
    ]
   },
-  "full-circle": {
-   "slug": "full-circle",
-   "name": "Full Circle",
+  "lola-edo": {
+   "slug": "lola-edo",
+   "name": "Lola Edo",
    "bio": [
-    "Full Circle is kindling our ears with the sounds of a bygone era.",
-    "Revisiting old records from the early 2000s alternative Goa scene, Alexis Le-Tan is in his 'second life' as a DJ. Together with Joakim, they are Full Circle- an apt name for their crate-digging label. Full Circle searches deeper and deeper into the offshoots, unearthing psychedelic treasures from long-forgotten archives. Their approach is one of slow, patient discovery. Old school gems and no frills club tools come together for the perfect late afternoon groove.",
-    "Come back to the beginning, and the present is born anew. This is heritage dance music at the highest calibre."
+    "It’s all about movement with Lola Edo. Opening up STROBE, she’ll leave you warmed up and wanting more.",
+    "The resident and co-founder of Amsterdam’s iconic queer bar Pamela possesses a sharp instinct for energy across a wide palette of genres. Her selections are fierce and adventurous, flying through electro, techno, bass, and breaks with a contagious flow. She runs the sex positive FLINTA party RubiCollective alongside Angelboy, which celebrates everything she’s about - inclusive, unadulterated hedonism.",
+    "Start your day right with proper mainstage energy."
    ],
-   "image": null,
+   "image": "/img/lola-edo.webp",
    "imageAspect": 0.8,
    "soundcloud": [
-    "https://soundcloud.com/alexisletan/sets/full-circle-good-morning-tapes"
+    "https://soundcloud.com/lola-edobor"
+   ]
+  },
+  "colombian-drone-mafia-and-debit-hybrid": {
+   "slug": "colombian-drone-mafia-and-debit-hybrid",
+   "name": "Colombian Drone Mafia & Debit (hybrid)",
+   "bio": [
+    "Colombian Drone Mafia & Debit are opening up The Pit with an immersive meditation on Latin American sonic memory.",
+    "Colombian Drone Mafia (Nicolás Sánchez) is an alias of TraTraTrax founder Nyksan. A vessel for his more ambient-oriented productions, Sánchez crafts expansive soundscapes that invite deep listening and contemplation. The result is layered, loop-based drone and ambient music with neoclassical influences and a sonic palette that honours the urban and natural landscapes of Colombia. Joining him is Debit, an artist who recontextualises pre-Hispanic Mexican music in both beatless and club-focused productions. Her music presents a dialogue between indigenous heritage and contemporary sound design, a creative act of cultural preservation.",
+    "This hybrid set offers an early invitation to slow down and prime your ears for deep, mindful listening before the dancefloor takes over."
+   ],
+   "image": "/img/colombian-drone-mafia-and-debit-hybrid.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://colombiandronemafia.bandcamp.com/",
+    "https://yourdebit.bandcamp.com/"
+   ]
+  },
+  "varuna-agosti": {
+   "slug": "varuna-agosti",
+   "name": "Varuna Agosti",
+   "bio": [
+    "Komorebi is a Japanese word that describes the sunlight leaking through the trees. Loinnir is an Irish word that describes rays of light dancing on the sea. These are the words that come to mind when we listen to the sounds of Varuna Agosti.",
+    "Based in Amsterdam, she’s become one to watch in recent years. Her selections are rich with atmosphere, commanding an introspective mood with a delicate touch. We thought she’d be the perfect person to open the Tunnel on day one, starting the day with an elegance that will fade into the heavier rhythms of the evening.",
+    "Get lost in the warmth of Varuna Agosti."
+   ],
+   "image": "/img/varuna-agosti.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://soundcloud.com/varunaagosti"
    ]
   },
   "the-necks-live": {
@@ -1281,10 +1310,78 @@
     "With a musical legacy that began in the 80s, The Necks operate in the cosmic middle ground of avant-garde, minimalism, ambient and jazz, and embodies exactly what we want to communicate with Moon. Playing in their traditional setup of just piano, double bass, and drums, they’ll be opening the stage with an extended live performance. Their music draws from krautrock patterns and post-rock influences to craft expansive narratives with their sound - it’s sonic alchemy at its most patient and psychedelic.",
     "Some performances at Draaimolen feel like a homecoming; this will be one of them."
    ],
-   "image": null,
+   "image": "/img/the-necks-live.webp",
    "imageAspect": 0.8,
    "soundcloud": [
     "https://thenecksau.bandcamp.com"
+   ]
+  },
+  "nadah-el-shazly-ft-3phaz-live": {
+   "slug": "nadah-el-shazly-ft-3phaz-live",
+   "name": "Nadah El Shazly ft. 3Phaz (live)",
+   "bio": [
+    "In a lineup full of unexpected left turns, Nadah El Shazly and 3Phaz embody a leap. The duo create a tonal and rhythmic departure from the flock that’s impossible to resist.",
+    "Both hailing from Caïro, these two artists give us a glimpse at the rich contemporary music movements of Egypt. Nadah El Shazly and 3Phaz each live in the sonic traditions of northeast Africa and southwest Asia through tarab-based singing and a deep reconstruction of chaabi rhythms. Last year’s landmark album ‘Laini Tani’ shows how modern processing techniques and an open approach to composition transpond their influences to the future. The result is a lush, driving and intoxicating combination of word and sound. Its deepest tones and richest layers brought to life by The Pit’s towering Lambda Lab rig."
+   ],
+   "image": "/img/nadah-el-shazly-ft-3phaz-live.webp",
+   "imageAspect": 0.8,
+   "soundcloud": []
+  },
+  "michelle-manetti": {
+   "slug": "michelle-manetti",
+   "name": "Michelle Manetti",
+   "bio": [
+    "Settle into the day with old school, high-energy house with East London royalty.",
+    "Resident of the iconic queer party Adonis and the head promoter of Femme Fraiche at Dalston Superstore, Michelle Mannetti has been steadily giving shape to the queer club scene in London for over two decades. They radiate a positivity that really shines through in their sound, layering house, techno, acid, and breaks to keep the energy deliciously high.",
+    "It’s euphoria served with a smile; soak it all up with Michelle Mannetti."
+   ],
+   "image": "/img/michelle-manetti.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://soundcloud.com/michelle-manetti"
+   ]
+  },
+  "mi-el-b2b-soft-break": {
+   "slug": "mi-el-b2b-soft-break",
+   "name": "mi-el b2b Soft Break",
+   "bio": [
+    "Some sets arrive exactly when you need them. Find your rhythm with this early dose of swinging, soulful goodness.",
+    "MI-EL and Soft Break step up to STROBE with an R&B-centred b2b built for breaking in the day. Fresh from standout appearances, from a BBC 6 mix and an RA podcast, MI-EL has a gift for tracing the threads between pop, R&B and soul and the underground these sounds emerged from. Beside her, Soft Break continues to carve out one of the Netherlands’ most distinctive club voices, moving effortlessly between UK bass, sound system traditions, footwork, juke and experimental club.",
+    "Sunshine is the momentum and it’s full speed into the Friday heat. There’s no burning here, just a radiant glow."
+   ],
+   "image": "/img/mi-el-b2b-soft-break.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://soundcloud.com/miellllllll",
+    "https://soundcloud.com/softbreak"
+   ]
+  },
+  "ojoo-hybrid": {
+   "slug": "ojoo-hybrid",
+   "name": "ojoo (hybrid)",
+   "bio": [
+    "As the map begins to reveal itself, Aura opens heavy: a halftime-loaded slot that sets the tone early.",
+    "ojoo is delivering top-tier bassweight sorcery in the midday heat. Drawn to the jagged edges of dub, dancehall, and noise, they’re going to push this very special soundsystem to its limits. Their sets are a site of rupture, weaving distortion and impact into anthems of sonic anarchy. Our friends at Timedance are huge fans, and it wasn’t long before we were too.",
+    "Expect nothing but rough and ready heat from this soon-to-be star."
+   ],
+   "image": "/img/ojoo-hybrid.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://soundcloud.com/o_j_o_o"
+   ]
+  },
+  "kelman-duran-live": {
+   "slug": "kelman-duran-live",
+   "name": "KELMAN DURAN (live)",
+   "bio": [
+    "A long-standing favourite, Kelman has spent the past decade refining a signature sound that is instantly recognisable yet constantly evolving.",
+    "Dominican artist Kelman Duran has sent reggaeton hurtling down a bold new path — one where the genre's fiery, full-throttle character gets pulled apart and energised with a contemporary twist. His take on dembow, reggaeton and Caribbean riddims carries undercurrents of melancholy, a mood that is brought to life with cutting-edge sound design.",
+    "This is a booking we’re particularly proud of - an early set that acts as an atmospheric starting point to the day, while hinting at the intensity that will follow."
+   ],
+   "image": "/img/kelman-duran-live.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://kelmanduran.bandcamp.com/album/daily-news"
    ]
   },
   "eversines-live": {
@@ -1295,41 +1392,38 @@
     "Propulsive, emotional currents breathe life into a magnetic fusion of house and techno. One of the most dedicated producers in the Netherlands, he’s been quietly perfecting his practice over the last decade. With releases on Kalahari Oyster Cult, Slow Life, 20/20 Vision and Nous’Klaer Audio, his sound possesses an otherworldly quality - primed for both impact and introspection. Usually leaning into the warmer edges of house, we’re excited to see where he takes us with a live set crafted specifically for The Tunnel.",
     "A tender, sun-drenched hypnosis awaits."
    ],
-   "image": null,
+   "image": "/img/eversines-live.webp",
    "imageAspect": 0.8,
    "soundcloud": [
     "https://eversines.bandcamp.com/"
    ]
   },
-  "dj-firmeza-x-dj-lycox-x-dj-narciso": {
-   "slug": "dj-firmeza-x-dj-lycox-x-dj-narciso",
-   "name": "DJ Firmeza x DJ Lycox x DJ Narciso",
+  "dials-live": {
+   "slug": "dials-live",
+   "name": "DIALS (live)",
    "bio": [
-    "DJ Firmeza, DJ Lycox and DJ Narciso have been steadily shaping an entirely new sonic language over the last decade. A real office favourite as of late; we were keen to give them this peak time slot as Aura approaches a climax.",
-    "Emerging from the hyper-local of Lisbon’s underground dance community, this is a sound borne out of unbridled cultural exchange. Associated with the iconic Principe label based in Lisbon, their synth-heavy, percussion-driven sound blends Afro-Portuguese and broader Afro-diasporic influences like batida, kizomba, kuduro and tarraxinha into a thrilling postcolonial vocabulary. It’s vibrant, tactile music - thriving in the mids and highs but anchored by punchy, full-bodied low end.",
-    "Bringing us into darkness with raucous party energy, restraint won’t be an option."
+    "The sun is buzzing, the crickets are chirping, and everyone's slipping into a late afternoon trance. It’s the perfect time for Dials to take Aura to a hazy heaven.",
+    "Sweeping through Bristol’s dubwise lineage, electronic influences steer this alt-pop supergroup into a unique and complex offering. Composed of Eldon Somers (the wind between), Bethany Stenning (Silver Ley), William Yates (Memotone) James Rushforth (SCALER) and Omar McCutcheon (Batu), Bristol’s finest producers are assembling for a dreamy, low-slung affair. They’ve only performed live a handful of times, so it's very special to have them at Draaimolen for one of their first festivals.",
+    "Dripping vocals and rhythmic complexity will turn Aura into an early evening elysium. Enjoy!"
    ],
-   "image": null,
+   "image": "/img/dials-live.webp",
    "imageAspect": 0.8,
    "soundcloud": [
-    "https://soundcloud.com/dj-firmeza",
-    "https://soundcloud.com/djlycox",
-    "https://soundcloud.com/djnarcisorsprod"
+    "https://dials-uk.bandcamp.com/track/mirror-world"
    ]
   },
-  "djrum-x-riko-dan": {
-   "slug": "djrum-x-riko-dan",
-   "name": "Djrum x Riko Dan",
+  "colored-craig": {
+   "slug": "colored-craig",
+   "name": "Colored Craig",
    "bio": [
-    "One of the most gifted DJs of the last decade and London’s finest MC are joining forces for a thrilling one-off show.",
-    "Djrum is fearlessly inventive. Known for his 3-deck setup, he’s a master turntablist that can move between wildly different genres while retaining complete command over the dancefloor. Consistently risk-taking and technically immaculate, his sets are a sacred experience where every transition is a leap into the unknown. Joined by heavyweight MC Riko Dan, the East London-based artist helped shape the foundations of grime and UK bass culture with his singular artistic output. His dark timbre and dancehall-influenced delivery are a magnetic, rapturous call to arms.",
-    "These two capture the restless spirit of the UK underground. Impossible blends and razor-sharp bars; this is the ultimate peaktime showdown."
+    "As the day gathers momentum, dial up the energy with Coloured Craig.",
+    "One of LA’s best-kept secrets, he dishes up a soulful blend of 90s house and warehouse rave classics that melt into a singular testament to the healing power of dance music. The choreographer by trade leaves all inhibitions at the door, his presence alone is deliciously infectious. A true die-hard house head, he slams through his records with unbridled joy.",
+    "It’s music for pleasure and play - cutting straight through the pretence. Let this master on wax take you to a happy place."
    ],
-   "image": null,
+   "image": "/img/colored-craig.webp",
    "imageAspect": 0.8,
    "soundcloud": [
-    "https://soundcloud.com/djrum",
-    "https://soundcloud.com/rikodan"
+    "https://soundcloud.com/coloredcraig"
    ]
   },
   "cola-ren-and-k-lone-live": {
@@ -1341,485 +1435,11 @@
     "Wisdom Teeth label head K-Lone has been a mainstay of the post-dubstep UK bass scene, with releases that span most genres under the sun. His expertise lies in punchy, colourful percussion that holds together clouds of lush textures and atmospherics. His output delivers on impact with stealth and elegance.",
     "As the festival picks up the pace, find solace in the elegant worldbuilding of Cola Ren and K-Lone."
    ],
-   "image": null,
+   "image": "/img/cola-ren-and-k-lone-live.webp",
    "imageAspect": 0.8,
    "soundcloud": [
     "https://soundcloud.com/cola-ren",
     "https://soundcloud.com/k-lone93"
-   ]
-  },
-  "andre-galluzzi-b2b-lea-occhi": {
-   "slug": "andre-galluzzi-b2b-lea-occhi",
-   "name": "André Galluzzi b2b Lea Occhi",
-   "bio": [
-    "With this booking, we’re running it back to the icons of minimal.",
-    "André Galluzzi has been serving up spiralling acid, punchy minimal, and hypnotic tech house since the early 90s. Held together by some of the tightest mixing out there, his selections on wax are perfectly timed for maximum impact. Joining him is longtime Tresor resident and Danah Ruh collaborator Leo Occhi. Excelling in both the lighter and darker shades of techno, micro house, and minimal, her approach is one of subtlety and restraint. The result is an intoxicating offering that feels endlessly evolving.",
-    "Guided by wise ears and careful hands, this will be a classy evening affair. Shimmering melodies, intriguing textures, and big basslines will unfold into something transcendent. Enjoy!"
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://soundcloud.com/andre-galluzzi",
-    "https://soundcloud.com/lea-occhi"
-   ]
-  },
-  "rod-b2b-rolando": {
-   "slug": "rod-b2b-rolando",
-   "name": "ROD b2b Rolando",
-   "bio": [
-    "As light begins to slip away from The Tunnel, two circuit breakers take the dancefloor to the source of the spark.",
-    "ROD is the techno alias of shapeshifter Benny Rodrigues, who has graced our lineups in many iterations. He could play a set from most genres under the sun but his love for Detroit runs deep. And when it comes to Detroit legends, there are few more iconic than DJ Rolando, aka The Aztec Mystic. A former member of the Underground Resistance, his classic Knights of the Jaguar is a cultural landmark and anthem of the ages, and an office favourite. This September, they’re coming together for a special trip through The Tunnel.",
-    "The mystic meets the metamorph: a b2b you really can’t miss."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://soundcloud.com/rodmalmok",
-    "https://soundcloud.com/rolando000"
-   ]
-  },
-  "adam-marshall-and-ricardo-tobar-present-labrador-live": {
-   "slug": "adam-marshall-and-ricardo-tobar-present-labrador-live",
-   "name": "Adam Marshall & Ricardo Tobar present Labrador (live)",
-   "bio": [
-    "Progressive is back, and we wanted to celebrate its return with a booking that brings together two of its unsung innovators.",
-    "This live show is an homage to the spacious, emotionally charged progressive house of the late 2000s. Adam Marshall’s driving productions are gritty, but always sentimental. Melancholic melodies dance over tactile, analogue textures in the service of atmosphere over spectacle. Active since the late 90s, he’s been quietly shaping a sound for years as label head of New Kanada. Joining him is Ricardo Tobar, a contemporary figure whose take on the genre is inspired by an eclectic palette of Goa trance, shoegaze, jazz-punk, new age, and noise. His debut on James Holden’s prolific Border Community imprint established him as a distinctive voice, finding the unexpected common ground between seemingly disparate musical worlds. The result is warm, mystical, and euphoric - unfolding with a slow-burning intensity.",
-    "We sense a mutual inquisitiveness in this pairing, as well as an instinct for depth. The melodies breathe, and the grooves linger. As the day’s glow enters its final hours, drift into more emotional terrain with this debut live set."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://www.discogs.com/artist/14427-Adam-Marshall",
-    "https://ricardotobar.bandcamp.com/"
-   ]
-  },
-  "donato-dozzy-b2b-job-jobse": {
-   "slug": "donato-dozzy-b2b-job-jobse",
-   "name": "Donato Dozzy b2b Job Jobse",
-   "bio": [
-    "This is a leftfield link up on many levels.",
-    "Revered in distinct but overlapping circles - these two possess a love for the game that is almost impossible to rival. Job Jobse is admired for his command of euphoric, blissed out dancefloor experiences. Donato Dozzy is beloved for creating hypnosis, structured by patient storytelling. Both having played various stages in our forest, it will be a pleasure to witness where these two long-time Draaimolen friends meet each other.",
-    "An instinct for joy meets a meditative precision. As the afternoon glow softens, let Job Jobse and Donato Dozzy welcome the first shadows of the evening."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://soundcloud.com/donato-dozzy",
-    "https://soundcloud.com/jobjobse"
-   ]
-  },
-  "french-ii-live": {
-   "slug": "french-ii-live",
-   "name": "French II (live)",
-   "bio": [
-    "French II is truly one of our own. He’s been with Draaimolen from the very beginning, and we’ve backed him since his early days as a producer. When Draaimolen was still an agency, this Tilburg native was proudly on our roster. He’s since become one of the most exciting Dutch producers around, and he’s more than ready for this crucial slot before nightfall.",
-    "He approaches bass music with discipline, employing a remarkable precision in his productions. Finely tuned for impact, his brand of breaks, bass and techno combines intelligent sound design with a fierce instinct for energy. An hour of totally original productions, we’re in for some mind boggling heat.",
-    "If you feel like you might be slowing down, step inside the world of this homegrown talent. French II will set you up for a night of pressure, focus and full body momentum - clarity will snap back into place just as the day starts to fade."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://soundcloud.com/french_ii"
-   ]
-  },
-  "goth-trad": {
-   "slug": "goth-trad",
-   "name": "GOTH-TRAD",
-   "bio": [
-    "This artist has been blasting through our programmer’s speakers for weeks.",
-    "We couldn’t be more excited to welcome Japan’s leading dubstep artist to Aura. Goth-Trad’s mind-melting strain of impactful dubstep has found its way onto labels like Deep Medi, cementing himself as a generational talent as well as a tastemaker. His label and club night “Back to Chill” has been a crucial breeding ground for the next generation of dubstep heads in Japan.",
-    "Aura, hosted by Timedance and powered by Sinai Soundsystem, couldn’t be a more perfect battleground for this artist. As our MOB Complex makes its final descent into darkness, let Goth-Trad plunge you into the depths of his controlled madness."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://goth-trad.bandcamp.com/album/airbreaker-vip"
-   ]
-  },
-  "delano-legito-b2b-shinedoe": {
-   "slug": "delano-legito-b2b-shinedoe",
-   "name": "Delano Legito b2b Shinedoe",
-   "bio": [
-    "A pillar meets a prodigy in this b2b to take the dance beyond the meridian.",
-    "Shinedoe is a Dutch legend who has been playing and producing for over 20 years. Thriving in the warm ends of house, techno and electro, her sound is informed by a deep reverence for the Detroit sound. Raw, soulful and full of movement - there’s always a groove to travel on. Joining her is Delano Legito, a promising young talent in the Dutch techno scene. Similarly drawn to the heritage of 4x4, he reframes old motifs through gripping hues - unfolding as a love letter to the source.",
-    "This is the type of pairing that Draaimolen thrives on. Legacy talent and a local newcomer- meeting at the juncture for a chapter in the books. As the day finds its stride, come to The Tunnel for a warm, hefty dose of groove."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://soundcloud.com/shinedoe",
-    "https://soundcloud.com/delano-legito-3dl"
-   ]
-  },
-  "mi-el-b2b-soft-break": {
-   "slug": "mi-el-b2b-soft-break",
-   "name": "mi-el b2b Soft Break",
-   "bio": [
-    "Some sets arrive exactly when you need them. Find your rhythm with this early dose of swinging, soulful goodness.",
-    "MI-EL and Soft Break step up to STROBE with an R&B-centred b2b built for breaking in the day. Fresh from standout appearances, from a BBC 6 mix and an RA podcast, MI-EL has a gift for tracing the threads between pop, R&B and soul and the underground these sounds emerged from. Beside her, Soft Break continues to carve out one of the Netherlands’ most distinctive club voices, moving effortlessly between UK bass, sound system traditions, footwork, juke and experimental club.",
-    "Sunshine is the momentum and it’s full speed into the Friday heat. There’s no burning here, just a radiant glow."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://soundcloud.com/miellllllll",
-    "https://soundcloud.com/softbreak"
-   ]
-  },
-  "leonce-b2b-oceanic": {
-   "slug": "leonce-b2b-oceanic",
-   "name": "Leonce b2b Oceanic",
-   "bio": [
-    "Truthfully, these two could play on any stage at Draaimolen - the versatility of their selection is unmatched.",
-    "Oceanic blew us away with his 8-hour set at our secret stage last year. He seamlessly taps into so many far-flung strains of dance music, gliding through breaks, UK bass, minimal techno and percussion-forward genres from around the world. He’s a long-time friend of the team, and there are few selections we trust more. With Oceanic, every set is exploratory without ever losing its sense of direction.",
-    "Born and raised in New Orleans and now living in Atlanta, Leonce is a real titan of the scene. His sound fuses distinctly American sounds like Miami bass, New Orleans bounce, ballroom, and hip hop with contemporary house and techno. It’s punchy, uncompromising music - rooted in a refreshing instinct for impact.",
-    "Restless, expansive and full of surprises - this pairing captures the spirit of Draaimolen. Normally, these artists belong to the language of hidden stages and whispered recommendations — now we’re trusting them with our biggest dancefloor."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://soundcloud.com/djleoatl",
-    "https://soundcloud.com/oceanicocean"
-   ]
-  },
-  "raeza": {
-   "slug": "raeza",
-   "name": "Ræza",
-   "bio": [
-    "Ræza is setting the tone for the day at The Tunnel with a delicate touch.",
-    "Ræza possesses a masterful control, often rare among emerging DJs. The French-Malagasy artist is drawn to intricate structures and motifs across an impressive range of techno sub-genres. We were struck by his ability to pull together a groove from sparse, disparate tracks. His mixes are a masterclass in restraint; you can really hear the intent that goes into every selection. Now based in Berlin, the RAUM resident is quickly establishing himself as one to watch.",
-    "Get down early for this intimate affair."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://soundcloud.com/rae-za"
-   ]
-  },
-  "Ben-Vince": {
-   "slug": "Ben-Vince",
-   "name": "Ben Vince (live)",
-   "bio": [
-    "Ben Vince released an album earlier this year that quickly became one of our favourites.",
-    "His most recent release on AD93 is a real testament to his sonic craftsmanship. A raw assemblage of saxophone, drum machines and synthesisers, his music dances between serenity and discordance. Looping, mutant club abstractions hold together freeform experimentations on the saxophone, drawing inspiration from minimalist jazz and dance music. The result feels ancient, but firmly future-facing.",
-    "Philip Sherburne put it well when he said that Ben Vince plays his saxophone like a man with one foot in another dimension. We are really excited about this one; he’s an artist making truly original music. Kicking things off at Moon on day 2, let them enchant you into rhythm of the day."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://benvince.bandcamp.com/"
-   ]
-  },
-  "talismann-b2b-wallis": {
-   "slug": "talismann-b2b-wallis",
-   "name": "Talismann b2b Wallis",
-   "bio": [
-    "The Tunnel breaks loose on Friday night. After a day that explores techno and broken patterns, we’re closing off with an off the map adventure.",
-    "Talismann has quickly become one of the Netherland’s most revered techno DJs. With a sound that is menacing and fierce, he cleverly builds intensity with a hallucinogenic edge. He's matched up with Wallis, someone who's broken the techno genre wide open in recent years. Wild bass experimentation meets fractured rhythms, executed with seamless technique.",
-    "The skills are stacked and the sounds flow in endless colours. As the day crosses over to another, it's time to play."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://soundcloud.com/talismannrecords",
-    "https://soundcloud.com/wallis-music"
-   ]
-  },
-  "commodo-x-hans-arsen-live": {
-   "slug": "commodo-x-hans-arsen-live",
-   "name": "Commodo x Hans Arsen (live)",
-   "bio": [
-    "For this peak time slot at Aura, we’ve decided to commission a new show designed for full impact.",
-    "Commodo is a sorcerer of dubstep, no frills, all body-shaking weight. His stripped-back approach maximises the emotional weight of his sound - it goes straight to the chest. Hans Arsen is an artist who dances between visceral textures and a featherweight timbre with his voice; vocal alchemy is one way to describe it. He glides between English, Portuguese, Italian and Congolese languages in his lyrics, crooning and faltering with both calmness and intensity.",
-    "We sensed a real affinity between these two artists and can’t wait to share the magic of their first-ever performance with you. After all, a commissioned show is the perfect chance to witness an artist’s vision unfold in real time."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://commodomusic.bandcamp.com/",
-    "https://hansarsen.bandcamp.com/"
-   ]
-  },
-  "weird-baile": {
-   "slug": "weird-baile",
-   "name": "Weird Baile",
-   "bio": [
-    "Weird Baile is a Brazilian music collective born on SoundCloud in 2017. Originally formed by producers JLZ and VHOOR, and later joined by Mu540 and DJ RaMeMes, they are making their European debut at The Pit as Friday reaches a fever pitch.",
-    "Known for disrupting traditional structures of Brazilian funk, Weird Baile delivers a heavy dose of chaotic sample mixing, memorable melodies, saturated bass, pulsating percussion, and carefully selected acapellas. With an aesthetic heavily inspired by internet culture and video games, their sound has influenced DJs and producers across the music scene worldwide, reaching a loyal audience that thrives on their mysterious, unpredictable releases.",
-    "Beyond their massive online presence, the collective's DJs have taken their sound to major electronic music venues around the world. Currently preparing their debut album for release at the end of 2026, they are bringing that raw, internet-fueled energy off the screen and straight onto the stage."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://soundcloud.com/weirdbaile"
-   ]
-  },
-  "polygonia-simon-popp-live": {
-   "slug": "polygonia-simon-popp-live",
-   "name": "Polygonia, Simon Popp (live)",
-   "bio": [
-    "As the rhythm of the day approaches a climax, Polygonia and Simon Popp will breathe life into every fibre of your being with their new live show.",
-    "Live percussion and electronic production dance around each other in a spellbinding spiral of sound. It’s an approach to music that resembles worldbuilding. As the audience, you wade through an ecosystem that teems with life. The percussion provides a delicate spine to rich textures and playful sound design, creating a sound that is, at its core, fluid and unrestrained. The result is restless, shimmering, and as described by the Draaimolen team: breathtaking.",
-    "Especially for our Aura, they’re preparing an hour of their newer, harder dance floor experiments. Don’t miss out!P.S. did you spot them in our line-up video?"
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://soundcloud.com/polygonia/polygonia-popp-candid-squama"
-   ]
-  },
-  "ok-eg-live": {
-   "slug": "ok-eg-live",
-   "name": "OK EG (live)",
-   "bio": [
-    "As the final streaks of colour are lining in the sky, and the glow of the day has faded to a faint glimmer, OK EG are ushering moonrise with a masterclass in minimalist techno.",
-    "The intensely hardware focused duo are meticulously expressive. Their stripped back, organic production combines intelligent sound design with emotional weight. They’re known to create music for each performance, making each set an ephemeral event. The worlds they create are vivid, crafting each element with a gorgeous eye for detail. Influences from ambient, progressive house, and minimal are all there, unfolding in an otherworldly trance.",
-    "Fine tuned, richly textured and artfully psychedelic, it’s the perfect mood for twilight - somewhere in between meditation and ecstasy."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://soundcloud.com/okegmusic"
-   ]
-  },
-  "angeldite-b2b-kimannfoxman": {
-   "slug": "angeldite-b2b-kimannfoxman",
-   "name": "Angel D'lite b2b Kim Ann Foxman",
-   "bio": [
-    "As dusk falls on STROBE, these two will kickstart your evening with some proper old school heat.",
-    "We pride ourselves on our intergenerational b2bs, and this pairing is one of many this year that reminds us why we do it. London-based Angel D’Lite has been attending our parties for years now, and we’ve fallen in love with her youthful radiance both behind the decks and on the dancefloor. Her ear for classic flavours will pair well with Kim Ann Foxman, a true veteran of the queer club scene in New York. Active since the early 2000s, her selections are bold and bright - a true celebration of queer joy.",
-    "Together, they’ll take us through slamming breaks, pumping house, and the playful in-betweens - a bewitching injection of euphoria into our biggest dancefloor."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://soundcloud.com/angeldlite",
-    "https://soundcloud.com/kimannfoxman"
-   ]
-  },
-  "dj-ramon-sucesso": {
-   "slug": "dj-ramon-sucesso",
-   "name": "DJ Ramon Sucesso",
-   "bio": [
-    "The evenings need firepower and Saturday night has found its source.",
-    "A modern-day Brazilian icon, DJ Ramon Sucesso is running on pure fuel. Playing on what others would call cheap gear, he is a wizard of functionality- taking equipment to its absolute limits. Crazy looping, on the fly mash-ups, breakneck switches in energy, and hopping on the mic to hype up the crowd - his sound teeters gloriously on the edge of mayhem. It's a DJ set, with the energy of a live show.",
-    "Amplified by a wall of subs, this set will feel like a battle cry."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://soundcloud.com/ramon-sucesso-15722"
-   ]
-  },
-  "namasenda-live": {
-   "slug": "namasenda-live",
-   "name": "NAMASENDA (live)",
-   "bio": [
-    "Jump-start your Friday night with this popstar in the making.",
-    "It’s always thrilling to feel that an artist is about to blow up, so we’ve been keeping a close eye on Namasenda for the past year. Drawing from a fierce palette of Eurodance, rave, trance and electropop, the Swedish artist is crafting bangers for the body. Her glittering vocals flirt with propulsive, full-bodied production, creating a sound that demands presence and physicality. When asked what she wants audiences to feel during her live performances, her answer is simple: euphoria.",
-    "It’s excitingly original pop music that will find the perfect home at STROBE."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://soundcloud.com/namasenda"
-   ]
-  },
-  "metrist-live": {
-   "slug": "metrist-live",
-   "name": "Metrist (live)",
-   "bio": [
-    "As Aura shifts gears into the nightscape, enter the strange world of Metrist at your peril.",
-    "Metrist is without a doubt one of the most exciting voices in contemporary UK bass music. His trilogy of EPs on Timedance presents bass and techno at its most unconventional, a series of explosive productions that instantly sends dancefloors into a tailspin. Pollen Pt III is a brilliant example; sounding like a UK tinged mutation of juke or footwork. It’s dizzying, elastic, and impossible to wrap your head around. With a full hour of his own productions, this one won’t be for the faint of heart.",
-    "Expect nerve-wracking tension and cataclysmic drops, a full-throttle descent into disturbed territory."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://metristlsae.bandcamp.com/music"
-   ]
-  },
-  "BASHKKA-b2b-Jerome-Sydenham": {
-   "slug": "BASHKKA-b2b-Jerome-Sydenham",
-   "name": "BASHKKA b2b Jerome Sydenham",
-   "bio": [
-    "As the sky takes on the colours of the day, Jerome Sydenham and BASHKKA will take us higher.",
-    "An intergenerational endeavour, the two meet at root level, taking us through the black and queer history of house music. A crucial figure in house since the 90s, Jerome Sydenham’s lush take on the genre bursts with devotion to the scene. In the forest, he teams up with BASHKKA. Having also cut their teeth in New York, she’s the perfect partner to deliver a sound that is unforgivingly bold and lethally slick.",
-    "A bona fide goosebump generator. As the final light streams through the tree line, turn to liquid again and again. It’s the perfect sunset booking."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://soundcloud.com/bashkka",
-    "https://soundcloud.com/jeromesydenham"
-   ]
-  },
-  "devon-rexi-meets-john-t-gast-live": {
-   "slug": "devon-rexi-meets-john-t-gast-live",
-   "name": "Devon Rexi meets John T. Gast (live)",
-   "bio": [
-    "Following their collaborative record released on Bristol imprint Accidental Meetings earlier this year, Devon Rexi and John T. Gast are gracing Aura with their bubbling, bass-heavy incantations.",
-    "Post-punk, psych funk, kraut rock and no-wave can all be heard in the dub-heavy arrangements of Devon Rexi. Fried-Farsi vocals croon over potent basslines, scattered drum patterns, and warm guitar riffs. John T Gast is the elusive British producer who has reached cult status in the experimental circuit. He moves between distortion and sentimentality with graceful dexterity. It’s a rhythmically exciting sound.",
-    "Dancing between melodic chaos and gritty, chopped-up percussion, this is the perfect sonic stew for an afternoon breather."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://accidentalmeetings.bandcamp.com/album/breathstep"
-   ]
-  },
-  "dials-live": {
-   "slug": "dials-live",
-   "name": "DIALS (live)",
-   "bio": [
-    "The sun is buzzing, the crickets are chirping, and everyone's slipping into a late afternoon trance. It’s the perfect time for Dials to take Aura to a hazy heaven.",
-    "Sweeping through Bristol’s dubwise lineage, electronic influences steer this alt-pop supergroup into a unique and complex offering. Composed of Eldon Somers (the wind between), Bethany Stenning (Silver Ley), William Yates (Memotone) James Rushforth (SCALER) and Omar McCutcheon (Batu), Bristol’s finest producers are assembling for a dreamy, low-slung affair. They’ve only performed live a handful of times, so it's very special to have them at Draaimolen for one of their first festivals.",
-    "Dripping vocals and rhythmic complexity will turn Aura into an early evening elysium. Enjoy!"
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://dials-uk.bandcamp.com/track/mirror-world"
-   ]
-  },
-  "deetron-live": {
-   "slug": "deetron-live",
-   "name": "Deetron (live)",
-   "bio": [
-    "We’re over the moon to host Deetron’s first live set in 13 years using the exact hardware setup that shaped his sound over a decade ago.",
-    "This is Deetron’s core DNA laid bare — the machines, workflow and instruments that defined an era, reactivated for a new chapter with new material. A dub-infused techno journey that pays deep respect to the spirit of Detroit, balancing hypnotic grooves and a timeless machine funk. It’s warm, analog goodness with rolling low ends - rhythms that will shimmer in the heat.",
-    "It’s the height of the day and the height of the sun, high time for a set that feels like exhale rather than a climax."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://soundcloud.com/deetron"
-   ]
-  },
-  "Batu": {
-   "slug": "Batu",
-   "name": "Batu",
-   "bio": [
-    "Few rival Batu’s connection to the dancefloor.",
-    "He’s a regular act at Draaimolen for a reason - the founder of Timedance embodies a versatility that is generational. Batu can knead you into a deceptive groove before pulling the rug from underneath you. With a flick of a finger, the energy shifts - the dancefloor is made anew. He traces entire lineages of genre in a single set, never losing sight of what the dancers need. With a four-hour slot to start the day, this will be the kind of worldbuilding that opens doors in your body and mind.",
-    "Expect oddities, brain-tickling earworms, and heritage gems from across the sound system spectrum."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://soundcloud.com/batuuk"
-   ]
-  },
-  "nadah-el-shazly-ft-3phaz-live": {
-   "slug": "nadah-el-shazly-ft-3phaz-live",
-   "name": "Nadah El Shazly ft. 3Phaz (live)",
-   "bio": [
-    "In a lineup full of unexpected left turns, Nadah El Shazly and 3Phaz embody a leap. The duo create a tonal and rhythmic departure from the flock that’s impossible to resist.",
-    "Both hailing from Caïro, these two artists give us a glimpse at the rich contemporary music movements of Egypt. Nadah El Shazly and 3Phaz each live in the sonic traditions of northeast Africa and southwest Asia through tarab-based singing and a deep reconstruction of chaabi rhythms. Last year’s landmark album ‘Laini Tani’ shows how modern processing techniques and an open approach to composition transpond their influences to the future. The result is a lush, driving and intoxicating combination of word and sound. Its deepest tones and richest layers brought to life by The Pit’s towering Lambda Lab rig."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": []
-  },
-  "carl-h-b2b-naone": {
-   "slug": "carl-h-b2b-naone",
-   "name": "Carl H b2b Naone",
-   "bio": [
-    "Classy, sumptuous minimal for Friday’s finish at Moon.",
-    "Naone played at STROBE back in 2024 with Sarkawt Hamad, and we instantly knew we wanted more. Her tasteful palate of progressive, minimal, and tech house draws from both 90s/00s and modern releases, resulting in a sound that always delivers on impact.",
-    "Carl H can create moments of revelation out of nowhere. There’s a psychedelic undercurrent running through his trunk of new wave and old school minimal selections. His sets are full of surprises, uncovering obscure gems that could send any crowd into mayhem.",
-    "Playing together for the first time, we’re in for a real treat. With their troves of vinyl combined, you’ll be hunting for those track ID’s for months to come."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://soundcloud.com/carl-haop",
-    "https://soundcloud.com/na_one"
-   ]
-  },
-  "GiGi-FM": {
-   "slug": "GiGi-FM",
-   "name": "GiGi FM & Vincent Rang (live AV)",
-   "bio": [
-    "GiGi FM’s presence on our lineups throughout the years has always felt like a cosmic blessing. On the cusp of Draaimolen Festival 2026, we’ll experience what might be her truest representation of self; a live set that refuses to lend itself for comparison.",
-    "Sonically, GiGi FM is anchored in hypnotic techno, sound system culture and a broad stroke of experimental movements. Her spiritual antennae feed cosmological intel and interdimensional word art into that framework of beautifully written music. What’s left for us to bask in, are the purest transmissions of being. Both on the surface and way below it, there’s so much value to unpack. Translate it from the vocal snippets, feel it through the bassline, unravel it from acid strands that feel intertwined with our actual DNA. This might be the core to GiGi’s music: the comfort of experiencing archaic truths and ultramodern progression all at the same time.",
-    "Brought to life by visual artist Vincent Rang, we’re honored to present this unique audiovisual ecology during the opening night of Draaimolen Festival."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://soundcloud.com/gigi-fm"
-   ]
-  },
-  "AMORAL-b2b-Jasmin": {
-   "slug": "AMORAL-b2b-Jasmin",
-   "name": "AMORAL b2b Jasmín",
-   "bio": [
-    "Closing off The Tunnel on day two, we have a b2b between two shining stars of the Dutch scene.",
-    "The Amsterdam-based DJ and Eerste Communie resident has a keen ear for slick, rolling techno and performs with an embodied precision. Amoral navigates the faster strains of 4x4 with elegance, crafting journeys on the dancefloor that feel poised, intentional, and reviving.",
-    "With a highly praised debut EP on Hessle Audio last year, and a fresh new release on Fabric Originals, Jasmín is quickly becoming a force to be reckoned with. The Dutch-Argentine DJ finds herself drawn to eclectic corners of the dance music continuum, moving between frenetic polyrhythms to hard-hitting 4x4 with thrilling dexterity.",
-    "We were struck by their shared penchant for delicate, yet high-impact percussion and thought they’d make a perfect match. With this very important closing set, we wanted to celebrate our local talent. These two have been bringing boundary-pushing sounds to the Netherlands for years now, and it’s about time they had their time in the limelight."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://soundcloud.com/jasminhoek",
-    "https://soundcloud.com/amoralish"
-   ]
-  },
-  "kevin-saunderson-b2b-surusinghe": {
-   "slug": "kevin-saunderson-b2b-surusinghe",
-   "name": "Kevin Saunderson b2b Surusinghe",
-   "bio": [
-    "This is a uniquely intimate b2b.",
-    "One of the prolific Belleville Three, Kevin Saunderson is a foundational presence in the history of dance music. He brought the early, repetitive-driven techno into otherworldly territory - sounds that would later inspire the earliest iterations of dub techno. It’s spacious, with all the physicality of house music. Surusinghe ventures away from her usual domain of bass weaponry, channelling a slower, more restrained side of her sound. She was his manager for several years and this is the first time they’re bringing their partnership behind the decks.",
-    "Their common ground may not feel obvious but they share the same rhythmic language. Expect synergy in the spaces in between."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://soundcloud.com/kevinsaunderson",
-    "https://soundcloud.com/surusinghe"
-   ]
-  },
-  "garage-girls": {
-   "slug": "garage-girls",
-   "name": "Garage Girls",
-   "bio": [
-    "If you need a pick-me-up on day two, the Garage Girls will sort you out.",
-    "Garage Girls is a femme curated party series and collective founded by DJ NORTHERN, KENZA and Vitamin B. Shining a much needed light on FLINTA artists in a male dominated scene, they channel the spirit of old school UKG by cultivating a culture of care on their dancefloors. They bring garage back to its roots as a no frills genre made for and by the people. Upbeat, warm and magnetic - the connection is instant.",
-    "Expect an unpretentious high energy set showcasing the best of UKG, house and bass music."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://soundcloud.com/garage-girls"
-   ]
-  },
-  "dj-playero": {
-   "slug": "dj-playero",
-   "name": "Dj Playero",
-   "bio": [
-    "DJ Playero was there at the very beginning.",
-    "Hailing from Puerto Rico, DJ Playero was one of the first to blend reggae and hip hop with freestyle raps in the early 90s and laid the foundations for reggaeton as we know it. Daddy Yankee allegedly coined the term while MCing on one of his early mixtapes. An undisputed legend in the history of Latin American urban music, his tracks from over 30 years ago feel like they could’ve been made yesterday. They pulse with the energy of a genre being invented in real time, capturing the restless, DIY spirit of the Puerto Rican underground.",
-    "The whole weekend at The Pit is a celebration of how much Latin American music has contributed to our scene in the last decade - what better way to close things off with the king of reggaeton himself?"
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": []
-  },
-  "dimitri": {
-   "slug": "dimitri",
-   "name": "Dimitri",
-   "bio": [
-    "Dimitri is an undisputed pillar of Dutch dance music heritage.",
-    "With mixing that is at once sensitive, energetic and precise, Dimitri lets the energy unfold as a guiding hand to the story he is telling. Energy binds with history to bring you to the heart of house and high-tech soul. Beautiful moments on the dancefloor are born from a love and dedication to a scene that he’s paved the way for over three decades. Highly respected by the old guard of DJ’s in the Netherlands, he’s been there from the very beginning.",
-    "With a sound that demands your full body and attention, this is a slice of history you won’t want to miss."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://soundcloud.com/dimitri_kneppers"
    ]
   },
   "wheel-of-fortune-ccl-x-marylou-x-nono-gigsta-x-rroxymore": {
@@ -1830,7 +1450,7 @@
     "A palpable sense of freedom unites these four artists. Each drawing from a seemingly infinite palette of influences, their selections reflect an ethos of adventure where everything goes. In their words, it’s eight hands, eight feet, four hearts and seventy-eight cards shifting in constant, open-ended play. Once the ground is cleared, anything can grow. Strange ideas will take root, curious lands will begin to reveal themselves.",
     "Come with an open mind and leave in another dimension."
    ],
-   "image": null,
+   "image": "/img/wheel-of-fortune-ccl-x-marylou-x-nono-gigsta-x-rroxymore.webp",
    "imageAspect": 0.8,
    "soundcloud": [
     "https://soundcloud.com/ccl-url",
@@ -1850,82 +1470,70 @@
     "Jin Synth leans into a more experimental approach, weaving broken rhythms and field recordings into layered journeys through 4x4. The London-based sound artist and DJ approaches CDJs as though they are an instrument, inviting dancers into a masterful concoction of textures and moods.",
     "Expect all things cold, glitchy, and psychedelic, with delicately timed moments of revelation. As day one kicks into gear, step into the rhythm of their resonance."
    ],
-   "image": null,
+   "image": "/img/isabel-soto-b2b-jin-synth.webp",
    "imageAspect": 0.8,
    "soundcloud": [
     "https://soundcloud.com/isabelsoto",
     "https://soundcloud.com/jinsynth"
    ]
   },
-  "shygirl-live": {
-   "slug": "shygirl-live",
-   "name": "Shygirl (live)",
+  "leonce-b2b-oceanic": {
+   "slug": "leonce-b2b-oceanic",
+   "name": "Leonce b2b Oceanic",
    "bio": [
-    "A special world premiere is in the making. More information coming soon…"
+    "Truthfully, these two could play on any stage at Draaimolen - the versatility of their selection is unmatched.",
+    "Oceanic blew us away with his 8-hour set at our secret stage last year. He seamlessly taps into so many far-flung strains of dance music, gliding through breaks, UK bass, minimal techno and percussion-forward genres from around the world. He’s a long-time friend of the team, and there are few selections we trust more. With Oceanic, every set is exploratory without ever losing its sense of direction.",
+    "Born and raised in New Orleans and now living in Atlanta, Leonce is a real titan of the scene. His sound fuses distinctly American sounds like Miami bass, New Orleans bounce, ballroom, and hip hop with contemporary house and techno. It’s punchy, uncompromising music - rooted in a refreshing instinct for impact.",
+    "Restless, expansive and full of surprises - this pairing captures the spirit of Draaimolen. Normally, these artists belong to the language of hidden stages and whispered recommendations — now we’re trusting them with our biggest dancefloor."
    ],
-   "image": null,
+   "image": "/img/leonce-b2b-oceanic.webp",
    "imageAspect": 0.8,
    "soundcloud": [
-    "https://0800shygirl.bandcamp.com/album/club-shy-room-2"
+    "https://soundcloud.com/djleoatl",
+    "https://soundcloud.com/oceanicocean"
    ]
   },
-  "eris-drew-b2b-objekt": {
-   "slug": "eris-drew-b2b-objekt",
-   "name": "Eris Drew b2b Objekt",
+  "shannen-sp": {
+   "slug": "shannen-sp",
+   "name": "Shannen SP",
    "bio": [
-    "Peak time at the Forest Rave with two visionaries at the helm, need we say more?",
-    "Eris invited Objekt to play a vinyl set with her, which he hasn’t done in 7 years, but his answer was a resounding yes. Objekt’s approach is both wild and precise, a collage of the most exciting sounds coming out of dance music at the moment. Eris Drew by contrast, plays with a deep connection to the heritage of dance music, taking us through the eras with undeniable skill.",
-    "With these two, there’s no ego to be seen - the music does all the work. They both share an uncanny instinct for bringing the dancefloor to life, and we cannot wait to see where they take us when side by side."
+    "Shannen SP is a voyager.",
+    "A workshop of movement, she weaves a path from Berlin to Benguela. She’s a longtime Draaimolen favourite, and no one combines UK bass, footwork, gqom, tarraxinha, juke and deconstructed club quite like her. A collage of pumping sounds and corporeal rhythms, the body goes to work with her at the helm. Sinai Soundsystem will be the ideal medium for her playful globetrotting.",
+    "The perfect pick me up before the last of the daylight, sweat it out with Shannen SP."
    ],
-   "image": null,
+   "image": "/img/shannen-sp.webp",
    "imageAspect": 0.8,
    "soundcloud": [
-    "https://soundcloud.com/eris-drew",
-    "https://soundcloud.com/keinobjekt"
+    "https://soundcloud.com/shannensp"
    ]
   },
-  "dj-g2g-b2b-spfdj": {
-   "slug": "dj-g2g-b2b-spfdj",
-   "name": "dj g2g b2b SPFDJ",
+  "marie-k-b2b-cosmo": {
+   "slug": "marie-k-b2b-cosmo",
+   "name": "Cosmo b2b Marie K",
    "bio": [
-    "STROBE will transform before your eyes when SPFDJ and DJ G2G take the stage. Their sound demands your full attention and nothing less.",
-    "Cutting her teeth in London, Berlin and Amsterdam, stasis is no part of SPFDJ’s vocabulary. She takes control with an unruly ferocity, lacing her selections of techno, hard groove, trance and Latincore with an intrepid edge. And there’s no better match than DJ G2G. Hybridity breeds hybridity. Bending sound and genre to their improbable conclusions, fluidity and fury make their way to the fore. These two are masters of mutation and movement. Unapologetically queer and hedonistic, it’s a b2b that will recalibrate your senses.",
-    "This is true power, love and liberation. It can hardly get more energetic than this."
+    "A midday pocket of brain massaging goodness.",
+    "Ease into the day, slow and steady, with Marie K and Cosmo. Marie K, hailing from Rotterdam, played at Holy Pink last year, and we instantly fell in love with her bubbly hypnosis. It’s a timeless sound, making her the perfect match for South Korean, Berlin-based Cosmo. The Giegling crew member has been revered as of late for her shimmering, psychedelic selections. Rather than chasing impact, they let their music breathe.",
+    "A shared sensibility for delicacy and emotion will make this one a moving affair."
    ],
-   "image": null,
+   "image": "/img/marie-k-b2b-cosmo.webp",
    "imageAspect": 0.8,
    "soundcloud": [
-    "https://soundcloud.com/djg2g",
-    "https://soundcloud.com/spfdj"
+    "https://soundcloud.com/cosmosmic",
+    "https://soundcloud.com/marie-k-music"
    ]
   },
-  "michelle-manetti": {
-   "slug": "michelle-manetti",
-   "name": "Michelle Manetti",
+  "dimitri": {
+   "slug": "dimitri",
+   "name": "Dimitri",
    "bio": [
-    "Settle into the day with old school, high-energy house with East London royalty.",
-    "Resident of the iconic queer party Adonis and the head promoter of Femme Fraiche at Dalston Superstore, Michelle Mannetti has been steadily giving shape to the queer club scene in London for over two decades. They radiate a positivity that really shines through in their sound, layering house, techno, acid, and breaks to keep the energy deliciously high.",
-    "It’s euphoria served with a smile; soak it all up with Michelle Mannetti."
+    "Dimitri is an undisputed pillar of Dutch dance music heritage.",
+    "With mixing that is at once sensitive, energetic and precise, Dimitri lets the energy unfold as a guiding hand to the story he is telling. Energy binds with history to bring you to the heart of house and high-tech soul. Beautiful moments on the dancefloor are born from a love and dedication to a scene that he’s paved the way for over three decades. Highly respected by the old guard of DJ’s in the Netherlands, he’s been there from the very beginning.",
+    "With a sound that demands your full body and attention, this is a slice of history you won’t want to miss."
    ],
-   "image": null,
+   "image": "/img/dimitri.webp",
    "imageAspect": 0.8,
    "soundcloud": [
-    "https://soundcloud.com/michelle-manetti"
-   ]
-  },
-  "carmen-villain-b2b-hitam": {
-   "slug": "carmen-villain-b2b-hitam",
-   "name": "Carmen Villain b2b Hitam",
-   "bio": [
-    "A slow build from abstraction to low-slung rhythms - start steady at Moon.",
-    "A tapestry of synths, wind instruments, dub, and found footage form the groundwork of Carmen Villain’s spellbinding ambient music. The Norwegian-Mexican artist builds freely, with a resolute intention. Joining her is Hitam, a Dutch DJ and producer who has cemented himself as an unbridled force in experimental music. Breaking free from the shackles of convention early on in his career, his sound dances between fast-paced techno, skeletal breakbeat, and more minimalist variations with a thrilling dexterity.",
-    "Gently taking you from stillness to motion, let Carmen Villain and Hitam ease you into the day."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://soundcloud.com/carmenvillain",
-    "https://soundcloud.com/hitam-electronix"
+    "https://soundcloud.com/dimitri_kneppers"
    ]
   },
   "doltz-live": {
@@ -1936,52 +1544,82 @@
     "Known for live sets that endlessly fold into each other and expand, bleep and arpeggio heavy techno takes you to the edge of hypnosis. Images of psychedelia pull themselves closer and time sequences itself differently. Writhing textures and tactile rhythms bend the real and imaginary to their will. He skates a complex plane, what was previously bound now feels infinite. But he never relinquishes command, the dancefloor stays firmly in his grip.",
     "Control and connectivity are the sides of the cycle - lose yourself in the wormhole before snapping right back into focus."
    ],
-   "image": null,
+   "image": "/img/doltz-live.webp",
    "imageAspect": 0.8,
    "soundcloud": [
     "https://soundcloud.com/doltzdeep"
    ]
   },
-  "adiel-b2b-garcon": {
-   "slug": "adiel-b2b-garcon",
-   "name": "Adiel b2b Garçon",
+  "namasenda-live": {
+   "slug": "namasenda-live",
+   "name": "NAMASENDA (live)",
    "bio": [
-    "As a curtain draws over Moon for the final time, this will be a celestial finish.",
-    "Adiel finds her way in the dark with a psychedelic certainty. Her sound possesses a searching depth, and for this set, we’ve asked her to channel a mood from quite a specific chapter in her life. Joining her is Garçon, someone who’s capable of real magic behind the decks. From the genre’s pulsating core to its scrappiest edges, tempo is laid out forensically. Floating seamlessly through tempos, decades, and both vinyl and digital mediums - his offerings are mind-boggling and full of colour.",
-    "This is rapturous, instinctive ecstasy - the perfect lunar farewell."
+    "Jump-start your Friday night with this popstar in the making.",
+    "It’s always thrilling to feel that an artist is about to blow up, so we’ve been keeping a close eye on Namasenda for the past year. Drawing from a fierce palette of Eurodance, rave, trance and electropop, the Swedish artist is crafting bangers for the body. Her glittering vocals flirt with propulsive, full-bodied production, creating a sound that demands presence and physicality. When asked what she wants audiences to feel during her live performances, her answer is simple: euphoria.",
+    "It’s excitingly original pop music that will find the perfect home at STROBE."
    ],
-   "image": null,
+   "image": "/img/namasenda-live.webp",
    "imageAspect": 0.8,
    "soundcloud": [
-    "https://soundcloud.com/a-diel",
-    "https://soundcloud.com/garcon"
+    "https://soundcloud.com/namasenda"
    ]
   },
-  "efdemin-plays-hypnagogia-live-in-a-setting-by-giorgi-zatiashvili": {
-   "slug": "efdemin-plays-hypnagogia-live-in-a-setting-by-giorgi-zatiashvili",
-   "name": "Efdemin plays Hypnagogia (live) in a setting by Giorgi Zatiashvili",
+  "jamesk": {
+   "slug": "jamesk",
+   "name": "james K (live)",
    "bio": [
-    "In a point in time where uncertainty seems to have a brick on the pedal, one thing’s for sure. Efdemin’s projects are special. Throughout the past two decades, Phillip Sollmann’s DJ’ing, composing and producing have struck a special chord with us on dance floors and recordings alike. Whether taking the form of emotionally charged LPs, special remix projects or marathon techno sets with transitional potency, he consistently puts you in this flickering realm between the infinitely small and the infinitely large. As above, so below.",
-    "This strong sensation is most present in the psychological state that inspired this opening concert. Presenting the mysterious ‘Hypnagogia’ in a live setting, Efdemin draws from a long tradition in the arts that harnesses the elusive phase between sleep and wakefulness. That moment right before you fully drift off, where all logic centres shake and crumble. Through careful builds, a surrealist approach to sound art and grand ambience, this peculiar feeling that every human recognises, is translated into frequencies. Further enhanced by Georgi Zatiashvili’s visual deconstruction of the ‘normalcy’ of everyday life through a carefully curated scenography.",
-    "We can’t wait to hear this new step in a true master’s repertoire kick off Draaimolen Festival 2026."
+    "As golden hour sets, find your breath again at Aura.",
+    "We tried to book her last year, and we’ve finally made it happen. James K released one of the most celebrated records in experimental pop last year on AD93 - a dreamy haze of trip hop, shoegaze, and shades of club music. New York singer and producer Jamie Krasner has been crafting her language for the best part of the decade, nurturing a sound that shimmers with raw, emotive experimentation. Her music feels at once featherweight and full-bodied. Intimate, yet infinite. Ethereal arrangements of lush low end and soaring, delicate vocals will take you up and away, far above the treeline.",
+    "While the sun is shining its final rays over the MOB Complex, treat yourself to a moment of reflection with James K."
    ],
-   "image": null,
+   "image": "/img/jamesk.webp",
    "imageAspect": 0.8,
    "soundcloud": [
-    "https://soundcloud.com/efdemin"
+    "https://jameskmusic.bandcamp.com/"
    ]
   },
-  "lenawillikens-yousuke": {
-   "slug": "lenawillikens-yousuke",
-   "name": "Lena Willikens b2b ¥ØU$UK€ ¥UK1MAT$U",
+  "dj-nobu": {
+   "slug": "dj-nobu",
+   "name": "DJ Nobu",
    "bio": [
-    "The pairing Lena Willikens and ¥ØU$UK€ ¥UK1MAT$U is destined to become one of the biggest spectacles of Draaimolen Festival 2026. We’ve been itching to let The Secret B2B into the world, for reasons that become more exciting with every day that passes. In a music landscape where evergreens and refined taste often seem like oil and water, it takes two mercurial alchemists to blend to taste. And mercurial alchemists these two are.",
-    "¥ØU$UK€ ¥UK1MAT$U has landed on the biggest stages thanks to a strict, decade-long diet of record store deep dives. Studying and crafting his way into the most knowledgeable ranks of many underground music communities – from hardcore punk to noise, metal, UK rave and techno – his name comes draped in respect no matter who you talk to.\n\nLena Willikens dons a similar sonic regality, dotted with cult favor. For decades she has frequented the best record stores all across the world. Her adventurous choice of styles harkens back to the Dusseldorf art and music scene she’s rooted in, which categorically put decade-old genre pillars on the rocks. With experience in booths of all sizes, she’s managed to twist this adventurous nature into a sharp mode of energy control.",
-    "Put these two together, and limits are off the table."
+    "As the day's pulse kicks into gear, DJ Nobu is showing us a side of his taste that rarely takes the stage.",
+    "Nobu has rightly ascended to cult status over the last two decades. Known for his tough, purist approach to techno, he often doesn’t get a chance to show off his encyclopedic knowledge of other genres. For this very special set, he’ll be treating us to a journey through his catalogue on vinyl.",
+    "It’s always so exciting for us to see an artist play outside their usual territory, especially when they’re a true master. We can’t say much about what to expect, but we’re certain he’ll know exactly how to bring the heat to our Forest Rave."
    ],
-   "image": null,
+   "image": "/img/dj-nobu.webp",
    "imageAspect": 0.8,
-   "soundcloud": []
+   "soundcloud": [
+    "https://soundcloud.com/djnobu_bitta"
+   ]
+  },
+  "kevin-saunderson-b2b-surusinghe": {
+   "slug": "kevin-saunderson-b2b-surusinghe",
+   "name": "Kevin Saunderson b2b Surusinghe",
+   "bio": [
+    "This is a uniquely intimate b2b.",
+    "One of the prolific Belleville Three, Kevin Saunderson is a foundational presence in the history of dance music. He brought the early, repetitive-driven techno into otherworldly territory - sounds that would later inspire the earliest iterations of dub techno. It’s spacious, with all the physicality of house music. Surusinghe ventures away from her usual domain of bass weaponry, channelling a slower, more restrained side of her sound. She was his manager for several years and this is the first time they’re bringing their partnership behind the decks.",
+    "Their common ground may not feel obvious but they share the same rhythmic language. Expect synergy in the spaces in between."
+   ],
+   "image": "/img/kevin-saunderson-b2b-surusinghe.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://soundcloud.com/kevinsaunderson",
+    "https://soundcloud.com/surusinghe"
+   ]
+  },
+  "weird-baile": {
+   "slug": "weird-baile",
+   "name": "Weird Baile",
+   "bio": [
+    "Weird Baile is a Brazilian music collective born on SoundCloud in 2017. Originally formed by producers JLZ and VHOOR, and later joined by Mu540 and DJ RaMeMes, they are making their European debut at The Pit as Friday reaches a fever pitch.",
+    "Known for disrupting traditional structures of Brazilian funk, Weird Baile delivers a heavy dose of chaotic sample mixing, memorable melodies, saturated bass, pulsating percussion, and carefully selected acapellas. With an aesthetic heavily inspired by internet culture and video games, their sound has influenced DJs and producers across the music scene worldwide, reaching a loyal audience that thrives on their mysterious, unpredictable releases.",
+    "Beyond their massive online presence, the collective's DJs have taken their sound to major electronic music venues around the world. Currently preparing their debut album for release at the end of 2026, they are bringing that raw, internet-fueled energy off the screen and straight onto the stage."
+   ],
+   "image": "/img/weird-baile.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://soundcloud.com/weirdbaile"
+   ]
   },
   "darwin-b2b-mama-snake": {
    "slug": "darwin-b2b-mama-snake",
@@ -1992,54 +1630,609 @@
     "Mama Snake glides through trance and techno with serpentine precision, feeling mercurial and totalizing all at once. The Copenhagen-based artist, DJ and label head of Amniote Editions is a dear friend of the festival, we just can’t get enough of her. She’s a master of high speed, unrelenting energy on the dancefloor, moving between vulnerability and sheer force with an immaculate grace.",
     "Their selections draw from disparate traditions of the dance music continuum, and we can’t wait to hear where they’ll meet each other. They’ve shown us time and time again that they’re serious players in our scene right now, and we couldn’t think of a better pair to bring us into nightfall on day 1."
    ],
-   "image": null,
+   "image": "/img/darwin-b2b-mama-snake.webp",
    "imageAspect": 0.8,
    "soundcloud": [
     "https://soundcloud.com/darwinspec",
     "https://soundcloud.com/mamasnake"
    ]
   },
-  "fadi-mohem-b2b-richard-akingbehin": {
-   "slug": "fadi-mohem-b2b-richard-akingbehin",
-   "name": "Fadi Mohem b2b Richard Akingbehin",
+  "angeldite-b2b-kimannfoxman": {
+   "slug": "angeldite-b2b-kimannfoxman",
+   "name": "Angel D'lite b2b Kim Ann Foxman",
    "bio": [
-    "To close off Aura for the weekend, we’ve decided to wind things down instead of going out with a bang.",
-    "Richard Akingbehin and Fadi Mohem will soundtrack the final descent with a masterful spectrum of dub techno and house. Warm atmospherics, deep grooves, and minimal basslines will make locking in feel like second nature. Their selections, both at higher and lower tempos, feel like a call to be present. Together, they’ll find each other somewhere tender and introspective.",
-    "As we tread into the final hours of the festival, take this moment to indulge in a moment of reflection before the bittersweet farewell."
+    "As dusk falls on STROBE, these two will kickstart your evening with some proper old school heat.",
+    "We pride ourselves on our intergenerational b2bs, and this pairing is one of many this year that reminds us why we do it. London-based Angel D’Lite has been attending our parties for years now, and we’ve fallen in love with her youthful radiance both behind the decks and on the dancefloor. Her ear for classic flavours will pair well with Kim Ann Foxman, a true veteran of the queer club scene in New York. Active since the early 2000s, her selections are bold and bright - a true celebration of queer joy.",
+    "Together, they’ll take us through slamming breaks, pumping house, and the playful in-betweens - a bewitching injection of euphoria into our biggest dancefloor."
    ],
-   "image": null,
+   "image": "/img/angeldite-b2b-kimannfoxman.webp",
    "imageAspect": 0.8,
    "soundcloud": [
-    "https://soundcloud.com/fadimohem",
-    "https://soundcloud.com/richard-akingbehin"
+    "https://soundcloud.com/angeldlite",
+    "https://soundcloud.com/kimannfoxman"
    ]
   },
-  "varuna-agosti": {
-   "slug": "varuna-agosti",
-   "name": "Varuna Agosti",
+  "dj-firmeza-x-dj-lycox-x-dj-narciso": {
+   "slug": "dj-firmeza-x-dj-lycox-x-dj-narciso",
+   "name": "DJ Firmeza x DJ Lycox x DJ Narciso",
    "bio": [
-    "Komorebi is a Japanese word that describes the sunlight leaking through the trees. Loinnir is an Irish word that describes rays of light dancing on the sea. These are the words that come to mind when we listen to the sounds of Varuna Agosti.",
-    "Based in Amsterdam, she’s become one to watch in recent years. Her selections are rich with atmosphere, commanding an introspective mood with a delicate touch. We thought she’d be the perfect person to open the Tunnel on day one, starting the day with an elegance that will fade into the heavier rhythms of the evening.",
-    "Get lost in the warmth of Varuna Agosti."
+    "DJ Firmeza, DJ Lycox and DJ Narciso have been steadily shaping an entirely new sonic language over the last decade. A real office favourite as of late; we were keen to give them this peak time slot as Aura approaches a climax.",
+    "Emerging from the hyper-local of Lisbon’s underground dance community, this is a sound borne out of unbridled cultural exchange. Associated with the iconic Principe label based in Lisbon, their synth-heavy, percussion-driven sound blends Afro-Portuguese and broader Afro-diasporic influences like batida, kizomba, kuduro and tarraxinha into a thrilling postcolonial vocabulary. It’s vibrant, tactile music - thriving in the mids and highs but anchored by punchy, full-bodied low end.",
+    "Bringing us into darkness with raucous party energy, restraint won’t be an option."
    ],
-   "image": null,
+   "image": "/img/dj-firmeza-x-dj-lycox-x-dj-narciso.webp",
    "imageAspect": 0.8,
    "soundcloud": [
-    "https://soundcloud.com/varunaagosti"
+    "https://soundcloud.com/dj-firmeza",
+    "https://soundcloud.com/djlycox",
+    "https://soundcloud.com/djnarcisorsprod"
    ]
   },
-  "kelman-duran-live": {
-   "slug": "kelman-duran-live",
-   "name": "KELMAN DURAN (live)",
+  "hyperverbena-live": {
+   "slug": "hyperverbena-live",
+   "name": "Hyperverbena (hybrid)",
    "bio": [
-    "A long-standing favourite, Kelman has spent the past decade refining a signature sound that is instantly recognisable yet constantly evolving.",
-    "Dominican artist Kelman Duran has sent reggaeton hurtling down a bold new path — one where the genre's fiery, full-throttle character gets pulled apart and energised with a contemporary twist. His take on dembow, reggaeton and Caribbean riddims carries undercurrents of melancholy, a mood that is brought to life with cutting-edge sound design.",
-    "This is a booking we’re particularly proud of - an early set that acts as an atmospheric starting point to the day, while hinting at the intensity that will follow."
+    "Verraco and Lechuga Zafiro join forces for 1 hour of visceral experimentation. Hyperverbena shows are few and far between, so we feel incredibly lucky to be hosting them at peak time on Friday night.",
+    "Pitched as a hybrid concert, Hyperverbena acoustically dissects the slur ‘sudaca’. A derogatory term used to discriminate against South American immigrants, the duo embrace aspects of Latin American culture that the West has traditionally demeaned: sensuality, a lack of discipline, and raw, unfiltered language. Using CDJs, FX and live drumming, they unleash a storm of breakcore, bassweight mutations, cumbia-techno hybrids and frenetic Latin percussion.",
+    "Pushing every component to its extreme, this is club culture at its most unruly."
    ],
-   "image": null,
+   "image": "/img/hyperverbena-live.webp",
    "imageAspect": 0.8,
    "soundcloud": [
-    "https://kelmanduran.bandcamp.com/album/daily-news"
+    "https://soundcloud.com/verraco",
+    "https://soundcloud.com/lechugazafiro"
+   ]
+  },
+  "eris-drew-b2b-objekt": {
+   "slug": "eris-drew-b2b-objekt",
+   "name": "Eris Drew b2b Objekt",
+   "bio": [
+    "Peak time at the Forest Rave with two visionaries at the helm, need we say more?",
+    "Eris invited Objekt to play a vinyl set with her, which he hasn’t done in 7 years, but his answer was a resounding yes. Objekt’s approach is both wild and precise, a collage of the most exciting sounds coming out of dance music at the moment. Eris Drew by contrast, plays with a deep connection to the heritage of dance music, taking us through the eras with undeniable skill.",
+    "With these two, there’s no ego to be seen - the music does all the work. They both share an uncanny instinct for bringing the dancefloor to life, and we cannot wait to see where they take us when side by side."
+   ],
+   "image": "/img/eris-drew-b2b-objekt.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://soundcloud.com/eris-drew",
+    "https://soundcloud.com/keinobjekt"
+   ]
+  },
+  "datapunk-hybrid-presented-by-anthony-rother": {
+   "slug": "datapunk-hybrid-presented-by-anthony-rother",
+   "name": "DATAPUNK (hybrid) presented by Anthony Rother",
+   "bio": [
+    "As night falls on MOON, this set will mark a descent into impact. Highly synthesised and vocoder-heavy, his sound is playful with a hard edge.",
+    "DATAPUNK brings his emotional dancefloor classics back as a ‘hybrid set’ performance. After several years of putting out anthem after anthem of pure analogue grit, Anthony Rother decided to move away from what he had created with DATAPUNK and played his last show in Amsterdam on January 1, 2015.",
+    "After over a decade, he’s more ready than ever to revisit his iconic sound. We are delighted to welcome DATAPUNK to Moon, where he’ll perform accompanied by an audiovisual display. Expect cult classics from a true legend, it’s real peak time energy."
+   ],
+   "image": "/img/datapunk-hybrid-presented-by-anthony-rother.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://soundcloud.com/datapunk-records"
+   ]
+  },
+  "the-secret-live-act": {
+   "slug": "the-secret-live-act",
+   "name": "The Secret Live Act",
+   "bio": [
+    "No names, just wires. A secret hardware ritual is coming to The Tunnel. Pure analog intensity, controlled by two masters of the craft. This will be a special moment."
+   ],
+   "image": "/img/the-secret-live-act.webp",
+   "imageAspect": 0.8,
+   "soundcloud": []
+  },
+  "shygirl-live": {
+   "slug": "shygirl-live",
+   "name": "Shygirl (live)",
+   "bio": [
+    "A special world premiere is in the making. More information coming soon…"
+   ],
+   "image": "/img/shygirl-live.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://0800shygirl.bandcamp.com/album/club-shy-room-2"
+   ]
+  },
+  "djrum-x-riko-dan": {
+   "slug": "djrum-x-riko-dan",
+   "name": "Djrum x Riko Dan",
+   "bio": [
+    "One of the most gifted DJs of the last decade and London’s finest MC are joining forces for a thrilling one-off show.",
+    "Djrum is fearlessly inventive. Known for his 3-deck setup, he’s a master turntablist that can move between wildly different genres while retaining complete command over the dancefloor. Consistently risk-taking and technically immaculate, his sets are a sacred experience where every transition is a leap into the unknown. Joined by heavyweight MC Riko Dan, the East London-based artist helped shape the foundations of grime and UK bass culture with his singular artistic output. His dark timbre and dancehall-influenced delivery are a magnetic, rapturous call to arms.",
+    "These two capture the restless spirit of the UK underground. Impossible blends and razor-sharp bars; this is the ultimate peaktime showdown."
+   ],
+   "image": "/img/djrum-x-riko-dan.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://soundcloud.com/djrum",
+    "https://soundcloud.com/rikodan"
+   ]
+  },
+  "commodo-x-hans-arsen-live": {
+   "slug": "commodo-x-hans-arsen-live",
+   "name": "Commodo x Hans Arsen (live)",
+   "bio": [
+    "For this peak time slot at Aura, we’ve decided to commission a new show designed for full impact.",
+    "Commodo is a sorcerer of dubstep, no frills, all body-shaking weight. His stripped-back approach maximises the emotional weight of his sound - it goes straight to the chest. Hans Arsen is an artist who dances between visceral textures and a featherweight timbre with his voice; vocal alchemy is one way to describe it. He glides between English, Portuguese, Italian and Congolese languages in his lyrics, crooning and faltering with both calmness and intensity.",
+    "We sensed a real affinity between these two artists and can’t wait to share the magic of their first-ever performance with you. After all, a commissioned show is the perfect chance to witness an artist’s vision unfold in real time."
+   ],
+   "image": "/img/commodo-x-hans-arsen-live.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://commodomusic.bandcamp.com/",
+    "https://hansarsen.bandcamp.com/"
+   ]
+  },
+  "carl-h-b2b-naone": {
+   "slug": "carl-h-b2b-naone",
+   "name": "Carl H b2b Naone",
+   "bio": [
+    "Classy, sumptuous minimal for Friday’s finish at Moon.",
+    "Naone played at STROBE back in 2024 with Sarkawt Hamad, and we instantly knew we wanted more. Her tasteful palate of progressive, minimal, and tech house draws from both 90s/00s and modern releases, resulting in a sound that always delivers on impact.",
+    "Carl H can create moments of revelation out of nowhere. There’s a psychedelic undercurrent running through his trunk of new wave and old school minimal selections. His sets are full of surprises, uncovering obscure gems that could send any crowd into mayhem.",
+    "Playing together for the first time, we’re in for a real treat. With their troves of vinyl combined, you’ll be hunting for those track ID’s for months to come."
+   ],
+   "image": "/img/carl-h-b2b-naone.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://soundcloud.com/carl-haop",
+    "https://soundcloud.com/na_one"
+   ]
+  },
+  "the-secret-guest": {
+   "slug": "the-secret-guest",
+   "name": "The Secret Guest",
+   "bio": [
+    "An act that defined dance music since the 2010s, from clubs to the biggest stages, makes its Draaimolen debut. They will bring it back to where it all started, generating goosebumps with some of the most powerful music. Get ready to witness some majestic discjockeying."
+   ],
+   "image": "/img/the-secret-guest.webp",
+   "imageAspect": 0.8,
+   "soundcloud": []
+  },
+  "talismann-b2b-wallis": {
+   "slug": "talismann-b2b-wallis",
+   "name": "Talismann b2b Wallis",
+   "bio": [
+    "The Tunnel breaks loose on Friday night. After a day that explores techno and broken patterns, we’re closing off with an off the map adventure.",
+    "Talismann has quickly become one of the Netherland’s most revered techno DJs. With a sound that is menacing and fierce, he cleverly builds intensity with a hallucinogenic edge. He's matched up with Wallis, someone who's broken the techno genre wide open in recent years. Wild bass experimentation meets fractured rhythms, executed with seamless technique.",
+    "The skills are stacked and the sounds flow in endless colours. As the day crosses over to another, it's time to play."
+   ],
+   "image": "/img/talismann-b2b-wallis.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://soundcloud.com/talismannrecords",
+    "https://soundcloud.com/wallis-music"
+   ]
+  },
+  "re-ni-b2b-simo-cell": {
+   "slug": "re-ni-b2b-simo-cell",
+   "name": "re:ni b2b Simo Cell",
+   "bio": [
+    "Aura will finish hard and heavy on day one.",
+    "Simo Cell’s approach to DJing resembles sampling in many ways; his sets feel like sonic collages of everything that excites his ears. Flying through leftfield bass, 4x4 deep cuts, hard drum, and beyond, it’s music that sends you sideways. He’s a worldbuilder at heart, and stepping into his imagination is always a wild time.",
+    "re:ni plays with a razor-sharp intensity. The Ilian Tape regular has an ear for dark, bassweight mutations coupled with a highly disciplined approach to mixing. Her sets flow with a clinical precision, taking you through frenetic highs and full-bodied lows. She’s always one step ahead, managing tension with perfectly timed moments of release.",
+    "We sense that they’ll pull and push each other into strange, thrilling territory. Leave your expectations behind and lock in for the ride."
+   ],
+   "image": "/img/re-ni-b2b-simo-cell.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://soundcloud.com/renildn",
+    "https://soundcloud.com/simocell"
+   ]
+  },
+  "introspekt-b2b-jeremy-sylvester": {
+   "slug": "introspekt-b2b-jeremy-sylvester",
+   "name": "Introspekt b2b Jeremy Sylvester",
+   "bio": [
+    "Closing out day one at our Forest Rave is none other than UKG icon Jeremy Sylvester and Introspekt, a darling of the garage scene in recent years.",
+    "We couldn’t think of a better pair to turn our Forest Rave upside down. Jeremy Sylvester reached heights that few have, reaching the charts with his garage anthems at the turn of the century. He draws from a deep crate of old school house, disco and garage, paying homage to its roots with flair and precision.",
+    "Introspekt has been making waves with her sharp, uncompromising take on old school garage. Both her productions and sets traverse the queer roots of UKG in American genres like ballroom, tracking a history of transatlantic cross-pollination through fierce blends and punchy selections.",
+    "Think gnarly basslines and pumping 2-step, it’s going to be gunfingers galore."
+   ],
+   "image": "/img/introspekt-b2b-jeremy-sylvester.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://soundcloud.com/sageintrospekt",
+    "https://soundcloud.com/jeremysylvester"
+   ]
+  },
+  "low-jack-b2b-r3ign-drops": {
+   "slug": "low-jack-b2b-r3ign-drops",
+   "name": "Low Jack b2b R3IGN DROPS",
+   "bio": [
+    "Two mavericks hurl The Pit into freefall through a teeth-clenching global bass vortex.",
+    "Paris-based, Honduran Low Jack comes draped in Draaimolen appreciation. For over a decade he has caringly shoehorned electronic and experimental dance music into his own molds, not shying away from hitting critical notes through clever recontextualisation. For The Pit closing, we have invited him to link up with the ultra-gifted R3IGN DROPS. The Kampala-based DJ and producer has shown us a bold MO for genre-defiance. Her ways with the wheels allow her to swerve through a vast and specialist library of experimental bass, batida, afro tech and gqom. Strap in for a closing that evades everything typical."
+   ],
+   "image": "/img/low-jack-b2b-r3ign-drops.webp",
+   "imageAspect": 0.8,
+   "soundcloud": []
+  },
+  "Batu": {
+   "slug": "Batu",
+   "name": "Batu",
+   "bio": [
+    "Few rival Batu’s connection to the dancefloor.",
+    "He’s a regular act at Draaimolen for a reason - the founder of Timedance embodies a versatility that is generational. Batu can knead you into a deceptive groove before pulling the rug from underneath you. With a flick of a finger, the energy shifts - the dancefloor is made anew. He traces entire lineages of genre in a single set, never losing sight of what the dancers need. With a four-hour slot to start the day, this will be the kind of worldbuilding that opens doors in your body and mind.",
+    "Expect oddities, brain-tickling earworms, and heritage gems from across the sound system spectrum."
+   ],
+   "image": "/img/Batu.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://soundcloud.com/batuuk"
+   ]
+  },
+  "rumi-de-baires": {
+   "slug": "rumi-de-baires",
+   "name": "Rumi de Baires",
+   "bio": [
+    "Rumi De Baires is kicking off day two with blissed-out bangers.",
+    "As soon as you settle into a dance with him, it’s clear that he’s been at it for years. His refined, yet classic sound is the result of over 21 years of devoted digging. Born in Buenos Aires to Cape Verdean families, he moved to Vienna in 2016, where he’s since become a key voice in the underground club scene. A lover of rare grooves, his sound is an exultant celebration of the queer joy at the heart of house music.",
+    "Expect smiles all around as Rumi de Baires warms you up for the day."
+   ],
+   "image": "/img/rumi-de-baires.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://soundcloud.com/rumivonbaires"
+   ]
+  },
+  "carmen-villain-b2b-hitam": {
+   "slug": "carmen-villain-b2b-hitam",
+   "name": "Carmen Villain b2b Hitam",
+   "bio": [
+    "A slow build from abstraction to low-slung rhythms - start steady at Moon.",
+    "A tapestry of synths, wind instruments, dub, and found footage form the groundwork of Carmen Villain’s spellbinding ambient music. The Norwegian-Mexican artist builds freely, with a resolute intention. Joining her is Hitam, a Dutch DJ and producer who has cemented himself as an unbridled force in experimental music. Breaking free from the shackles of convention early on in his career, his sound dances between fast-paced techno, skeletal breakbeat, and more minimalist variations with a thrilling dexterity.",
+    "Gently taking you from stillness to motion, let Carmen Villain and Hitam ease you into the day."
+   ],
+   "image": "/img/carmen-villain-b2b-hitam.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://soundcloud.com/carmenvillain",
+    "https://soundcloud.com/hitam-electronix"
+   ]
+  },
+  "bennetb2bbestehira": {
+   "slug": "bennetb2bbestehira",
+   "name": "Bennet b2b Beste Hira",
+   "bio": [
+    "4.5 hours of blissed out 4x4, what better way to start your day?",
+    "These two have become champions of this sound - the warm ends of house and techno that delight every bone in your body. Bennet is a true house connoisseur, serving up everything from introspection to euphoria through his tasteful digs. Beste Hira plays a raw, classic flavour of techno, cultivating a delicate hypnosis in her sets. They share an attentive instinct for fluidity, building decisive narrative arcs with flair and charm.",
+    "These two will set the mood for the day just right, a tasteful prelude to a day of revelry."
+   ],
+   "image": "/img/bennetb2bbestehira.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://soundcloud.com/bennet_bb",
+    "https://soundcloud.com/beste-hira"
+   ]
+  },
+  "dj-lomalinda-b2b-phillip-jondo": {
+   "slug": "dj-lomalinda-b2b-phillip-jondo",
+   "name": "DJ Lomalinda b2b Phillip Jondo",
+   "bio": [
+    "Philip Jondo and DJ Lomalinda are opening up The Pit with a multi-genre offering of bass-fuelled goodness.",
+    "A lover of curveballs and left turns, Philip Jondo keeps you on your toes. Navigating dancehall, R&B, jungle, rap and bass-centric techno, he teases out intriguing grooves and tantalizing textures from the niches of each genre. DJ Lomalinda is one of the founding members of TraTratrax, blending Latin bass, UKG, Kuduro and techno into vibrant, drum-driven narratives. He and Philip Jondo go way back, and he’s delighted to be opening up The Pit on day 2 with his good friend.",
+    "A playful invitation to start the day with bounce and heavy low end, Philip Jondo and DJ Lomalinda will coax The Pit into motion with their restless, adventurous selections"
+   ],
+   "image": "/img/dj-lomalinda-b2b-phillip-jondo.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://soundcloud.com/djlomalinda",
+    "https://soundcloud.com/blondo"
+   ]
+  },
+  "raeza": {
+   "slug": "raeza",
+   "name": "Ræza",
+   "bio": [
+    "Ræza is setting the tone for the day at The Tunnel with a delicate touch.",
+    "Ræza possesses a masterful control, often rare among emerging DJs. The French-Malagasy artist is drawn to intricate structures and motifs across an impressive range of techno sub-genres. We were struck by his ability to pull together a groove from sparse, disparate tracks. His mixes are a masterclass in restraint; you can really hear the intent that goes into every selection. Now based in Berlin, the RAUM resident is quickly establishing himself as one to watch.",
+    "Get down early for this intimate affair."
+   ],
+   "image": "/img/raeza.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://soundcloud.com/rae-za"
+   ]
+  },
+  "garage-girls": {
+   "slug": "garage-girls",
+   "name": "Garage Girls",
+   "bio": [
+    "If you need a pick-me-up on day two, the Garage Girls will sort you out.",
+    "Garage Girls is a femme curated party series and collective founded by DJ NORTHERN, KENZA and Vitamin B. Shining a much needed light on FLINTA artists in a male dominated scene, they channel the spirit of old school UKG by cultivating a culture of care on their dancefloors. They bring garage back to its roots as a no frills genre made for and by the people. Upbeat, warm and magnetic - the connection is instant.",
+    "Expect an unpretentious high energy set showcasing the best of UKG, house and bass music."
+   ],
+   "image": "/img/garage-girls.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://soundcloud.com/garage-girls"
+   ]
+  },
+  "mmm-errorsmith-and-fiedel": {
+   "slug": "mmm-errorsmith-and-fiedel",
+   "name": "MMM (Errorsmith & Fiedel)",
+   "bio": [
+    "As the sun blares down on the Pit, MMM are bringing the heat.",
+    "Since the late 90s, Errorsmith and Fiedel have moulded glitch, bounce and elasticity to thrilling effect. Minimal, whip-cracking percussion meets colourful synths - a distinct formula that never fails to lift the dancefloor. Their shared aesthetic ground has created room to roam- from wild arrangements of electronic funk to experiments with cumbia and salsa. To warm us up on day two, MMM are taking us deep into their LATAM selections - paying homage to the influences that have shaped their creative practice.",
+    "Bringing together decades of craft and artistry, it’s an honour to welcome these two legends to our beloved crater."
+   ],
+   "image": "/img/mmm-errorsmith-and-fiedel.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://soundcloud.com/mmmerrorsmithfiedel"
+   ]
+  },
+  "mari-sakurai": {
+   "slug": "mari-sakurai",
+   "name": "Mari Sakurai",
+   "bio": [
+    "Leading The Tunnel in the middle of the day, there is nothing to hide behind with Mari Sakurai.",
+    "The Tokyo based DJ’s controlled hands watch over a very steady, gradual build in anticipation and energy. Cavernous but never convoluted, mid and high frequencies stay sparse while kicks are matched with surgical precision. The amount of eye for detail in mixing and sequencing is what makes this style of techno so interesting, and Mari Sakurai is a master of this. It’s all straight to the core.",
+    "This is thumping, hypnotic, forwards-facing techno. Ears to the ground is the only way to go."
+   ],
+   "image": "/img/mari-sakurai.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://soundcloud.com/marisakurai"
+   ]
+  },
+  "Ben-Vince": {
+   "slug": "Ben-Vince",
+   "name": "Ben Vince (live)",
+   "bio": [
+    "Ben Vince released an album earlier this year that quickly became one of our favourites.",
+    "His most recent release on AD93 is a real testament to his sonic craftsmanship. A raw assemblage of saxophone, drum machines and synthesisers, his music dances between serenity and discordance. Looping, mutant club abstractions hold together freeform experimentations on the saxophone, drawing inspiration from minimalist jazz and dance music. The result feels ancient, but firmly future-facing.",
+    "Philip Sherburne put it well when he said that Ben Vince plays his saxophone like a man with one foot in another dimension. We are really excited about this one; he’s an artist making truly original music. Kicking things off at Moon on day 2, let them enchant you into rhythm of the day."
+   ],
+   "image": "/img/Ben-Vince.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://benvince.bandcamp.com/"
+   ]
+  },
+  "abnama-b2b-faited": {
+   "slug": "abnama-b2b-faited",
+   "name": "ābnamā b2b Faited",
+   "bio": [
+    "Wind and current, soil and sun rays. There is a feeling of the elements tangling and crossing over. Hues unfold gradually only to reveal themselves in the soft bake of the afternoon.",
+    "Sonically distinct and personal, ābnamā has curiosities out of the bag. New/no wave, acid, industrial, punk, new beat, synthpop – all is out for play and experimentation. This diversity in taste and style is reigned by a controlled hand. Going b2b with Faited, this is an uncompromising duo. A soundsystem connoisseur, these are tracks meant to be listened to at scale. Breakbeat, acid, electro and a whole lot of curveballs are delivered with class. But sophistication does not have to come at a cost. The shape and flavour of this elegance is rough, ragged and raw.",
+    "A b2b that melts the light of the day into a beating pulse. Expect oddities, gems and an irresistible flow to guide you into the evening."
+   ],
+   "image": "/img/abnama-b2b-faited.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://soundcloud.com/abnama",
+    "https://soundcloud.com/faited"
+   ]
+  },
+  "devon-rexi-meets-john-t-gast-live": {
+   "slug": "devon-rexi-meets-john-t-gast-live",
+   "name": "Devon Rexi meets John T. Gast (live)",
+   "bio": [
+    "Following their collaborative record released on Bristol imprint Accidental Meetings earlier this year, Devon Rexi and John T. Gast are gracing Aura with their bubbling, bass-heavy incantations.",
+    "Post-punk, psych funk, kraut rock and no-wave can all be heard in the dub-heavy arrangements of Devon Rexi. Fried-Farsi vocals croon over potent basslines, scattered drum patterns, and warm guitar riffs. John T Gast is the elusive British producer who has reached cult status in the experimental circuit. He moves between distortion and sentimentality with graceful dexterity. It’s a rhythmically exciting sound.",
+    "Dancing between melodic chaos and gritty, chopped-up percussion, this is the perfect sonic stew for an afternoon breather."
+   ],
+   "image": "/img/devon-rexi-meets-john-t-gast-live.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://accidentalmeetings.bandcamp.com/album/breathstep"
+   ]
+  },
+  "full-circle": {
+   "slug": "full-circle",
+   "name": "Full Circle",
+   "bio": [
+    "Full Circle is kindling our ears with the sounds of a bygone era.",
+    "Revisiting old records from the early 2000s alternative Goa scene, Alexis Le-Tan is in his 'second life' as a DJ. Together with Joakim, they are Full Circle- an apt name for their crate-digging label. Full Circle searches deeper and deeper into the offshoots, unearthing psychedelic treasures from long-forgotten archives. Their approach is one of slow, patient discovery. Old school gems and no frills club tools come together for the perfect late afternoon groove.",
+    "Come back to the beginning, and the present is born anew. This is heritage dance music at the highest calibre."
+   ],
+   "image": "/img/full-circle.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://soundcloud.com/alexisletan/sets/full-circle-good-morning-tapes"
+   ]
+  },
+  "deetron-live": {
+   "slug": "deetron-live",
+   "name": "Deetron (live)",
+   "bio": [
+    "We’re over the moon to host Deetron’s first live set in 13 years using the exact hardware setup that shaped his sound over a decade ago.",
+    "This is Deetron’s core DNA laid bare — the machines, workflow and instruments that defined an era, reactivated for a new chapter with new material. A dub-infused techno journey that pays deep respect to the spirit of Detroit, balancing hypnotic grooves and a timeless machine funk. It’s warm, analog goodness with rolling low ends - rhythms that will shimmer in the heat.",
+    "It’s the height of the day and the height of the sun, high time for a set that feels like exhale rather than a climax."
+   ],
+   "image": "/img/deetron-live.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://soundcloud.com/deetron"
+   ]
+  },
+  "dj-haram-and-sha-ray-live": {
+   "slug": "dj-haram-and-sha-ray-live",
+   "name": "DJ Haram & Sha Ray (live)",
+   "bio": [
+    "Coming off their new album, DJ Haram and Sha Ray are taking The Pit for a spin.",
+    "From her 700 Bliss stuff with Moor Mother to her solo productions, DJ Haram has been a longtime favourite producer of many in the Draaimolen team. Tough beats meet lush arrangements- it's modern, glassy and dark. This combo is fantastic with Sha Ray on the mic. Shades of jersey club, experimental club and hiphop express a feminine sexuality that oozes with edge. Power slings itself around the bass.",
+    "Expect an hour of trappy bangers and divine femininity."
+   ],
+   "image": "/img/dj-haram-and-sha-ray-live.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://djharam.bandcamp.com/album/critical-thot"
+   ]
+  },
+  "delano-legito-b2b-shinedoe": {
+   "slug": "delano-legito-b2b-shinedoe",
+   "name": "Delano Legito b2b Shinedoe",
+   "bio": [
+    "A pillar meets a prodigy in this b2b to take the dance beyond the meridian.",
+    "Shinedoe is a Dutch legend who has been playing and producing for over 20 years. Thriving in the warm ends of house, techno and electro, her sound is informed by a deep reverence for the Detroit sound. Raw, soulful and full of movement - there’s always a groove to travel on. Joining her is Delano Legito, a promising young talent in the Dutch techno scene. Similarly drawn to the heritage of 4x4, he reframes old motifs through gripping hues - unfolding as a love letter to the source.",
+    "This is the type of pairing that Draaimolen thrives on. Legacy talent and a local newcomer- meeting at the juncture for a chapter in the books. As the day finds its stride, come to The Tunnel for a warm, hefty dose of groove."
+   ],
+   "image": "/img/delano-legito-b2b-shinedoe.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://soundcloud.com/shinedoe",
+    "https://soundcloud.com/delano-legito-3dl"
+   ]
+  },
+  "ema-b2b-verity": {
+   "slug": "ema-b2b-verity",
+   "name": "EMA b2b Verity",
+   "bio": [
+    "These two are quickly making their mark as ones to watch.",
+    "EMA is a promising up-and-coming DJ from Ireland, weaving a thrilling path through dub techno, dub house, dubstep, drum'n ' bass and jungle. Her hazy, dubwise adventures are a careful balancing act between tension and release. Joining her is Verity, a rising talent from the Netherlands who thrives in the most expressive corners of the UK hardcore continuum. Her sound is high octane with a delicate touch, feeling bright, lightweight and assertive all at once.",
+    "Bridging the live sets that come before and after, this is a slot for extended exploration. Building towards the intensity of the evening, let EMA and Verity guide the floor through a gradual ascent - widening your focus and setting the pulse for what's to follow."
+   ],
+   "image": "/img/ema-b2b-verity.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://soundcloud.com/emma-jane-g",
+    "https://soundcloud.com/verity-j"
+   ]
+  },
+  "donato-dozzy-b2b-job-jobse": {
+   "slug": "donato-dozzy-b2b-job-jobse",
+   "name": "Donato Dozzy b2b Job Jobse",
+   "bio": [
+    "This is a leftfield link up on many levels.",
+    "Revered in distinct but overlapping circles - these two possess a love for the game that is almost impossible to rival. Job Jobse is admired for his command of euphoric, blissed out dancefloor experiences. Donato Dozzy is beloved for creating hypnosis, structured by patient storytelling. Both having played various stages in our forest, it will be a pleasure to witness where these two long-time Draaimolen friends meet each other.",
+    "An instinct for joy meets a meditative precision. As the afternoon glow softens, let Job Jobse and Donato Dozzy welcome the first shadows of the evening."
+   ],
+   "image": "/img/donato-dozzy-b2b-job-jobse.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://soundcloud.com/donato-dozzy",
+    "https://soundcloud.com/jobjobse"
+   ]
+  },
+  "dj-ramon-sucesso": {
+   "slug": "dj-ramon-sucesso",
+   "name": "DJ Ramon Sucesso",
+   "bio": [
+    "The evenings need firepower and Saturday night has found its source.",
+    "A modern-day Brazilian icon, DJ Ramon Sucesso is running on pure fuel. Playing on what others would call cheap gear, he is a wizard of functionality- taking equipment to its absolute limits. Crazy looping, on the fly mash-ups, breakneck switches in energy, and hopping on the mic to hype up the crowd - his sound teeters gloriously on the edge of mayhem. It's a DJ set, with the energy of a live show.",
+    "Amplified by a wall of subs, this set will feel like a battle cry."
+   ],
+   "image": "/img/dj-ramon-sucesso.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://soundcloud.com/ramon-sucesso-15722"
+   ]
+  },
+  "BASHKKA-b2b-Jerome-Sydenham": {
+   "slug": "BASHKKA-b2b-Jerome-Sydenham",
+   "name": "BASHKKA b2b Jerome Sydenham",
+   "bio": [
+    "As the sky takes on the colours of the day, Jerome Sydenham and BASHKKA will take us higher.",
+    "An intergenerational endeavour, the two meet at root level, taking us through the black and queer history of house music. A crucial figure in house since the 90s, Jerome Sydenham’s lush take on the genre bursts with devotion to the scene. In the forest, he teams up with BASHKKA. Having also cut their teeth in New York, she’s the perfect partner to deliver a sound that is unforgivingly bold and lethally slick.",
+    "A bona fide goosebump generator. As the final light streams through the tree line, turn to liquid again and again. It’s the perfect sunset booking."
+   ],
+   "image": "/img/BASHKKA-b2b-Jerome-Sydenham.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://soundcloud.com/bashkka",
+    "https://soundcloud.com/jeromesydenham"
+   ]
+  },
+  "french-ii-live": {
+   "slug": "french-ii-live",
+   "name": "French II (live)",
+   "bio": [
+    "French II is truly one of our own. He’s been with Draaimolen from the very beginning, and we’ve backed him since his early days as a producer. When Draaimolen was still an agency, this Tilburg native was proudly on our roster. He’s since become one of the most exciting Dutch producers around, and he’s more than ready for this crucial slot before nightfall.",
+    "He approaches bass music with discipline, employing a remarkable precision in his productions. Finely tuned for impact, his brand of breaks, bass and techno combines intelligent sound design with a fierce instinct for energy. An hour of totally original productions, we’re in for some mind boggling heat.",
+    "If you feel like you might be slowing down, step inside the world of this homegrown talent. French II will set you up for a night of pressure, focus and full body momentum - clarity will snap back into place just as the day starts to fade."
+   ],
+   "image": "/img/french-ii-live.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://soundcloud.com/french_ii"
+   ]
+  },
+  "rod-b2b-rolando": {
+   "slug": "rod-b2b-rolando",
+   "name": "ROD b2b Rolando",
+   "bio": [
+    "As light begins to slip away from The Tunnel, two circuit breakers take the dancefloor to the source of the spark.",
+    "ROD is the techno alias of shapeshifter Benny Rodrigues, who has graced our lineups in many iterations. He could play a set from most genres under the sun but his love for Detroit runs deep. And when it comes to Detroit legends, there are few more iconic than DJ Rolando, aka The Aztec Mystic. A former member of the Underground Resistance, his classic Knights of the Jaguar is a cultural landmark and anthem of the ages, and an office favourite. This September, they’re coming together for a special trip through The Tunnel.",
+    "The mystic meets the metamorph: a b2b you really can’t miss."
+   ],
+   "image": "/img/rod-b2b-rolando.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://soundcloud.com/rodmalmok",
+    "https://soundcloud.com/rolando000"
+   ]
+  },
+  "adam-marshall-and-ricardo-tobar-present-labrador-live": {
+   "slug": "adam-marshall-and-ricardo-tobar-present-labrador-live",
+   "name": "Adam Marshall & Ricardo Tobar present Labrador (live)",
+   "bio": [
+    "Progressive is back, and we wanted to celebrate its return with a booking that brings together two of its unsung innovators.",
+    "This live show is an homage to the spacious, emotionally charged progressive house of the late 2000s. Adam Marshall’s driving productions are gritty, but always sentimental. Melancholic melodies dance over tactile, analogue textures in the service of atmosphere over spectacle. Active since the late 90s, he’s been quietly shaping a sound for years as label head of New Kanada. Joining him is Ricardo Tobar, a contemporary figure whose take on the genre is inspired by an eclectic palette of Goa trance, shoegaze, jazz-punk, new age, and noise. His debut on James Holden’s prolific Border Community imprint established him as a distinctive voice, finding the unexpected common ground between seemingly disparate musical worlds. The result is warm, mystical, and euphoric - unfolding with a slow-burning intensity.",
+    "We sense a mutual inquisitiveness in this pairing, as well as an instinct for depth. The melodies breathe, and the grooves linger. As the day’s glow enters its final hours, drift into more emotional terrain with this debut live set."
+   ],
+   "image": "/img/adam-marshall-and-ricardo-tobar-present-labrador-live.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://www.discogs.com/artist/14427-Adam-Marshall",
+    "https://ricardotobar.bandcamp.com/"
+   ]
+  },
+  "metrist-live": {
+   "slug": "metrist-live",
+   "name": "Metrist (live)",
+   "bio": [
+    "As Aura shifts gears into the nightscape, enter the strange world of Metrist at your peril.",
+    "Metrist is without a doubt one of the most exciting voices in contemporary UK bass music. His trilogy of EPs on Timedance presents bass and techno at its most unconventional, a series of explosive productions that instantly sends dancefloors into a tailspin. Pollen Pt III is a brilliant example; sounding like a UK tinged mutation of juke or footwork. It’s dizzying, elastic, and impossible to wrap your head around. With a full hour of his own productions, this one won’t be for the faint of heart.",
+    "Expect nerve-wracking tension and cataclysmic drops, a full-throttle descent into disturbed territory."
+   ],
+   "image": "/img/metrist-live.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://metristlsae.bandcamp.com/music"
+   ]
+  },
+  "dngdngdng-and-phran-sonido-underground-hybrid": {
+   "slug": "dngdngdng-and-phran-sonido-underground-hybrid",
+   "name": "DNGDNGDNG & Phran: Sonido Underground (hybrid)",
+   "bio": [
+    "For a special commissioned 'hybrid' show in The Pit, we’re bringing together two acts at the cutting edge of LATAM dance music.\n\nGearing up for a fresh release on TraTraTrax, DNGDNGDNG are a duo from Peru who are shaking up dancefloors with their fiercely original take on Afroperuvian dance music, channelling inspiration from the UK continuum. Polyrhythmic bass pressure, layered percussion and synthetic textures seem to constantly shift beneath your feet. Venezuelan DJ and producer Phran explores the intersection of LATAM genres, techno, acid and dub in his spacious, jagged productions. His rough and ready sense of atmosphere finds a home in your ears very quickly.\n\nDNGDNGDNG and Phran have previously joined forces under the moniker Sonido Underground. Their releases and hybrid sets explore the explosion of music emerging from the LATAM underground in the 90s, injecting flavours of bass and breaks into iconic motifs from a bygone era. For this commissioned performance, they’re treating us to a whole 90 minutes of new material.\n\nWe’re not sure where this dialogue will take us - and that’s exactly the point. As we edge into the final hours, DNGDNGDNG & Phran will pave the final passage into darkness."
+   ],
+   "image": "/img/dngdngdng-and-phran-sonido-underground-hybrid.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://soundcloud.com/dengue/sets/phran-dngdngdng-sonido-underground-planta-baja-vol1"
+   ]
+  },
+  "fred-p-live": {
+   "slug": "fred-p-live",
+   "name": "Fred P (live)",
+   "bio": [
+    "A space opens in the forest. Step inside and a magnetic energy takes over. No bells, whistles or distractions - a floating ecstasy overtakes.",
+    "In a rare live set from NYC legend Fred P, expect potency. A true legacy artist, experimentation and spirit are focused through a single channel. Afrofuturism, minimalism and a warm, spacious take on house music become a language of raw, emotional power. It's why he fits into Eris Drew & Octo Octa's curatorial vision so well. His live sets are few and far between these days, and we're honoured to host him in our Forest Rave. He’ll present new music made especially for the moment."
+   ],
+   "image": "/img/fred-p-live.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://soundcloud.com/black-jazz-consortium",
+    "https://fredpofficial.bandcamp.com/music"
+   ]
+  },
+  "andre-galluzzi-b2b-lea-occhi": {
+   "slug": "andre-galluzzi-b2b-lea-occhi",
+   "name": "André Galluzzi b2b Lea Occhi",
+   "bio": [
+    "With this booking, we’re running it back to the icons of minimal.",
+    "André Galluzzi has been serving up spiralling acid, punchy minimal, and hypnotic tech house since the early 90s. Held together by some of the tightest mixing out there, his selections on wax are perfectly timed for maximum impact. Joining him is longtime Tresor resident and Danah Ruh collaborator Leo Occhi. Excelling in both the lighter and darker shades of techno, micro house, and minimal, her approach is one of subtlety and restraint. The result is an intoxicating offering that feels endlessly evolving.",
+    "Guided by wise ears and careful hands, this will be a classy evening affair. Shimmering melodies, intriguing textures, and big basslines will unfold into something transcendent. Enjoy!"
+   ],
+   "image": "/img/andre-galluzzi-b2b-lea-occhi.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://soundcloud.com/andre-galluzzi",
+    "https://soundcloud.com/lea-occhi"
    ]
   },
   "nene-h-live": {
@@ -2050,10 +2243,70 @@
     "Based in Berlin by way of Copenhagen and Istanbul, her multicultural upbringing and classical training put her firmly ahead of the curve in her productions. Power and precision are the anchoring forces here. Techno is at the heart of the matter, but with all the gear and every idea, experimentation is part and parcel of her craft. It’s a focused, elastic sound - honed for dancefloor repercussion.",
     "Premiering new work at sunset on our biggest dancefloor - this is a crucial performance. Unravel your inhibitions as the evening looms closer; Nene H will make the darkness feel alive."
    ],
-   "image": null,
+   "image": "/img/nene-h-live.webp",
    "imageAspect": 0.8,
    "soundcloud": [
     "https://neneh.bandcamp.com/"
+   ]
+  },
+  "goth-trad": {
+   "slug": "goth-trad",
+   "name": "GOTH-TRAD",
+   "bio": [
+    "This artist has been blasting through our programmer’s speakers for weeks.",
+    "We couldn’t be more excited to welcome Japan’s leading dubstep artist to Aura. Goth-Trad’s mind-melting strain of impactful dubstep has found its way onto labels like Deep Medi, cementing himself as a generational talent as well as a tastemaker. His label and club night “Back to Chill” has been a crucial breeding ground for the next generation of dubstep heads in Japan.",
+    "Aura, hosted by Timedance and powered by Sinai Soundsystem, couldn’t be a more perfect battleground for this artist. As our MOB Complex makes its final descent into darkness, let Goth-Trad plunge you into the depths of his controlled madness."
+   ],
+   "image": "/img/goth-trad.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://goth-trad.bandcamp.com/album/airbreaker-vip"
+   ]
+  },
+  "Altinbas": {
+   "slug": "Altinbas",
+   "name": "Altinbas (live)",
+   "bio": [
+    "Altinbas makes totalizing techno.",
+    "The producer-DJ has honed a style that is not just multi-layered but multiscaled- his sound at once strikingly immense and instinctively granular. With huge pads and synthesizers, emotion is the essence. The Tunnel becomes a space for ascension, introspective techno is elevated into something communal. It’s music that towers over you, leaving you in awe. As one of the best live sets around, it’s no surprise that we chose Altinabas as the sonic architect for sundown on Saturday.",
+    "This is the kind of set that lingers with you, long after you leave the gates."
+   ],
+   "image": "/img/Altinbas.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://soundcloud.com/altinbas",
+    "https://observerstation.bandcamp.com/album/nebula"
+   ]
+  },
+  "octo-octa-b2b-virginia": {
+   "slug": "octo-octa-b2b-virginia",
+   "name": "Octo Octa b2b Virginia",
+   "bio": [
+    "Virginia and Octa Octa are taking our Forest Rave from timbre to timbre as the evening approaches full swing.",
+    "Virginia masterfully weaves through different strands of lush, atmospheric dance music - bringing it all together to craft moments that linger in the body. Going b2b with stage curator and Draaimolen favourite Octa Octa, this will be a dedicated journey through the emotive spectrum of house. Both have honed a rhythmic patience, drawing out crest and climax from the eye of the storm.",
+    "Rhythm and light will cascade into a necessary exaltation.",
+    "These two are bringing in the final hours with a love that knows no bounds."
+   ],
+   "image": "/img/octo-octa-b2b-virginia.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://soundcloud.com/octoocta",
+    "https://soundcloud.com/virginia-dj"
+   ]
+  },
+  "dj-g2g-b2b-spfdj": {
+   "slug": "dj-g2g-b2b-spfdj",
+   "name": "dj g2g b2b SPFDJ",
+   "bio": [
+    "STROBE will transform before your eyes when SPFDJ and DJ G2G take the stage. Their sound demands your full attention and nothing less.",
+    "Cutting her teeth in London, Berlin and Amsterdam, stasis is no part of SPFDJ’s vocabulary. She takes control with an unruly ferocity, lacing her selections of techno, hard groove, trance and Latincore with an intrepid edge. And there’s no better match than DJ G2G. Hybridity breeds hybridity. Bending sound and genre to their improbable conclusions, fluidity and fury make their way to the fore. These two are masters of mutation and movement. Unapologetically queer and hedonistic, it’s a b2b that will recalibrate your senses.",
+    "This is true power, love and liberation. It can hardly get more energetic than this."
+   ],
+   "image": "/img/dj-g2g-b2b-spfdj.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://soundcloud.com/djg2g",
+    "https://soundcloud.com/spfdj"
    ]
   },
   "Bitter-Babe-b2b-CARISTA": {
@@ -2066,115 +2319,11 @@
     "playful, it’s kinetic dance music at its most sensual. Joining her is CARISTA, somebody who delivers impact with every genre under the sun. She thrives in colour, cruising through LATAM sounds, UK bass, house and everything in between with a magnetic finesse. It’s jacked up, joyful selecting.",
     "As we gear up for the final stretch, this will tip The Pit into wild territory."
    ],
-   "image": null,
+   "image": "/img/Bitter-Babe-b2b-CARISTA.webp",
    "imageAspect": 0.8,
    "soundcloud": [
     "https://soundcloud.com/bitterbabe",
     "https://soundcloud.com/iamcarista"
-   ]
-  },
-  "octo-octa-b2b-virginia": {
-   "slug": "octo-octa-b2b-virginia",
-   "name": "Octo Octa b2b Virginia",
-   "bio": [
-    "Virginia and Octa Octa are taking our Forest Rave from timbre to timbre as the evening approaches full swing.",
-    "Virginia masterfully weaves through different strands of lush, atmospheric dance music - bringing it all together to craft moments that linger in the body. Going b2b with stage curator and Draaimolen favourite Octa Octa, this will be a dedicated journey through the emotive spectrum of house. Both have honed a rhythmic patience, drawing out crest and climax from the eye of the storm.",
-    "Rhythm and light will cascade into a necessary exaltation.",
-    "These two are bringing in the final hours with a love that knows no bounds."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://soundcloud.com/octoocta",
-    "https://soundcloud.com/virginia-dj"
-   ]
-  },
-  "colombian-drone-mafia-and-debit-hybrid": {
-   "slug": "colombian-drone-mafia-and-debit-hybrid",
-   "name": "Colombian Drone Mafia & Debit (hybrid)",
-   "bio": [
-    "Colombian Drone Mafia & Debit are opening up The Pit with an immersive meditation on Latin American sonic memory.",
-    "Colombian Drone Mafia (Nicolás Sánchez) is an alias of TraTraTrax founder Nyksan. A vessel for his more ambient-oriented productions, Sánchez crafts expansive soundscapes that invite deep listening and contemplation. The result is layered, loop-based drone and ambient music with neoclassical influences and a sonic palette that honours the urban and natural landscapes of Colombia. Joining him is Debit, an artist who recontextualises pre-Hispanic Mexican music in both beatless and club-focused productions. Her music presents a dialogue between indigenous heritage and contemporary sound design, a creative act of cultural preservation.",
-    "This hybrid set offers an early invitation to slow down and prime your ears for deep, mindful listening before the dancefloor takes over."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://colombiandronemafia.bandcamp.com/",
-    "https://yourdebit.bandcamp.com/"
-   ]
-  },
-  "Altinbas": {
-   "slug": "Altinbas",
-   "name": "Altinbas (live)",
-   "bio": [
-    "Altinbas makes totalizing techno.",
-    "The producer-DJ has honed a style that is not just multi-layered but multiscaled- his sound at once strikingly immense and instinctively granular. With huge pads and synthesizers, emotion is the essence. The Tunnel becomes a space for ascension, introspective techno is elevated into something communal. It’s music that towers over you, leaving you in awe. As one of the best live sets around, it’s no surprise that we chose Altinabas as the sonic architect for sundown on Saturday.",
-    "This is the kind of set that lingers with you, long after you leave the gates."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://soundcloud.com/altinbas",
-    "https://observerstation.bandcamp.com/album/nebula"
-   ]
-  },
-  "harrison-heat": {
-   "slug": "harrison-heat",
-   "name": "HARRISON HEAT",
-   "bio": [
-    "With no frills and a licence to roam, Harrison Heat opens the Forest Rave at high noon with house that’s a little rough around the edges.",
-    "There is something of an unconforming spirit to this heavyweight of the Copenhagen underground. Genres veer from their prescribed routes into less-travelled terrain. Infectious rhythms infuse the dancefloor with a sense of invitation. It's a dialogue at the beginning of the day- and whatever happens to the dancers gets fed right back into vinyl.",
-    "He’s bringing block party energy to our Forest Rave, get down early and soak it all in."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://soundcloud.com/harrisonheat"
-   ]
-  },
-  "annebel-b2b-carre": {
-   "slug": "annebel-b2b-carre",
-   "name": "Annebel b2b Carré",
-   "bio": [
-    "Heavyweight midday magic served up by two die-hard bass-heads.",
-    "Annebel is one of our very own Tilburg OG’s, someone who relishes in the murky, janky depths of bass music. Few live and breathe low-end frequencies as she does; she’s always on the hunt for deep cuts that push sound systems to their very limits. She’s come a long way in recent years and has joined us at smaller editions before; it’s about time she made her Draaimolen Festival debut.",
-    "Carré is quickly becoming a force to be reckoned with. Her dark, moody strain of dubstep pays homage to the genre’s roots in the mid to late 2000s, while honouring contemporary sound design. It’s sleek, powerful music - proper heads-down stuff.",
-    "Gnarly basslines, dubbed out rhythms and drum-fuelled chaos - what better way to start your day?"
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://soundcloud.com/annebel-breij",
-    "https://soundcloud.com/carreo"
-   ]
-  },
-  "colored-craig": {
-   "slug": "colored-craig",
-   "name": "Colored Craig",
-   "bio": [
-    "As the day gathers momentum, dial up the energy with Coloured Craig.",
-    "One of LA’s best-kept secrets, he dishes up a soulful blend of 90s house and warehouse rave classics that melt into a singular testament to the healing power of dance music. The choreographer by trade leaves all inhibitions at the door, his presence alone is deliciously infectious. A true die-hard house head, he slams through his records with unbridled joy.",
-    "It’s music for pleasure and play - cutting straight through the pretence. Let this master on wax take you to a happy place."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://soundcloud.com/coloredcraig"
-   ]
-  },
-  "dj-haram-and-sha-ray-live": {
-   "slug": "dj-haram-and-sha-ray-live",
-   "name": "DJ Haram & Sha Ray (live)",
-   "bio": [
-    "Coming off their new album, DJ Haram and Sha Ray are taking The Pit for a spin.",
-    "From her 700 Bliss stuff with Moor Mother to her solo productions, DJ Haram has been a longtime favourite producer of many in the Draaimolen team. Tough beats meet lush arrangements- it's modern, glassy and dark. This combo is fantastic with Sha Ray on the mic. Shades of jersey club, experimental club and hiphop express a feminine sexuality that oozes with edge. Power slings itself around the bass.",
-    "Expect an hour of trappy bangers and divine femininity."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://djharam.bandcamp.com/album/critical-thot"
    ]
   },
   "kangding-ray-x-lumus-present-snelweg-live": {
@@ -2185,185 +2334,81 @@
     "In the fitting words of Andrew Ryce, Kangding Ray approaches techno like a three-dimensional structure. Rooted in techno but bleeding into so many different tempos and structures, it’s all-consuming music made to elicit maximum emotional response. The scale of his sound is vast, but the details are rich and intricate. After composing the highly acclaimed soundtrack for the movie SIRĀT, which was nominated for the Golden Globes and won the Cannes Soundtrack Award, his talent is being internationally recognised beyond underground circles.",
     "Expect music that feels like a glimpse into the future. With Lumus Instruments joining him for this project of our dreams, a spectacular audiovisual vortex awaits."
    ],
-   "image": null,
+   "image": "/img/kangding-ray-x-lumus-present-snelweg-live.webp",
    "imageAspect": 0.8,
    "soundcloud": [
     "https://kangdingray.bandcamp.com/album/sir-t-original-motion-picture-soundtrack"
    ]
   },
-  "the-secret-guest": {
-   "slug": "the-secret-guest",
-   "name": "The Secret Guest",
+  "polygonia-simon-popp-live": {
+   "slug": "polygonia-simon-popp-live",
+   "name": "Polygonia, Simon Popp (live)",
    "bio": [
-    "An act that defined dance music since the 2010s, from clubs to the biggest stages, makes its Draaimolen debut. They will bring it back to where it all started, generating goosebumps with some of the most powerful music. Get ready to witness some majestic discjockeying."
+    "As the rhythm of the day approaches a climax, Polygonia and Simon Popp will breathe life into every fibre of your being with their new live show.",
+    "Live percussion and electronic production dance around each other in a spellbinding spiral of sound. It’s an approach to music that resembles worldbuilding. As the audience, you wade through an ecosystem that teems with life. The percussion provides a delicate spine to rich textures and playful sound design, creating a sound that is, at its core, fluid and unrestrained. The result is restless, shimmering, and as described by the Draaimolen team: breathtaking.",
+    "Especially for our Aura, they’re preparing an hour of their newer, harder dance floor experiments. Don’t miss out!P.S. did you spot them in our line-up video?"
    ],
-   "image": null,
+   "image": "/img/polygonia-simon-popp-live.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://soundcloud.com/polygonia/polygonia-popp-candid-squama"
+   ]
+  },
+  "ok-eg-live": {
+   "slug": "ok-eg-live",
+   "name": "OK EG (live)",
+   "bio": [
+    "As the final streaks of colour are lining in the sky, and the glow of the day has faded to a faint glimmer, OK EG are ushering moonrise with a masterclass in minimalist techno.",
+    "The intensely hardware focused duo are meticulously expressive. Their stripped back, organic production combines intelligent sound design with emotional weight. They’re known to create music for each performance, making each set an ephemeral event. The worlds they create are vivid, crafting each element with a gorgeous eye for detail. Influences from ambient, progressive house, and minimal are all there, unfolding in an otherworldly trance.",
+    "Fine tuned, richly textured and artfully psychedelic, it’s the perfect mood for twilight - somewhere in between meditation and ecstasy."
+   ],
+   "image": "/img/ok-eg-live.webp",
+   "imageAspect": 0.8,
+   "soundcloud": [
+    "https://soundcloud.com/okegmusic"
+   ]
+  },
+  "lenawillikens-yousuke": {
+   "slug": "lenawillikens-yousuke",
+   "name": "Lena Willikens b2b ¥ØU$UK€ ¥UK1MAT$U",
+   "bio": [
+    "The pairing Lena Willikens and ¥ØU$UK€ ¥UK1MAT$U is destined to become one of the biggest spectacles of Draaimolen Festival 2026. We’ve been itching to let The Secret B2B into the world, for reasons that become more exciting with every day that passes. In a music landscape where evergreens and refined taste often seem like oil and water, it takes two mercurial alchemists to blend to taste. And mercurial alchemists these two are.",
+    "¥ØU$UK€ ¥UK1MAT$U has landed on the biggest stages thanks to a strict, decade-long diet of record store deep dives. Studying and crafting his way into the most knowledgeable ranks of many underground music communities – from hardcore punk to noise, metal, UK rave and techno – his name comes draped in respect no matter who you talk to.\n\nLena Willikens dons a similar sonic regality, dotted with cult favor. For decades she has frequented the best record stores all across the world. Her adventurous choice of styles harkens back to the Dusseldorf art and music scene she’s rooted in, which categorically put decade-old genre pillars on the rocks. With experience in booths of all sizes, she’s managed to twist this adventurous nature into a sharp mode of energy control.",
+    "Put these two together, and limits are off the table."
+   ],
+   "image": "/img/lenawillikens-yousuke.webp",
    "imageAspect": 0.8,
    "soundcloud": []
   },
-  "mmm-errorsmith-and-fiedel": {
-   "slug": "mmm-errorsmith-and-fiedel",
-   "name": "MMM (Errorsmith & Fiedel)",
+  "AMORAL-b2b-Jasmin": {
+   "slug": "AMORAL-b2b-Jasmin",
+   "name": "AMORAL b2b Jasmín",
    "bio": [
-    "As the sun blares down on the Pit, MMM are bringing the heat.",
-    "Since the late 90s, Errorsmith and Fiedel have moulded glitch, bounce and elasticity to thrilling effect. Minimal, whip-cracking percussion meets colourful synths - a distinct formula that never fails to lift the dancefloor. Their shared aesthetic ground has created room to roam- from wild arrangements of electronic funk to experiments with cumbia and salsa. To warm us up on day two, MMM are taking us deep into their LATAM selections - paying homage to the influences that have shaped their creative practice.",
-    "Bringing together decades of craft and artistry, it’s an honour to welcome these two legends to our beloved crater."
+    "Closing off The Tunnel on day two, we have a b2b between two shining stars of the Dutch scene.",
+    "The Amsterdam-based DJ and Eerste Communie resident has a keen ear for slick, rolling techno and performs with an embodied precision. Amoral navigates the faster strains of 4x4 with elegance, crafting journeys on the dancefloor that feel poised, intentional, and reviving.",
+    "With a highly praised debut EP on Hessle Audio last year, and a fresh new release on Fabric Originals, Jasmín is quickly becoming a force to be reckoned with. The Dutch-Argentine DJ finds herself drawn to eclectic corners of the dance music continuum, moving between frenetic polyrhythms to hard-hitting 4x4 with thrilling dexterity.",
+    "We were struck by their shared penchant for delicate, yet high-impact percussion and thought they’d make a perfect match. With this very important closing set, we wanted to celebrate our local talent. These two have been bringing boundary-pushing sounds to the Netherlands for years now, and it’s about time they had their time in the limelight."
    ],
-   "image": null,
+   "image": "/img/AMORAL-b2b-Jasmin.webp",
    "imageAspect": 0.8,
    "soundcloud": [
-    "https://soundcloud.com/mmmerrorsmithfiedel"
+    "https://soundcloud.com/jasminhoek",
+    "https://soundcloud.com/amoralish"
    ]
   },
-  "ojoo-hybrid": {
-   "slug": "ojoo-hybrid",
-   "name": "ojoo (hybrid)",
+  "fadi-mohem-b2b-richard-akingbehin": {
+   "slug": "fadi-mohem-b2b-richard-akingbehin",
+   "name": "Fadi Mohem b2b Richard Akingbehin",
    "bio": [
-    "As the map begins to reveal itself, Aura opens heavy: a halftime-loaded slot that sets the tone early.",
-    "ojoo is delivering top-tier bassweight sorcery in the midday heat. Drawn to the jagged edges of dub, dancehall, and noise, they’re going to push this very special soundsystem to its limits. Their sets are a site of rupture, weaving distortion and impact into anthems of sonic anarchy. Our friends at Timedance are huge fans, and it wasn’t long before we were too.",
-    "Expect nothing but rough and ready heat from this soon-to-be star."
+    "To close off Aura for the weekend, we’ve decided to wind things down instead of going out with a bang.",
+    "Richard Akingbehin and Fadi Mohem will soundtrack the final descent with a masterful spectrum of dub techno and house. Warm atmospherics, deep grooves, and minimal basslines will make locking in feel like second nature. Their selections, both at higher and lower tempos, feel like a call to be present. Together, they’ll find each other somewhere tender and introspective.",
+    "As we tread into the final hours of the festival, take this moment to indulge in a moment of reflection before the bittersweet farewell."
    ],
-   "image": null,
+   "image": "/img/fadi-mohem-b2b-richard-akingbehin.webp",
    "imageAspect": 0.8,
    "soundcloud": [
-    "https://soundcloud.com/o_j_o_o"
-   ]
-  },
-  "the-secret-live-act": {
-   "slug": "the-secret-live-act",
-   "name": "The Secret Live Act",
-   "bio": [
-    "No names, just wires. A secret hardware ritual is coming to The Tunnel. Pure analog intensity, controlled by two masters of the craft. This will be a special moment."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": []
-  },
-  "low-jack-b2b-r3ign-drops": {
-   "slug": "low-jack-b2b-r3ign-drops",
-   "name": "Low Jack b2b R3IGN DROPS",
-   "bio": [
-    "Two mavericks hurl The Pit into freefall through a teeth-clenching global bass vortex.",
-    "Paris-based, Honduran Low Jack comes draped in Draaimolen appreciation. For over a decade he has caringly shoehorned electronic and experimental dance music into his own molds, not shying away from hitting critical notes through clever recontextualisation. For The Pit closing, we have invited him to link up with the ultra-gifted R3IGN DROPS. The Kampala-based DJ and producer has shown us a bold MO for genre-defiance. Her ways with the wheels allow her to swerve through a vast and specialist library of experimental bass, batida, afro tech and gqom. Strap in for a closing that evades everything typical."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": []
-  },
-  "legowelt": {
-   "slug": "legowelt",
-   "name": "Legowelt = Zorlok Compressor (live AV)",
-   "bio": [
-    "Zorlok Compressor, Legowelt, Franz Falckenhaus, Seaside Houz Boyz; we’ll jump on the barricades to put him in the pantheon of the Dutch arts, no matter which moniker applies. Danny Wolfers is one of the Dutch greats.",
-    "The Draaimolen Festival 2026 opening concerts are wrapped up with a bonkers finale. What began as the last, ludicrous stretch to many a Legowelt live set, was developed into a whole different beast late 2025 with the release of Zorlok Compressor I. This project represents Wolfers’s descent into jungle, breakcore, dubstep and hardcore electro. Although he heavily mutates his more orderly output, two things remain instantly recognisable: his penchant for acid in many shapes and forms, and his mastery of drum machines as if they were machinic limbs to the organic body. The entire hail mary into delightful lawlessness becomes a comprehensive world thanks to a special AV setup. Wolfers’ beautiful, unsettling drawings burn the madness into your retinas.",
-    "One of our country’s true mavericks will be firing on all cylinders. Don’t you dare miss it."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://soundcloud.com/legowelt-official"
-   ]
-  },
-  "dj-lomalinda-b2b-phillip-jondo": {
-   "slug": "dj-lomalinda-b2b-phillip-jondo",
-   "name": "DJ Lomalinda b2b Phillip Jondo",
-   "bio": [
-    "Philip Jondo and DJ Lomalinda are opening up The Pit with a multi-genre offering of bass-fuelled goodness.",
-    "A lover of curveballs and left turns, Philip Jondo keeps you on your toes. Navigating dancehall, R&B, jungle, rap and bass-centric techno, he teases out intriguing grooves and tantalizing textures from the niches of each genre. DJ Lomalinda is one of the founding members of TraTratrax, blending Latin bass, UKG, Kuduro and techno into vibrant, drum-driven narratives. He and Philip Jondo go way back, and he’s delighted to be opening up The Pit on day 2 with his good friend.",
-    "A playful invitation to start the day with bounce and heavy low end, Philip Jondo and DJ Lomalinda will coax The Pit into motion with their restless, adventurous selections"
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://soundcloud.com/djlomalinda",
-    "https://soundcloud.com/blondo"
-   ]
-  },
-  "bennetb2bbestehira": {
-   "slug": "bennetb2bbestehira",
-   "name": "Bennet b2b Beste Hira",
-   "bio": [
-    "4.5 hours of blissed out 4x4, what better way to start your day?",
-    "These two have become champions of this sound - the warm ends of house and techno that delight every bone in your body. Bennet is a true house connoisseur, serving up everything from introspection to euphoria through his tasteful digs. Beste Hira plays a raw, classic flavour of techno, cultivating a delicate hypnosis in her sets. They share an attentive instinct for fluidity, building decisive narrative arcs with flair and charm.",
-    "These two will set the mood for the day just right, a tasteful prelude to a day of revelry."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://soundcloud.com/bennet_bb",
-    "https://soundcloud.com/beste-hira"
-   ]
-  },
-  "re-ni-b2b-simo-cell": {
-   "slug": "re-ni-b2b-simo-cell",
-   "name": "re:ni b2b Simo Cell",
-   "bio": [
-    "Aura will finish hard and heavy on day one.",
-    "Simo Cell’s approach to DJing resembles sampling in many ways; his sets feel like sonic collages of everything that excites his ears. Flying through leftfield bass, 4x4 deep cuts, hard drum, and beyond, it’s music that sends you sideways. He’s a worldbuilder at heart, and stepping into his imagination is always a wild time.",
-    "re:ni plays with a razor-sharp intensity. The Ilian Tape regular has an ear for dark, bassweight mutations coupled with a highly disciplined approach to mixing. Her sets flow with a clinical precision, taking you through frenetic highs and full-bodied lows. She’s always one step ahead, managing tension with perfectly timed moments of release.",
-    "We sense that they’ll pull and push each other into strange, thrilling territory. Leave your expectations behind and lock in for the ride."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://soundcloud.com/renildn",
-    "https://soundcloud.com/simocell"
-   ]
-  },
-  "lola-edo": {
-   "slug": "lola-edo",
-   "name": "Lola Edo",
-   "bio": [
-    "It’s all about movement with Lola Edo. Opening up STROBE, she’ll leave you warmed up and wanting more.",
-    "The resident and co-founder of Amsterdam’s iconic queer bar Pamela possesses a sharp instinct for energy across a wide palette of genres. Her selections are fierce and adventurous, flying through electro, techno, bass, and breaks with a contagious flow. She runs the sex positive FLINTA party RubiCollective alongside Angelboy, which celebrates everything she’s about - inclusive, unadulterated hedonism.",
-    "Start your day right with proper mainstage energy."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://soundcloud.com/lola-edobor"
-   ]
-  },
-  "ema-b2b-verity": {
-   "slug": "ema-b2b-verity",
-   "name": "EMA b2b Verity",
-   "bio": [
-    "These two are quickly making their mark as ones to watch.",
-    "EMA is a promising up-and-coming DJ from Ireland, weaving a thrilling path through dub techno, dub house, dubstep, drum'n ' bass and jungle. Her hazy, dubwise adventures are a careful balancing act between tension and release. Joining her is Verity, a rising talent from the Netherlands who thrives in the most expressive corners of the UK hardcore continuum. Her sound is high octane with a delicate touch, feeling bright, lightweight and assertive all at once.",
-    "Bridging the live sets that come before and after, this is a slot for extended exploration. Building towards the intensity of the evening, let EMA and Verity guide the floor through a gradual ascent - widening your focus and setting the pulse for what's to follow."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://soundcloud.com/emma-jane-g",
-    "https://soundcloud.com/verity-j"
-   ]
-  },
-  "dngdngdng-and-phran-sonido-underground-hybrid": {
-   "slug": "dngdngdng-and-phran-sonido-underground-hybrid",
-   "name": "DNGDNGDNG & Phran: Sonido Underground (hybrid)",
-   "bio": [
-    "For a special commissioned 'hybrid' show in The Pit, we’re bringing together two acts at the cutting edge of LATAM dance music.\n\nGearing up for a fresh release on TraTraTrax, DNGDNGDNG are a duo from Peru who are shaking up dancefloors with their fiercely original take on Afroperuvian dance music, channelling inspiration from the UK continuum. Polyrhythmic bass pressure, layered percussion and synthetic textures seem to constantly shift beneath your feet. Venezuelan DJ and producer Phran explores the intersection of LATAM genres, techno, acid and dub in his spacious, jagged productions. His rough and ready sense of atmosphere finds a home in your ears very quickly.\n\nDNGDNGDNG and Phran have previously joined forces under the moniker Sonido Underground. Their releases and hybrid sets explore the explosion of music emerging from the LATAM underground in the 90s, injecting flavours of bass and breaks into iconic motifs from a bygone era. For this commissioned performance, they’re treating us to a whole 90 minutes of new material.\n\nWe’re not sure where this dialogue will take us - and that’s exactly the point. As we edge into the final hours, DNGDNGDNG & Phran will pave the final passage into darkness."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://soundcloud.com/dengue/sets/phran-dngdngdng-sonido-underground-planta-baja-vol1"
-   ]
-  },
-  "abnama-b2b-faited": {
-   "slug": "abnama-b2b-faited",
-   "name": "ābnamā b2b Faited",
-   "bio": [
-    "Wind and current, soil and sun rays. There is a feeling of the elements tangling and crossing over. Hues unfold gradually only to reveal themselves in the soft bake of the afternoon.",
-    "Sonically distinct and personal, ābnamā has curiosities out of the bag. New/no wave, acid, industrial, punk, new beat, synthpop – all is out for play and experimentation. This diversity in taste and style is reigned by a controlled hand. Going b2b with Faited, this is an uncompromising duo. A soundsystem connoisseur, these are tracks meant to be listened to at scale. Breakbeat, acid, electro and a whole lot of curveballs are delivered with class. But sophistication does not have to come at a cost. The shape and flavour of this elegance is rough, ragged and raw.",
-    "A b2b that melts the light of the day into a beating pulse. Expect oddities, gems and an irresistible flow to guide you into the evening."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://soundcloud.com/abnama",
-    "https://soundcloud.com/faited"
+    "https://soundcloud.com/fadimohem",
+    "https://soundcloud.com/richard-akingbehin"
    ]
   },
   "sandrien": {
@@ -2374,83 +2419,38 @@
     "With an unmatched dedication to dance music cultivated in the clubs of Amsterdam, Sandrien is an all-time favourite Dutch DJ. Starting out in the late 90s, she’s been quietly crafting a sound that resonates with all manner of crowds. Tension, beauty, energy, warmth- it’s all there.",
     "For the weekend’s closing act, we’re going for a blissed-out finish. Fall deeper into the darkness of the forest- you’re in good hands."
    ],
-   "image": null,
+   "image": "/img/sandrien.webp",
    "imageAspect": 0.8,
    "soundcloud": [
     "https://soundcloud.com/sandrien"
    ]
   },
-  "fred-p-live": {
-   "slug": "fred-p-live",
-   "name": "Fred P (live)",
+  "adiel-b2b-garcon": {
+   "slug": "adiel-b2b-garcon",
+   "name": "Adiel b2b Garçon",
    "bio": [
-    "A space opens in the forest. Step inside and a magnetic energy takes over. No bells, whistles or distractions - a floating ecstasy overtakes.",
-    "In a rare live set from NYC legend Fred P, expect potency. A true legacy artist, experimentation and spirit are focused through a single channel. Afrofuturism, minimalism and a warm, spacious take on house music become a language of raw, emotional power. It's why he fits into Eris Drew & Octo Octa's curatorial vision so well. His live sets are few and far between these days, and we're honoured to host him in our Forest Rave. He’ll present new music made especially for the moment."
+    "As a curtain draws over Moon for the final time, this will be a celestial finish.",
+    "Adiel finds her way in the dark with a psychedelic certainty. Her sound possesses a searching depth, and for this set, we’ve asked her to channel a mood from quite a specific chapter in her life. Joining her is Garçon, someone who’s capable of real magic behind the decks. From the genre’s pulsating core to its scrappiest edges, tempo is laid out forensically. Floating seamlessly through tempos, decades, and both vinyl and digital mediums - his offerings are mind-boggling and full of colour.",
+    "This is rapturous, instinctive ecstasy - the perfect lunar farewell."
    ],
-   "image": null,
+   "image": "/img/adiel-b2b-garcon.webp",
    "imageAspect": 0.8,
    "soundcloud": [
-    "https://soundcloud.com/black-jazz-consortium",
-    "https://fredpofficial.bandcamp.com/music"
+    "https://soundcloud.com/a-diel",
+    "https://soundcloud.com/garcon"
    ]
   },
-  "shannen-sp": {
-   "slug": "shannen-sp",
-   "name": "Shannen SP",
+  "dj-playero": {
+   "slug": "dj-playero",
+   "name": "Dj Playero",
    "bio": [
-    "Shannen SP is a voyager.",
-    "A workshop of movement, she weaves a path from Berlin to Benguela. She’s a longtime Draaimolen favourite, and no one combines UK bass, footwork, gqom, tarraxinha, juke and deconstructed club quite like her. A collage of pumping sounds and corporeal rhythms, the body goes to work with her at the helm. Sinai Soundsystem will be the ideal medium for her playful globetrotting.",
-    "The perfect pick me up before the last of the daylight, sweat it out with Shannen SP."
+    "DJ Playero was there at the very beginning.",
+    "Hailing from Puerto Rico, DJ Playero was one of the first to blend reggae and hip hop with freestyle raps in the early 90s and laid the foundations for reggaeton as we know it. Daddy Yankee allegedly coined the term while MCing on one of his early mixtapes. An undisputed legend in the history of Latin American urban music, his tracks from over 30 years ago feel like they could’ve been made yesterday. They pulse with the energy of a genre being invented in real time, capturing the restless, DIY spirit of the Puerto Rican underground.",
+    "The whole weekend at The Pit is a celebration of how much Latin American music has contributed to our scene in the last decade - what better way to close things off with the king of reggaeton himself?"
    ],
-   "image": null,
+   "image": "/img/dj-playero.webp",
    "imageAspect": 0.8,
-   "soundcloud": [
-    "https://soundcloud.com/shannensp"
-   ]
-  },
-  "rumi-de-baires": {
-   "slug": "rumi-de-baires",
-   "name": "Rumi de Baires",
-   "bio": [
-    "Rumi De Baires is kicking off day two with blissed-out bangers.",
-    "As soon as you settle into a dance with him, it’s clear that he’s been at it for years. His refined, yet classic sound is the result of over 21 years of devoted digging. Born in Buenos Aires to Cape Verdean families, he moved to Vienna in 2016, where he’s since become a key voice in the underground club scene. A lover of rare grooves, his sound is an exultant celebration of the queer joy at the heart of house music.",
-    "Expect smiles all around as Rumi de Baires warms you up for the day."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://soundcloud.com/rumivonbaires"
-   ]
-  },
-  "jamesk": {
-   "slug": "jamesk",
-   "name": "james K (live)",
-   "bio": [
-    "As golden hour sets, find your breath again at Aura.",
-    "We tried to book her last year, and we’ve finally made it happen. James K released one of the most celebrated records in experimental pop last year on AD93 - a dreamy haze of trip hop, shoegaze, and shades of club music. New York singer and producer Jamie Krasner has been crafting her language for the best part of the decade, nurturing a sound that shimmers with raw, emotive experimentation. Her music feels at once featherweight and full-bodied. Intimate, yet infinite. Ethereal arrangements of lush low end and soaring, delicate vocals will take you up and away, far above the treeline.",
-    "While the sun is shining its final rays over the MOB Complex, treat yourself to a moment of reflection with James K."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://jameskmusic.bandcamp.com/"
-   ]
-  },
-  "introspekt-b2b-jeremy-sylvester": {
-   "slug": "introspekt-b2b-jeremy-sylvester",
-   "name": "Introspekt b2b Jeremy Sylvester",
-   "bio": [
-    "Closing out day one at our Forest Rave is none other than UKG icon Jeremy Sylvester and Introspekt, a darling of the garage scene in recent years.",
-    "We couldn’t think of a better pair to turn our Forest Rave upside down. Jeremy Sylvester reached heights that few have, reaching the charts with his garage anthems at the turn of the century. He draws from a deep crate of old school house, disco and garage, paying homage to its roots with flair and precision.",
-    "Introspekt has been making waves with her sharp, uncompromising take on old school garage. Both her productions and sets traverse the queer roots of UKG in American genres like ballroom, tracking a history of transatlantic cross-pollination through fierce blends and punchy selections.",
-    "Think gnarly basslines and pumping 2-step, it’s going to be gunfingers galore."
-   ],
-   "image": null,
-   "imageAspect": 0.8,
-   "soundcloud": [
-    "https://soundcloud.com/sageintrospekt",
-    "https://soundcloud.com/jeremysylvester"
-   ]
+   "soundcloud": []
   }
  }
 }

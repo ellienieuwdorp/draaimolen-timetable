@@ -1,0 +1,91 @@
+import { useEffect, useState } from 'preact/hooks'
+import { ArtistSheet } from './ArtistSheet'
+import { setsById } from './data'
+import { Dock, type DockMode } from './Dock'
+import { Grid } from './Grid'
+import { Close } from './icons'
+import { closeSheet, openSheet, useHash } from './nav'
+import { SearchSheet } from './SearchSheet'
+import { readStarred, readStarredIdb, UPDATED_KEY, writeStarred } from './store'
+import { getNow } from './time'
+
+const FILTER_KEY = 'draaimolen:filter'
+const HINT_KEY = 'draaimolen:hint'
+
+function IosHint() {
+  const [show, setShow] = useState(() => {
+    const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+    const installed = (navigator as { standalone?: boolean }).standalone || matchMedia('(display-mode: standalone)').matches
+    return ios && !installed && !localStorage.getItem(HINT_KEY)
+  })
+  if (!show) return null
+  const dismiss = () => {
+    localStorage.setItem(HINT_KEY, '1')
+    setShow(false)
+  }
+  return (
+    <div class="hint frost">
+      <span>Add to Home Screen for offline use</span>
+      <button aria-label="Dismiss" onClick={dismiss}>
+        <Close />
+      </button>
+    </div>
+  )
+}
+
+export function App() {
+  const [now, setNow] = useState(getNow)
+  useEffect(() => {
+    const id = setInterval(() => setNow(getNow()), 30000)
+    return () => clearInterval(id)
+  }, [])
+
+  const [starred, setStarred] = useState(readStarred)
+  useEffect(() => {
+    if (!starred.length) readStarredIdb().then((ids) => ids.length && setStarred(ids))
+  }, [])
+  const toggleStar = (id: string) =>
+    setStarred((prev) => {
+      const next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+      writeStarred(next)
+      return next
+    })
+
+  const [filter, setFilter] = useState(() => sessionStorage.getItem(FILTER_KEY) === '1')
+  const toggleFilter = () =>
+    setFilter((f) => {
+      sessionStorage.setItem(FILTER_KEY, f ? '0' : '1')
+      return !f
+    })
+
+  const hash = useHash()
+  const openSet = hash.startsWith('#set/') ? setsById.get(decodeURIComponent(hash.slice(5))) : undefined
+  const searchOpen = hash === '#search'
+  const open = (id: string) => openSheet('#set/' + id)
+
+  const [toast, setToast] = useState(() => sessionStorage.getItem(UPDATED_KEY) === '1')
+  useEffect(() => {
+    if (!toast) return
+    sessionStorage.removeItem(UPDATED_KEY)
+    const id = setTimeout(() => setToast(false), 4000)
+    return () => clearTimeout(id)
+  }, [toast])
+
+  const mode: DockMode = searchOpen ? { kind: 'search' } : openSet ? { kind: 'set', starred: starred.includes(openSet.id) } : { kind: 'grid', filter, count: starred.length }
+
+  return (
+    <>
+      <div class="bg" aria-hidden="true" />
+      <Grid now={now} starred={starred} filter={filter} onOpen={open} />
+      {openSet && <ArtistSheet set={openSet} now={now} onClose={closeSheet} />}
+      {searchOpen && <SearchSheet now={now} starred={starred} onOpen={open} onClose={closeSheet} />}
+      <Dock mode={mode} onFilter={toggleFilter} onSearch={() => openSheet('#search')} onStar={() => openSet && toggleStar(openSet.id)} onClose={closeSheet} />
+      {toast && (
+        <div class="toast frost" role="status">
+          Timetable updated
+        </div>
+      )}
+      <IosHint />
+    </>
+  )
+}
