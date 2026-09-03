@@ -333,13 +333,22 @@ button {
 }
 .sep {
   position: absolute;
-  left: 0;
+  left: calc(-1 * var(--gutter)); /* under the gutter too, so the wash and the gutter strip read as one */
   right: 0;
   z-index: 2;
   border-top: 1px solid var(--hair);
-  /* a soft dark wash that fades out both ways: anchors the day change without a hard edge */
-  background: linear-gradient(rgba(5, 5, 5, 0), rgba(5, 5, 5, 0.55) 30%, rgba(5, 5, 5, 0.55) 70%, rgba(5, 5, 5, 0));
+  /* dense enough to look the same over amber or dark; feathers in from the hairline and out into the first sets (::after) */
+  background: linear-gradient(rgba(5, 5, 5, 0.3), rgba(5, 5, 5, 0.78) 18px, rgba(5, 5, 5, 0.78));
   pointer-events: none;
+}
+.sep::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 40px;
+  background: linear-gradient(rgba(5, 5, 5, 0.78), rgba(5, 5, 5, 0));
 }
 .sentinel {
   position: absolute;
@@ -351,6 +360,7 @@ button {
 .sep-text {
   position: sticky;
   left: var(--gutter);
+  margin-left: var(--gutter); /* the separator now starts under the gutter */
   display: inline-flex;
   flex-direction: column;
   gap: 5px;
