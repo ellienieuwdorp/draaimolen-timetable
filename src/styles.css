@@ -469,7 +469,8 @@ button {
     padding: 0 13px;
   }
 }
-.seg-btn:hover {
+.seg-btn:hover,
+.seg-btn[aria-checked='true'] {
   color: var(--fg);
 }
 .seg-btn:focus-visible {
@@ -488,27 +489,11 @@ button {
   background: rgba(238, 238, 238, 0.18);
   box-shadow: inset 1.5px 1.5px 2px rgba(238, 238, 238, 0.22), inset -1.5px -1.5px 2px rgba(0, 0, 0, 0.4);
   will-change: transform;
+  backface-visibility: hidden;
 }
 .seg.pressing .seg-thumb {
   background: rgba(238, 238, 238, 0.24);
 }
-/* the labels again in white, clipped to the thumb's footprint, so the label under the thumb reads selected */
-.seg-lit {
-  position: absolute;
-  inset: 3px;
-  z-index: 3;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  pointer-events: none;
-}
-.seg-lit span {
-  display: grid;
-  place-items: center;
-  color: var(--fg);
-  font-size: 10px;
-  letter-spacing: 0.02em;
-}
-
 /* sheets: always mounted, slide in and out */
 .backdrop {
   position: fixed;

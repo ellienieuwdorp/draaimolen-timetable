@@ -2,75 +2,59 @@ import { useEffect, useRef } from 'preact/hooks'
 import { days } from './data'
 
 const N = days.length
-const SPRING = { stiffness: 520, damping: 34, mass: 0.45 }
+// Roughly the reference spring (stiffness 520, damping 34, mass 0.45): ~300 ms, no overshoot.
+const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)'
+const DURATION = 320
 
 /**
  * Segmented Thu / Fri / Sat control for the dock. `index` is the day the grid is showing (the header's day); selecting
  * calls `onSelect`, also for the already-selected day (App scrolls to that day's start). Tap, swipe across the track,
- * arrow keys, Home/End. The label row is repeated inside the thumb and counter-moved, so the label under the thumb
- * reads in the selected colour as it slides.
+ * arrow keys, Home/End.
+ *
+ * The thumb is the only thing that moves, and it moves with a Web Animations transform that runs on the compositor:
+ * no per-frame JavaScript, no per-frame repaints, nothing for iOS to drop or reorder while the grid scrolls underneath.
+ * The selected label just changes colour.
  */
 export function DaySwitch({ index, onSelect }: { index: number; onSelect: (i: number) => void }) {
   const root = useRef<HTMLDivElement>(null)
   const thumb = useRef<HTMLDivElement>(null)
-  const lit = useRef<HTMLDivElement>(null) // white labels, clipped to the thumb
-  const pos = useRef(index) // thumb position in segment units
-  const vel = useRef(0)
-  const target = useRef(index)
-  const raf = useRef(0)
-  const drag = useRef<{ x0: number; p0: number; moved: boolean } | null>(null)
+  const anim = useRef<Animation | null>(null)
+  const drag = useRef<{ x0: number; startX: number; moved: boolean } | null>(null)
+  const lastPointerUp = useRef(0)
 
   const segW = () => (root.current!.clientWidth - 6) / N
-  // One moving layer (the thumb) and one clip on a static layer (the lit labels). No nested counter-transforms: iOS
-  // ghosted and flickered those inside a backdrop-filtered track.
-  const paint = (p: number) => {
-    pos.current = p
-    const w = segW()
-    const x = p * w
-    thumb.current!.style.transform = `translateX(${x}px)`
-    lit.current!.style.clipPath = `inset(0 ${(N - 1) * w - x}px 0 ${x}px round 21px)`
+  const currentX = () => {
+    const m = new DOMMatrixReadOnly(getComputedStyle(thumb.current!).transform)
+    return m.m41
   }
-  const settle = () => {
-    let last = performance.now()
-    const step = (t: number) => {
-      const dt = Math.min(0.032, (t - last) / 1000) || 0.016
-      last = t
-      const x = pos.current
-      const a = (-SPRING.stiffness * (x - target.current) - SPRING.damping * vel.current) / SPRING.mass
-      vel.current += a * dt
-      const nx = x + vel.current * dt
-      if (Math.abs(nx - target.current) < 0.002 && Math.abs(vel.current) < 0.02) {
-        paint(target.current)
-        vel.current = 0
-        raf.current = 0
-        return
-      }
-      paint(nx)
-      raf.current = requestAnimationFrame(step)
-    }
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return paint(target.current)
-    if (!raf.current) raf.current = requestAnimationFrame(step)
+  /** Put the thumb at segment `p`; animated from wherever it visibly is right now. */
+  const moveTo = (p: number, animate: boolean) => {
+    const el = thumb.current!
+    const from = currentX()
+    const to = p * segW()
+    anim.current?.cancel()
+    anim.current = null
+    el.style.transform = `translateX(${to}px)` // inline style is the resting truth; the animation only covers the trip
+    if (!animate || Math.abs(to - from) < 0.5 || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    anim.current = el.animate([{ transform: `translateX(${from}px)` }, { transform: `translateX(${to}px)` }], { duration: DURATION, easing: EASE })
   }
 
-  // follow the grid's day
   useEffect(() => {
-    target.current = index
-    if (!drag.current?.moved) settle()
+    moveTo(index, !drag.current?.moved && thumb.current!.style.transform !== '')
   }, [index])
   useEffect(() => {
-    paint(index)
-    const onResize = () => paint(pos.current)
+    const onResize = () => moveTo(index, false)
     addEventListener('resize', onResize)
     return () => {
       removeEventListener('resize', onResize)
-      cancelAnimationFrame(raf.current)
+      anim.current?.cancel()
     }
   }, [])
 
   const choose = (i: number) => onSelect(Math.max(0, Math.min(N - 1, i)))
 
   const onDown = (e: PointerEvent) => {
-    drag.current = { x0: e.clientX, p0: pos.current, moved: false }
+    drag.current = { x0: e.clientX, startX: currentX(), moved: false }
     root.current!.setPointerCapture(e.pointerId)
     root.current!.classList.add('pressing')
   }
@@ -80,19 +64,24 @@ export function DaySwitch({ index, onSelect }: { index: number; onSelect: (i: nu
     const dx = e.clientX - d.x0
     if (Math.abs(dx) > 6) d.moved = true
     if (d.moved) {
-      cancelAnimationFrame(raf.current)
-      raf.current = 0
-      vel.current = 0
-      paint(Math.max(0, Math.min(N - 1, d.p0 + dx / segW())))
+      anim.current?.cancel()
+      anim.current = null
+      const max = (N - 1) * segW()
+      thumb.current!.style.transform = `translateX(${Math.max(0, Math.min(max, d.startX + dx))}px)`
     }
   }
   const onUp = (e: PointerEvent) => {
     const d = drag.current
     if (!d) return
     drag.current = null
+    lastPointerUp.current = performance.now()
     root.current!.classList.remove('pressing')
-    if (e.type === 'pointercancel') return settle()
-    if (d.moved) return choose(Math.round(pos.current))
+    if (e.type === 'pointercancel') return moveTo(index, true)
+    if (d.moved) {
+      const i = Math.round(currentX() / segW())
+      if (i === index) moveTo(index, true) // no index change coming to snap us back
+      return choose(i)
+    }
     // a tap: pointer capture retargets the click to the track, so resolve the segment from the pointer position
     const rect = root.current!.getBoundingClientRect()
     choose(Math.floor((e.clientX - rect.left - 3) / segW()))
@@ -111,6 +100,7 @@ export function DaySwitch({ index, onSelect }: { index: number; onSelect: (i: nu
 
   return (
     <div class="seg" ref={root} role="radiogroup" aria-label="Day" onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onKeyDown={onKey}>
+      <div class="seg-thumb" aria-hidden="true" ref={thumb} style={{ transform: `translateX(0px)` }} />
       {days.map((d, i) => (
         <button
           type="button"
@@ -118,17 +108,12 @@ export function DaySwitch({ index, onSelect }: { index: number; onSelect: (i: nu
           role="radio"
           aria-checked={i === index}
           tabIndex={i === index ? 0 : -1}
-          onClick={(e) => e.detail === 0 && choose(i)} // keyboard activation only; pointer taps resolve in onUp
+          // keyboard activation arrives as a click with detail 0; a pointer tap was already handled in onUp
+          onClick={(e) => e.detail === 0 && performance.now() - lastPointerUp.current > 400 && choose(i)}
         >
           {d.label.slice(0, 3)}
         </button>
       ))}
-      <div class="seg-thumb" aria-hidden="true" ref={thumb} />
-      <div class="seg-lit" aria-hidden="true" ref={lit}>
-        {days.map((d) => (
-          <span class="druk">{d.label.slice(0, 3)}</span>
-        ))}
-      </div>
     </div>
   )
 }
