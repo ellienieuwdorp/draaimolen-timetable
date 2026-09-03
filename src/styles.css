@@ -206,9 +206,8 @@ button {
 }
 /* a short day (Thursday, four hours) gets two round blobs with pixel radii; the % ellipses flatten into streaks there */
 .daybg.short {
-  background-image:
-    radial-gradient(240px 150px at 28% 42%, rgba(170, 118, 45, 0.42), transparent 70%),
-    radial-gradient(260px 140px at 82% 62%, rgba(2, 84, 73, 0.55), transparent 70%);
+  /* one teal glow behind the single 013 column, seen through the blocks rather than sitting in empty space */
+  background-image: radial-gradient(230px 170px at 12% 50%, rgba(2, 84, 73, 0.65), transparent 70%);
 }
 .body {
   display: flex;
