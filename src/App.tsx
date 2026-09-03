@@ -94,7 +94,6 @@ export function App() {
 
   return (
     <>
-      <div class="bg" aria-hidden="true" />
       <Grid now={now} starred={starred} filter={filter} onOpen={open} onDayChange={setDay} scrollToDay={scrollToDay} />
       <ArtistSheet set={openSet} now={now} onClose={closeSheet} />
       <SearchSheet open={searchOpen} now={now} starred={starred} inputRef={searchInput} onOpen={open} onClose={closeSheet} />

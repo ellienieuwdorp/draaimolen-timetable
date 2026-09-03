@@ -105,17 +105,6 @@ button {
   border-radius: 50%;
 }
 
-.bg {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(60% 50% at 15% 10%, rgba(170, 118, 45, 0.5), transparent 70%),
-    radial-gradient(50% 45% at 85% 30%, rgba(2, 84, 73, 0.6), transparent 70%),
-    radial-gradient(55% 45% at 70% 90%, rgba(155, 146, 76, 0.3), transparent 70%),
-    radial-gradient(60% 50% at 20% 75%, rgba(5, 48, 48, 0.7), transparent 70%),
-    var(--ground);
-}
 
 /* top band: row 1 is fixed above the scroller; row 2 (stage names) is sticky inside it and scrolls sideways natively */
 .band-row1 {
@@ -201,6 +190,14 @@ button {
 }
 .content {
   width: calc(var(--gutter) + (100% - var(--gutter)) * 6 / var(--n));
+  /* the colour blobs live in the scroll content, so they move with the grid in both directions; tiled every 1400px */
+  background-image:
+    radial-gradient(60% 50% at 15% 10%, rgba(170, 118, 45, 0.5), transparent 70%),
+    radial-gradient(50% 45% at 85% 30%, rgba(2, 84, 73, 0.6), transparent 70%),
+    radial-gradient(55% 45% at 70% 90%, rgba(155, 146, 76, 0.3), transparent 70%),
+    radial-gradient(60% 50% at 20% 75%, rgba(5, 48, 48, 0.7), transparent 70%);
+  background-size: 100% 1400px;
+  background-repeat: repeat-y;
 }
 .body {
   display: flex;
