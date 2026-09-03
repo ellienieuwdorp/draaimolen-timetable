@@ -1,7 +1,10 @@
 import type { RefObject } from 'preact'
 import { stageNameOf } from './data'
 import { blocks, type DayBlock } from './layout'
+import { Help } from './icons'
+import { openSheet } from './nav'
 import { fmtDate, fmtRange } from './time'
+import { track } from './track'
 
 const info = (b: DayBlock) => `${fmtDate(b.opens)} · ${fmtRange(b.opens, b.closes)}`
 
@@ -16,6 +19,9 @@ export function DayRow({ dayIdx, settled }: { dayIdx: number; settled: boolean }
           <b class="druk">{b.day.label}</b> <span class="muted">· {info(b)}</span>
         </div>
       ))}
+      <button class="help" aria-label="About this app" onClick={() => (openSheet('#about'), track('about'))}>
+        <Help />
+      </button>
     </div>
   )
 }

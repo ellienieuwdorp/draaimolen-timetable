@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks'
 import type { MutableRef } from 'preact/hooks'
+import { AboutSheet } from './AboutSheet'
 import { ArtistSheet } from './ArtistSheet'
 import { setsById } from './data'
 import { Dock, type DockMode } from './Dock'
@@ -74,6 +75,7 @@ export function App() {
   const hash = useHash()
   const openSet = hash.startsWith('#set/') ? setsById.get(decodeURIComponent(hash.slice(5))) : undefined
   const searchOpen = hash === '#search'
+  const aboutOpen = hash === '#about'
   const open = (id: string) => openSheet('#set/' + id)
   const searchInput = useRef<HTMLInputElement>(null)
   const openSearch = () => {
@@ -90,12 +92,13 @@ export function App() {
     return () => clearTimeout(id)
   }, [toast])
 
-  const mode: DockMode = searchOpen ? { kind: 'search' } : openSet ? { kind: 'set', starred: starred.includes(openSet.id) } : { kind: 'grid', filter, count: starred.length, day }
+  const mode: DockMode = searchOpen || aboutOpen ? { kind: 'search' } : openSet ? { kind: 'set', starred: starred.includes(openSet.id) } : { kind: 'grid', filter, count: starred.length, day }
 
   return (
     <>
       <Grid now={now} starred={starred} filter={filter} onOpen={open} onDayChange={setDay} scrollToDay={scrollToDay} />
       <ArtistSheet set={openSet} now={now} onClose={closeSheet} />
+      <AboutSheet open={aboutOpen} onClose={closeSheet} />
       <SearchSheet open={searchOpen} now={now} starred={starred} inputRef={searchInput} onOpen={open} onClose={closeSheet} />
       <Dock mode={mode} onFilter={toggleFilter} onSearch={openSearch} onStar={() => openSet && toggleStar(openSet.id)} onClose={closeSheet} onDay={selectDay} />
       {toast && (

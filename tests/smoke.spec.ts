@@ -84,3 +84,22 @@ test('search finds Objekt with stage and time', async ({ page }) => {
   await row.click()
   await expect(page.getByRole('dialog').locator('.title')).toHaveText('Eris Drew b2b Objekt')
 })
+
+test('help ring opens the about sheet with the maker links', async ({ page }) => {
+  await page.goto(NOW)
+  const help = page.getByRole('button', { name: 'About this app' })
+  const day = await page.locator('.band-row1 .on b').boundingBox()
+  const ring = await help.locator('svg').boundingBox()
+  expect(Math.abs(ring!.y + ring!.height / 2 - (day!.y + day!.height / 2))).toBeLessThan(2) // centred on the day text
+  await help.click()
+  await expect(page).toHaveURL(/#about$/)
+  const sheet = page.getByRole('dialog', { name: 'About this app' })
+  await expect(sheet).toContainText('Not affiliated with Draaimolen')
+  await expect(sheet.locator('a[href="https://github.com/ellienieuwdorp"]')).toHaveText('GitHub')
+  await expect(sheet.locator('a[href="https://instagram.com/_ellie_beans"]')).toHaveText('Instagram')
+  await expect(sheet.locator('a[href="mailto:ellie@nieuwdorp.me"]')).toHaveText('Email')
+  await expect(page.locator('.dock-right button')).toHaveCount(1)
+  await page.getByRole('button', { name: 'Close' }).click()
+  await expect(sheet).toHaveCount(0)
+  await expect(page).not.toHaveURL(/#about/)
+})
