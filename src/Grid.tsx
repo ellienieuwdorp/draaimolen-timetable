@@ -209,7 +209,7 @@ export function Grid({ now, starred, filter, onOpen, onDayChange, scrollToDay }:
             </div>
             <div class="cols" ref={cols} style={{ height: totalHeight }}>
               {blocks.map((b) => (
-                <div class="daybg" style={{ top: b.top, height: b.height }} />
+                <div class={'daybg' + (b.height < 700 ? ' short' : '')} style={{ top: b.top, height: b.height }} />
               ))}
               {Array.from({ length: COLS }, (_, i) => (
                 <div class="col">

@@ -204,6 +204,12 @@ button {
     radial-gradient(55% 18% at 70% 82%, rgba(155, 146, 76, 0.3), transparent 70%),
     radial-gradient(60% 22% at 20% 64%, rgba(5, 48, 48, 0.7), transparent 70%);
 }
+/* a short day (Thursday, four hours) gets two round blobs with pixel radii; the % ellipses flatten into streaks there */
+.daybg.short {
+  background-image:
+    radial-gradient(240px 150px at 28% 42%, rgba(170, 118, 45, 0.42), transparent 70%),
+    radial-gradient(260px 140px at 82% 62%, rgba(2, 84, 73, 0.55), transparent 70%);
+}
 .body {
   display: flex;
   padding-top: 26px; /* at scroll 0 the first hour label clears the band's tail; scrolled content still dissolves under it */
