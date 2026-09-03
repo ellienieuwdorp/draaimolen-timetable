@@ -190,14 +190,19 @@ button {
 }
 .content {
   width: calc(var(--gutter) + (100% - var(--gutter)) * 6 / var(--n));
-  /* the colour blobs live in the scroll content, so they move with the grid in both directions; tiled every 1400px */
+}
+/* one blob layer per day, spanning exactly that day's block: it starts where the separator ends and fades out before the
+   next separator, so no blob ever runs through a day heading. Scrolls with the grid in both directions. */
+.daybg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
   background-image:
     radial-gradient(60% 22% at 15% 18%, rgba(170, 118, 45, 0.5), transparent 70%),
     radial-gradient(50% 20% at 85% 36%, rgba(2, 84, 73, 0.6), transparent 70%),
     radial-gradient(55% 18% at 70% 82%, rgba(155, 146, 76, 0.3), transparent 70%),
     radial-gradient(60% 22% at 20% 64%, rgba(5, 48, 48, 0.7), transparent 70%);
-  background-size: 100% 1400px;
-  background-repeat: repeat-y;
 }
 .body {
   display: flex;
