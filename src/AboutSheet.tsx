@@ -18,6 +18,13 @@ export function AboutSheet({ open, onClose }: { open: boolean; onClose: () => vo
         </a>
         <a class="frost" href="mailto:ellie@nieuwdorp.me">Email</a>
       </div>
+      <p class="muted plug">
+        I also made{' '}
+        <a href="https://wavfeed.com" target="_blank" rel="noopener">
+          wavfeed
+        </a>
+        , your Bandcamp feed as a readable list. If you use Bandcamp, you may like it.
+      </p>
     </Sheet>
   )
 }

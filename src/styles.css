@@ -412,6 +412,15 @@ button {
   color: var(--fg);
   text-decoration: none;
 }
+.plug {
+  margin: 28px 0 0;
+  font-size: 13px;
+}
+.plug a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 
 /* dock */
 .dock {

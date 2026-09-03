@@ -98,6 +98,7 @@ test('help ring opens the about sheet with the maker links', async ({ page }) =>
   await expect(sheet.locator('a[href="https://github.com/ellienieuwdorp"]')).toHaveText('GitHub')
   await expect(sheet.locator('a[href="https://instagram.com/_ellie_beans"]')).toHaveText('Instagram')
   await expect(sheet.locator('a[href="mailto:ellie@nieuwdorp.me"]')).toHaveText('Email')
+  await expect(sheet.locator('.plug a[href="https://wavfeed.com"]')).toHaveText('wavfeed')
   await expect(page.locator('.dock-right button')).toHaveCount(1)
   await page.getByRole('button', { name: 'Close' }).click()
   await expect(sheet).toHaveCount(0)
