@@ -213,9 +213,7 @@ button {
   font-size: 10px;
   font-variant-numeric: tabular-nums;
   color: var(--fg-38);
-  background: rgba(5, 5, 5, 0.72);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
+  background: rgba(5, 5, 5, 0.78); /* no blur: a full-height sticky blur was paid on every scroll frame */
 }
 /* the body's top padding would leave the gutter strip starting below the band; carry it up to the header */
 .gutter::before {
@@ -276,8 +274,11 @@ button {
   scroll-snap-align: start;
   border-left: 1px solid rgba(238, 238, 238, 0.05);
 }
-/* ponytail: ~90 backdrop-filtered chips; drop the blur on .set if old iPhones jank while scrolling. */
+/* No backdrop blur on the ~90 blocks: measured at 1440×900 in Chromium it held scrolling to 38fps; without it 120fps. */
 .set {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: rgba(238, 238, 238, 0.11);
   position: absolute;
   left: 1px;
   right: 1px;
