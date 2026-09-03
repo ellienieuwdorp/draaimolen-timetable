@@ -339,6 +339,8 @@ button {
   right: 0;
   z-index: 2;
   border-top: 1px solid var(--hair);
+  /* a soft dark wash that fades out both ways: anchors the day change without a hard edge */
+  background: linear-gradient(rgba(5, 5, 5, 0), rgba(5, 5, 5, 0.55) 30%, rgba(5, 5, 5, 0.55) 70%, rgba(5, 5, 5, 0));
   pointer-events: none;
 }
 .sentinel {
