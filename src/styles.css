@@ -337,8 +337,9 @@ button {
   right: 0;
   z-index: 2;
   border-top: 1px solid var(--hair);
-  /* darkest at the hairline behind the heading, gone before the day's first hour line; nothing spills onto the sets */
-  background: linear-gradient(rgba(5, 5, 5, 0.75), rgba(5, 5, 5, 0.45) 55%, rgba(5, 5, 5, 0));
+  /* solid ground behind the heading and date, so every separator looks the same whatever the blobs are doing behind it;
+     only the last third fades into the day, ending before its first hour line */
+  background: linear-gradient(var(--ground) 62%, rgba(5, 5, 5, 0));
   pointer-events: none;
 }
 .sentinel {
