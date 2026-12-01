@@ -35,7 +35,7 @@ export const fmtRange = (start: number, end: number) => `${fmtTime(start)} – $
 /** `?now=2026-09-04T19:40` (Europe/Amsterdam) → epoch ms, or null when absent/malformed. */
 export function parseNow(v: string | null): number | null {
   if (!v || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$/.test(v)) return null
-  // ponytail: the festival is in CEST; a winter ?now would be one hour off.
+  // Assumes CEST (+02:00), the festival's offset; a winter date would be an hour off.
   const ms = Date.parse((v.length === 16 ? v + ':00' : v) + '+02:00')
   return Number.isNaN(ms) ? null : ms
 }

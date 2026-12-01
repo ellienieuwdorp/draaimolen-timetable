@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'preact/hooks'
 import { DaySwitch } from './DaySwitch'
 import { Close, Magnifier, Star } from './icons'
 
-export type DockMode = { kind: 'grid'; filter: boolean; count: number; day: number } | { kind: 'set'; starred: boolean } | { kind: 'search' } // also the about sheet: ✕ alone
+export type DockMode = { kind: 'grid'; filter: boolean; count: number; day: number } | { kind: 'set'; starred: boolean } | { kind: 'search' } // 'search' (✕ only) also serves the about sheet
 
 export function Dock({ mode, onFilter, onSearch, onStar, onClose, onDay }: { mode: DockMode; onFilter: () => void; onSearch: () => void; onStar: () => void; onClose: () => void; onDay: (i: number) => void }) {
   const ref = useRef<HTMLDivElement>(null)

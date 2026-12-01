@@ -1,7 +1,6 @@
 const KEY = 'draaimolen:starred'
 export const UPDATED_KEY = 'draaimolen:updated'
 
-/** Sync read from localStorage; [] when empty. */
 export function readStarred(): string[] {
   try {
     const v = JSON.parse(localStorage.getItem(KEY) ?? '[]')

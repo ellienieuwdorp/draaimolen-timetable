@@ -137,7 +137,7 @@ button {
   display: grid;
   padding: 0 0 var(--band-tail) var(--gutter);
   margin-bottom: calc(-1 * var(--band-tail));
-  /* no backdrop blur: a blurred strip under the band read as a smear; a plain ground → transparent tail dissolves cleanly */
+  /* no backdrop blur: it smears the content under the tail; a plain ground → transparent gradient dissolves cleanly */
   background: linear-gradient(var(--ground) calc(100% - var(--band-tail)), transparent);
   pointer-events: none;
 }
@@ -204,9 +204,9 @@ button {
     radial-gradient(55% 18% at 70% 82%, rgba(155, 146, 76, 0.3), transparent 70%),
     radial-gradient(60% 22% at 20% 64%, rgba(5, 48, 48, 0.7), transparent 70%);
 }
-/* a short day (Thursday, four hours) gets two round blobs with pixel radii; the % ellipses flatten into streaks there */
+/* a short day (Thursday, four hours) flattens the % ellipses into streaks; instead, one round teal glow with pixel radii
+   sits behind the single 013 column, seen through the blocks rather than in empty space */
 .daybg.short {
-  /* one teal glow behind the single 013 column, seen through the blocks rather than sitting in empty space */
   background-image: radial-gradient(230px 170px at 12% 50%, rgba(2, 84, 73, 0.65), transparent 70%);
 }
 .body {
@@ -223,7 +223,7 @@ button {
   font-size: 10px;
   font-variant-numeric: tabular-nums;
   color: var(--fg-38);
-  background: rgba(5, 5, 5, 0.78); /* no blur: a full-height sticky blur was paid on every scroll frame */
+  background: rgba(5, 5, 5, 0.78); /* no blur: a full-height sticky blur costs a repaint on every scroll frame */
 }
 /* the body's top padding would leave the gutter strip starting below the band; carry it up to the header */
 .gutter::before {
@@ -362,7 +362,7 @@ button {
 .sep-text {
   position: sticky;
   left: var(--gutter);
-  margin-left: var(--gutter); /* the separator now starts under the gutter */
+  margin-left: var(--gutter); /* the separator itself starts under the gutter */
   display: inline-flex;
   flex-direction: column;
   gap: 5px;
@@ -472,7 +472,7 @@ button {
 }
 
 /* day switch: segmented Thu / Fri / Sat, same glass and height as the round buttons. The glass lives on a static
-   pseudo-element; nothing animated sits inside a backdrop-filtered layer (iOS ghosted the thumb when it did). */
+   pseudo-element so nothing animated sits inside a backdrop-filtered layer, which ghosts the thumb on iOS. */
 .seg {
   position: relative;
   display: grid;
@@ -491,8 +491,6 @@ button {
   inset: 0;
   border-radius: 24px;
   background: rgba(5, 5, 5, 0.5);
-  /* the blur stays: it is the one configuration iOS composites correctly over the scrolling grid; what jittered was the
-     old nested counter-moving label mask, not the glass */
   -webkit-backdrop-filter: blur(14px) saturate(120%);
   backdrop-filter: blur(14px) saturate(120%);
   box-shadow: var(--frost-shadow), 0 8px 20px rgba(0, 0, 0, 0.45);

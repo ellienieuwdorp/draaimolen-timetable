@@ -68,7 +68,7 @@ function cellText(c: Cell): { text: string; slug: string | null } {
   return { text: '', slug: null }
 }
 
-/** Consecutive identical cells in a row form one run. Ported from draaimolen-research/fetch_data.py. */
+/** Consecutive identical cells in a row form one run. */
 export function parseGrid(rows: Row[], fix: Record<string, string> = {}): Run[] {
   const runs: Run[] = []
   for (const row of rows) {
@@ -250,7 +250,7 @@ async function main() {
       sets.push(toSet(dayId, date, sid, run.start * 15, run.end * 15, text, artist, note))
     }
   }
-  // grid stages first (row order), 013 last, matching the fixture
+  // grid stages first (row order), 013 last
   stages.push(stages.shift()!)
 
   const dayOrder: DayId[] = ['thu', 'fri', 'sat']

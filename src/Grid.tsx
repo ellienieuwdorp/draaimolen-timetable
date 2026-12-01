@@ -7,9 +7,9 @@ import { DayRow, StagesRow } from './TopBand'
 const SCROLL_KEY = 'draaimolen:scroll'
 
 /**
- * Shrink a long name (11 → 8px) until the block holds it and no word is split. Last resorts, in order of what the
- * block loses: the time line (the gutter has the hours), the tag's own line (it moves inline before the name), the
- * tag altogether (the sheet has it), then splitting a word.
+ * Shrink a long name (11 → 8px) until the block holds it without splitting a word. If that is not enough, drop in
+ * order: the time line (the gutter shows hours), the tag's own line (it moves inline), the tag (the sheet shows it),
+ * and finally allow words to split.
  */
 function fit(el: HTMLElement) {
   const name = el.querySelector<HTMLElement>('.name')!
@@ -29,7 +29,7 @@ function fit(el: HTMLElement) {
   if (tag && !fits()) tag.hidden = true
   if (name.scrollWidth > name.clientWidth) name.style.overflowWrap = 'anywhere'
 }
-// ponytail: ~90 blocks × up to 4 synchronous layouts, once at boot, once when Druk Wide lands, once per resize.
+// ~90 blocks × up to 4 synchronous layouts each: run only at boot, after Druk Wide loads, and on resize.
 const fitAll = () => document.querySelectorAll<HTMLElement>('.set').forEach(fit)
 
 function SetBlock({ p, now, starred, onOpen }: { p: Placed; now: number; starred: boolean; onOpen: (id: string) => void }) {
@@ -64,13 +64,13 @@ export function Grid({ now, starred, filter, onOpen, onDayChange, scrollToDay }:
   const body = useRef<HTMLDivElement>(null)
   const cols = useRef<HTMLDivElement>(null)
   const band = useRef<HTMLDivElement>(null)
-  // -1 = no label until the first scroll position is known; a default of 0 flashed "Thursday" on every open.
+  // -1 = no label until the first scroll position is known; defaulting to 0 would flash "Thursday" on open.
   const [dayIdx, setDayIdx] = useState(-1)
   const [settled, setSettled] = useState(false)
   const nowY = yOf(now)
-  // While a day-switch scroll is in flight the switch already shows the destination; the days passed on the way stay
-  // out of it (the header label still flips through them).
-  const busy = useRef<number | null>(null) // scrollTop a day-switch scroll is heading for
+  // While a day-switch scroll is in flight, the switch keeps showing the destination rather than each day passed on
+  // the way (the header label still updates).
+  const busy = useRef<number | null>(null) // target scrollTop of that scroll
   useEffect(() => {
     if (dayIdx >= 0 && busy.current === null) onDayChange(dayIdx)
   }, [dayIdx])
@@ -122,7 +122,7 @@ export function Grid({ now, starred, filter, onOpen, onDayChange, scrollToDay }:
       sc.scrollLeft = x
       sc.scrollTop = y
     }
-    // Released by position, not by scrollend: WebKit's scrollend timing is not something to build a guard on.
+    // Released by position rather than on scrollend, whose timing is unreliable in WebKit.
     let busyTimer: ReturnType<typeof setTimeout>
     const release = () => {
       if (busy.current === null) return
@@ -188,7 +188,7 @@ export function Grid({ now, starred, filter, onOpen, onDayChange, scrollToDay }:
                 // strictly before closing: a day that ends on the hour (Thu 00:00) would put that label on the separator line
                 for (let m = 0; m * 60000 < b.closes - b.opens; m += 60) {
                   const top = b.top + m * PX_PER_MIN
-                  // the now-pill covers this label anyway
+                  // skip labels the now-pill would cover
                   if (nowY != null && Math.abs(top - nowY) < 16) continue
                   labels.push(
                     <span class="hour" style={{ top }}>
