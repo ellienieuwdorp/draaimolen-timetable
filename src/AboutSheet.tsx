@@ -8,6 +8,11 @@ export function AboutSheet({ open, onClose }: { open: boolean; onClose: () => vo
         Not affiliated with Draaimolen. Add this page to your home screen from your browser's share or menu button and it keeps working offline, even
         without signal in the forest.
       </p>
+      <div class="chips">
+        <a class="frost" href="https://github.com/ellienieuwdorp/draaimolen-timetable" target="_blank" rel="noopener">
+          Source code on GitHub
+        </a>
+      </div>
       <p class="label">Made by Ellie</p>
       <div class="chips">
         <a class="frost" href="https://github.com/ellienieuwdorp" target="_blank" rel="noopener">
