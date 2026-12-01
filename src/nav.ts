@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'preact/hooks'
 
-/** Sheet state lives in the hash: `#set/<id>` or `#search`. One history entry per open sheet, so back closes it. */
+/** Sheet state lives in the hash: `#set/<id>`, `#search` or `#about`. One history entry per open sheet, so back closes it. */
 export function useHash() {
   const [hash, setHash] = useState(location.hash)
   useEffect(() => {

@@ -3,7 +3,7 @@
 export type DayId = 'thu' | 'fri' | 'sat'
 
 export interface FestivalData {
-  /** Max `_updatedAt` across the source CMS documents, ISO string. Shown as "timetable updated". */
+  /** Max `_updatedAt` across the source CMS documents, ISO string. */
   version: string
   generatedAt: string
   timezone: 'Europe/Amsterdam'

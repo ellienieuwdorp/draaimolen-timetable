@@ -2,18 +2,16 @@ import { useEffect, useRef } from 'preact/hooks'
 import { days } from './data'
 
 const N = days.length
-// Roughly the reference spring (stiffness 520, damping 34, mass 0.45): ~300 ms, no overshoot.
+// Approximates a spring (stiffness 520, damping 34, mass 0.45): ~300 ms, no overshoot.
 const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)'
 const DURATION = 320
 
 /**
- * Segmented Thu / Fri / Sat control for the dock. `index` is the day the grid is showing (the header's day); selecting
- * calls `onSelect`, also for the already-selected day (App scrolls to that day's start). Tap, swipe across the track,
- * arrow keys, Home/End.
+ * Segmented Thu / Fri / Sat control in the dock. `index` is the day the grid shows. `onSelect` also fires for the
+ * already-selected day, so App can scroll back to its start. Tap, swipe, arrow keys, Home/End.
  *
- * The thumb is the only thing that moves, and it moves with a Web Animations transform that runs on the compositor:
- * no per-frame JavaScript, no per-frame repaints, nothing for iOS to drop or reorder while the grid scrolls underneath.
- * The selected label just changes colour.
+ * Only the thumb moves, via a Web Animations transform on the compositor: no per-frame JavaScript or repaints for iOS
+ * to drop while the grid scrolls underneath.
  */
 export function DaySwitch({ index, onSelect }: { index: number; onSelect: (i: number) => void }) {
   const root = useRef<HTMLDivElement>(null)
@@ -27,14 +25,14 @@ export function DaySwitch({ index, onSelect }: { index: number; onSelect: (i: nu
     const m = new DOMMatrixReadOnly(getComputedStyle(thumb.current!).transform)
     return m.m41
   }
-  /** Put the thumb at segment `p`; animated from wherever it visibly is right now. */
+  /** Move the thumb to segment `p`, animating from where it currently is. */
   const moveTo = (p: number, animate: boolean) => {
     const el = thumb.current!
     const from = currentX()
     const to = p * segW()
     anim.current?.cancel()
     anim.current = null
-    el.style.transform = `translateX(${to}px)` // inline style is the resting truth; the animation only covers the trip
+    el.style.transform = `translateX(${to}px)` // the inline style holds the resting position; the animation only covers the move
     if (!animate || Math.abs(to - from) < 0.5 || matchMedia('(prefers-reduced-motion: reduce)').matches) return
     anim.current = el.animate([{ transform: `translateX(${from}px)` }, { transform: `translateX(${to}px)` }], { duration: DURATION, easing: EASE })
   }
