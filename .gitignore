@@ -6,3 +6,6 @@ playwright-report
 .DS_Store
 .vercel
 .env*
+
+# Druk Wide is a commercial font; bring your own licensed copy
+public/fonts/druk-wide-medium.otf
